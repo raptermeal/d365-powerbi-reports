@@ -76,3 +76,7 @@ python scripts/validate.py    # 생성물 검증
 ## 스타일
 `scripts/build_report.py` 상단 토큰: `COLOR`, `FONT`(글자 4단계: title 14 · body 13 · label 11 · data 10), `LAYOUT`, `STYLE`(역할별 글자 스타일: title, breadcrumb, body, note, label, data_note).
 참고: MS 샘플 Corporate Spend (연회색 배경 + 흰 라운드 패널, Solar 팔레트, Segoe UI)
+
+## 에이전트 스킬
+`.agents/skills/`에 설치된 스킬(`find-skills`, `tmdl`)은 `skills-lock.json`에 고정됨.
+클론 후 `.claude/skills/` 링크는 `npx skills experimental_install`로 복원 (`.gitignore`에서 제외됨).
