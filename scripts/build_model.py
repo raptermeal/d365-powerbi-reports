@@ -2,6 +2,7 @@
 
 생성: definition/tables/*.tmdl, relationships.tmdl, model.tmdl
 유지: definition/expressions.tmdl (DataFolder 파라미터 + fnGetTable 함수 = Databricks 전환 지점), database.tmdl
+      단, DataFolder 값은 실행할 때마다 이 레포의 data 폴더 경로로 다시 채움
 
 모델 구조 (스타 스키마, 사실 테이블 여러 개가 공용 차원을 공유):
   fact_<리포트> --(다:1)--> dim_legal_entity / dim_site / dim_warehouse / dim_item / dim_customer / dim_vendor
@@ -13,7 +14,8 @@ import json
 import re
 from pathlib import Path
 
-from spec_rules import DIM_KEY, DIM_TABLE, PERIOD_PRESETS, column_ref, dim_links, export_params, plan_filters
+from spec_rules import (DIM_KEY, DIM_TABLE, PERIOD_PRESETS, balance_measures, column_ref, dim_links, export_params,
+                        plan_filters)
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGINATED = json.loads((ROOT / "config" / "powerbi.json").read_text(encoding="utf-8"))["paginated"]
@@ -85,11 +87,32 @@ def dim_table(name, columns):
     return "\n".join(out) + "\n" + m_partition(name, cols)
 
 
-def fact_table(report, fact, primary, export_measure=""):
+def balance_measure_tmdl(ent, fact, primary, balances):
+    """잔액 측정값: 행 묶음(문자 컬럼 조합)마다 기간 첫날/마지막 날 값만 더함 -> 날짜별 행이 겹쳐 더해지지 않음"""
+    grain = ", ".join(f"{ent}[{c['name']}]" for c in fact["columns"]
+                      if c["kind"] == "text" and not c.get("from_dim"))
+    out = []
+    for c in fact["columns"]:
+        if c["name"] not in balances:
+            continue
+        name, agg = balances[c["name"]]
+        when = "기간 첫날" if agg == "MIN" else "기간 마지막 날"
+        out.append(
+            f"{T}/// {c['header']} ({when} 값)\n{T}measure {q(name)} =\n"
+            f"{T}{T}{T}SUMX (\n{T}{T}{T}    SUMMARIZE ( {ent}, {grain} ),\n"
+            f"{T}{T}{T}    VAR _d = CALCULATE ( {agg} ( {ent}[{primary}] ) )\n"
+            f"{T}{T}{T}    RETURN CALCULATE ( SUM ( {ent}[{c['name']}] ), {ent}[{primary}] = _d )\n{T}{T}{T})\n"
+            f"{T}{T}formatString: {'#,##0' if c.get('int') else '#,##0.00'}\n")
+    return "\n".join(out)
+
+
+def fact_table(report, fact, primary, export_measure="", balances=None):
     ent = fact["entity"]
     out = [f"/// {report['code']} {report['name']} (엑셀 시트 {report['sheet']})", f"table {ent}", ""]
     if export_measure:
         out.append(export_measure)
+    if balances:
+        out.append(balance_measure_tmdl(ent, fact, primary, balances))
     cols = []
     keys = set(dim_links(fact).values()) | ({primary} if primary else set())
     for c in fact["columns"]:
@@ -128,13 +151,16 @@ def column_labels(fact):
     return out
 
 
-def field_parameter_table(code, fact):
+def field_parameter_table(code, fact, balances=None):
     """컬럼 선택용 필드 매개 변수 cols_<code>: 결과 표는 이 매개 변수를 값으로 사용.
     필터 팝업의 Columns 체크박스에서 고른 컬럼만 표에 나타남 (아무것도 안 고르면 전체)"""
     name = f"cols_{code.lower()}"
     rows = []
+    balances = balances or {}
     for i, (c, label) in enumerate(column_labels(fact)):
         t, cname = column_ref(fact, c)   # 차원 속성은 차원 테이블 컬럼
+        if c["name"] in balances and not c.get("from_dim"):   # 잔액은 컬럼 대신 측정값
+            cname = balances[c["name"]][0]
         rows.append(f'{T}{T}{T}{T}("{label.replace(chr(34), chr(34) * 2)}", NAMEOF ( {t}[{cname}] ), {i})')
     body = ",\n".join(rows)
     return (f"/// {code} 표시 컬럼 선택 (필드 매개 변수)\ntable {name}\n\n"
@@ -233,10 +259,12 @@ def main():
             export = (export_url_measure(rep["code"], fact, export_params(rep, fact),
                                          f"{PAGINATED['report_url_base']}{report_id}", PAGINATED["formats"])
                       if report_id else "")
-            (tables_dir / f"{ent}.tmdl").write_text(fact_table(rep, fact, primary, export), encoding="utf-8")
+            balances = balance_measures(rep["code"], fact, primary)
+            (tables_dir / f"{ent}.tmdl").write_text(fact_table(rep, fact, primary, export, balances), encoding="utf-8")
             tables.append(ent); query_order.append(ent)
             cols_name = f"cols_{rep['code'].lower()}"
-            (tables_dir / f"{cols_name}.tmdl").write_text(field_parameter_table(rep["code"], fact), encoding="utf-8")
+            (tables_dir / f"{cols_name}.tmdl").write_text(field_parameter_table(rep["code"], fact, balances),
+                                                          encoding="utf-8")
             tables.append(cols_name)
             for dim, col in dim_links(fact).items():
                 rels.append(f"relationship {ent}__{dim}\n{T}fromColumn: {ent}.{q(col)}\n"
@@ -252,6 +280,11 @@ def main():
                 f"{T}fromColumn: period_preset.{q('date')}\n{T}toColumn: dim_date.{q('date')}\n")
 
     (DEF / "relationships.tmdl").write_text("\n".join(rels), encoding="utf-8")
+    # DataFolder = 이 레포의 data 폴더 (M은 상대 경로가 없어 클론 위치마다 다시 채움)
+    exp = DEF / "expressions.tmdl"
+    data_dir = str(ROOT / "data") + "\\"
+    exp.write_text(re.sub(r'(expression DataFolder = )"[^"]*"', lambda m: f'{m.group(1)}"{data_dir}"',
+                          exp.read_text(encoding="utf-8")), encoding="utf-8")
     refs = "\n".join(f"ref table {t}" for t in tables)
     (DEF / "model.tmdl").write_text(
         f"model Model\n{T}culture: en-US\n{T}defaultPowerBIDataSourceVersion: powerBI_V3\n"

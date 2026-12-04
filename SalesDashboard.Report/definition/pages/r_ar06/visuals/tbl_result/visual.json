@@ -167,17 +167,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_ar06_customer_aging_report"
                     }
                   },
-                  "Property": "balance_as_of_04_05_2026"
+                  "Property": "balance_as_of_04_05_2026_ar06"
                 }
               },
-              "queryRef": "fact_ar06_customer_aging_report.balance_as_of_04_05_2026",
-              "nativeQueryRef": "balance_as_of_04_05_2026",
+              "queryRef": "fact_ar06_customer_aging_report.balance_as_of_04_05_2026_ar06",
+              "nativeQueryRef": "balance_as_of_04_05_2026_ar06",
               "displayName": "Balance as of 04/05/2026"
             },
             {
@@ -943,7 +943,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_ar06_customer_aging_report.balance_as_of_04_05_2026"
+            "metadata": "fact_ar06_customer_aging_report.balance_as_of_04_05_2026_ar06"
           }
         },
         {

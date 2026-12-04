@@ -1,6 +1,24 @@
 /// I03 Inventory Movement Report (엑셀 시트 R_I03)
 table fact_i03_inventory_movement_report
 
+	/// Opening Balance (기간 첫날 값)
+	measure 'opening_balance_i03' =
+			SUMX (
+			    SUMMARIZE ( fact_i03_inventory_movement_report, fact_i03_inventory_movement_report[legal], fact_i03_inventory_movement_report[site], fact_i03_inventory_movement_report[warehouse], fact_i03_inventory_movement_report[item_number] ),
+			    VAR _d = CALCULATE ( MIN ( fact_i03_inventory_movement_report[posting_date] ) )
+			    RETURN CALCULATE ( SUM ( fact_i03_inventory_movement_report[opening_balance] ), fact_i03_inventory_movement_report[posting_date] = _d )
+			)
+		formatString: #,##0.00
+
+	/// Closing Balance (기간 마지막 날 값)
+	measure 'closing_balance_i03' =
+			SUMX (
+			    SUMMARIZE ( fact_i03_inventory_movement_report, fact_i03_inventory_movement_report[legal], fact_i03_inventory_movement_report[site], fact_i03_inventory_movement_report[warehouse], fact_i03_inventory_movement_report[item_number] ),
+			    VAR _d = CALCULATE ( MAX ( fact_i03_inventory_movement_report[posting_date] ) )
+			    RETURN CALCULATE ( SUM ( fact_i03_inventory_movement_report[closing_balance] ), fact_i03_inventory_movement_report[posting_date] = _d )
+			)
+		formatString: #,##0.00
+
 	/// Legal
 	column 'legal'
 		dataType: string

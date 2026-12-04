@@ -194,7 +194,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''fact_vc03_closing_value_inventor''[opening_balance]'"
+                                "Value": "'''fact_vc03_closing_value_inventor''[opening_balance_vc03]'"
                               }
                             }
                           ],
@@ -348,7 +348,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''fact_vc03_closing_value_inventor''[closing_balance]'"
+                                "Value": "'''fact_vc03_closing_value_inventor''[closing_balance_vc03]'"
                               }
                             }
                           ],

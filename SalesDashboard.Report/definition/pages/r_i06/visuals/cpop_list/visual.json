@@ -194,14 +194,14 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''fact_i06_inventory_movement_value_during_data_testing_report''[opening_balance]'"
+                                "Value": "'''fact_i06_inventory_movement_value_during_data_testing_report''[opening_balance_i06]'"
                               }
                             }
                           ],
                           [
                             {
                               "Literal": {
-                                "Value": "'''fact_i06_inventory_movement_value_during_data_testing_report''[opening_amount]'"
+                                "Value": "'''fact_i06_inventory_movement_value_during_data_testing_report''[opening_amount_i06]'"
                               }
                             }
                           ],
@@ -236,14 +236,14 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''fact_i06_inventory_movement_value_during_data_testing_report''[closing_balance]'"
+                                "Value": "'''fact_i06_inventory_movement_value_during_data_testing_report''[closing_balance_i06]'"
                               }
                             }
                           ],
                           [
                             {
                               "Literal": {
-                                "Value": "'''fact_i06_inventory_movement_value_during_data_testing_report''[closing_amount]'"
+                                "Value": "'''fact_i06_inventory_movement_value_during_data_testing_report''[closing_amount_i06]'"
                               }
                             }
                           ]

@@ -39,8 +39,8 @@ table cols_gl01
 				("A03_Department", NAMEOF ( fact_gl01_trial_balance[a03_department] ), 2),
 				("A05_Employee", NAMEOF ( fact_gl01_trial_balance[a05_employee] ), 3),
 				("Name", NAMEOF ( fact_gl01_trial_balance[name] ), 4),
-				("Opening Balance", NAMEOF ( fact_gl01_trial_balance[opening_balance] ), 5),
+				("Opening Balance", NAMEOF ( fact_gl01_trial_balance[opening_balance_gl01] ), 5),
 				("Debit", NAMEOF ( fact_gl01_trial_balance[debit] ), 6),
 				("Credit", NAMEOF ( fact_gl01_trial_balance[credit] ), 7),
-				("Closing Balance", NAMEOF ( fact_gl01_trial_balance[closing_balance] ), 8)
+				("Closing Balance", NAMEOF ( fact_gl01_trial_balance[closing_balance_gl01] ), 8)
 				}

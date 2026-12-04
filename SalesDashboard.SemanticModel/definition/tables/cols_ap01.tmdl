@@ -39,8 +39,8 @@ table cols_ap01
 				("Vendor", NAMEOF ( fact_ap01_vendor_blance_list[vendor] ), 2),
 				("Name", NAMEOF ( fact_ap01_vendor_blance_list[name] ), 3),
 				("Currency", NAMEOF ( fact_ap01_vendor_blance_list[currency] ), 4),
-				("Opening Balance", NAMEOF ( fact_ap01_vendor_blance_list[opening_balance] ), 5),
+				("Opening Balance", NAMEOF ( fact_ap01_vendor_blance_list[opening_balance_ap01] ), 5),
 				("Debit", NAMEOF ( fact_ap01_vendor_blance_list[debit] ), 6),
 				("Credit", NAMEOF ( fact_ap01_vendor_blance_list[credit] ), 7),
-				("Closing Balance", NAMEOF ( fact_ap01_vendor_blance_list[closing_balance] ), 8)
+				("Closing Balance", NAMEOF ( fact_ap01_vendor_blance_list[closing_balance_ap01] ), 8)
 				}

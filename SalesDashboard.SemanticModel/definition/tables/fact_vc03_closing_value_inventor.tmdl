@@ -1,6 +1,24 @@
 /// VC03 Closing Value Inventor (엑셀 시트 R_VC03)
 table fact_vc03_closing_value_inventor
 
+	/// Opening Balance (기간 첫날 값)
+	measure 'opening_balance_vc03' =
+			SUMX (
+			    SUMMARIZE ( fact_vc03_closing_value_inventor, fact_vc03_closing_value_inventor[legal], fact_vc03_closing_value_inventor[site], fact_vc03_closing_value_inventor[warehouse], fact_vc03_closing_value_inventor[item_number] ),
+			    VAR _d = CALCULATE ( MIN ( fact_vc03_closing_value_inventor[posting_date] ) )
+			    RETURN CALCULATE ( SUM ( fact_vc03_closing_value_inventor[opening_balance] ), fact_vc03_closing_value_inventor[posting_date] = _d )
+			)
+		formatString: #,##0.00
+
+	/// Closing Balance (기간 마지막 날 값)
+	measure 'closing_balance_vc03' =
+			SUMX (
+			    SUMMARIZE ( fact_vc03_closing_value_inventor, fact_vc03_closing_value_inventor[legal], fact_vc03_closing_value_inventor[site], fact_vc03_closing_value_inventor[warehouse], fact_vc03_closing_value_inventor[item_number] ),
+			    VAR _d = CALCULATE ( MAX ( fact_vc03_closing_value_inventor[posting_date] ) )
+			    RETURN CALCULATE ( SUM ( fact_vc03_closing_value_inventor[closing_balance] ), fact_vc03_closing_value_inventor[posting_date] = _d )
+			)
+		formatString: #,##0.00
+
 	/// Legal
 	column 'legal'
 		dataType: string

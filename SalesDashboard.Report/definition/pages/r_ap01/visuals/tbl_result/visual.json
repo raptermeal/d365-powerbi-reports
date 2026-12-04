@@ -92,17 +92,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_ap01_vendor_blance_list"
                     }
                   },
-                  "Property": "opening_balance"
+                  "Property": "opening_balance_ap01"
                 }
               },
-              "queryRef": "fact_ap01_vendor_blance_list.opening_balance",
-              "nativeQueryRef": "opening_balance",
+              "queryRef": "fact_ap01_vendor_blance_list.opening_balance_ap01",
+              "nativeQueryRef": "opening_balance_ap01",
               "displayName": "Opening Balance"
             },
             {
@@ -137,17 +137,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_ap01_vendor_blance_list"
                     }
                   },
-                  "Property": "closing_balance"
+                  "Property": "closing_balance_ap01"
                 }
               },
-              "queryRef": "fact_ap01_vendor_blance_list.closing_balance",
-              "nativeQueryRef": "closing_balance",
+              "queryRef": "fact_ap01_vendor_blance_list.closing_balance_ap01",
+              "nativeQueryRef": "closing_balance_ap01",
               "displayName": "Closing Balance"
             }
           ],
@@ -498,7 +498,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_ap01_vendor_blance_list.opening_balance"
+            "metadata": "fact_ap01_vendor_blance_list.opening_balance_ap01"
           }
         },
         {
@@ -540,7 +540,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_ap01_vendor_blance_list.closing_balance"
+            "metadata": "fact_ap01_vendor_blance_list.closing_balance_ap01"
           }
         }
       ]

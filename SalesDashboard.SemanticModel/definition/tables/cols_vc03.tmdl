@@ -41,7 +41,7 @@ table cols_vc03
 				("Item Number", NAMEOF ( fact_vc03_closing_value_inventor[item_number] ), 4),
 				("Item Name", NAMEOF ( dim_item[item_name] ), 5),
 				("UOM", NAMEOF ( dim_item[unit] ), 6),
-				("Opening Balance", NAMEOF ( fact_vc03_closing_value_inventor[opening_balance] ), 7),
+				("Opening Balance", NAMEOF ( fact_vc03_closing_value_inventor[opening_balance_vc03] ), 7),
 				("Production", NAMEOF ( fact_vc03_closing_value_inventor[production] ), 8),
 				("Receiving", NAMEOF ( fact_vc03_closing_value_inventor[receiving] ), 9),
 				("Sales Return", NAMEOF ( fact_vc03_closing_value_inventor[sales_return] ), 10),
@@ -63,7 +63,7 @@ table cols_vc03
 				("Transfer Order Scrap", NAMEOF ( fact_vc03_closing_value_inventor[transfer_order_scrap] ), 26),
 				("Co-product production Out", NAMEOF ( fact_vc03_closing_value_inventor[co_product_production_out] ), 27),
 				("Transfer Out", NAMEOF ( fact_vc03_closing_value_inventor[transfer_out] ), 28),
-				("Closing Balance", NAMEOF ( fact_vc03_closing_value_inventor[closing_balance] ), 29),
+				("Closing Balance", NAMEOF ( fact_vc03_closing_value_inventor[closing_balance_vc03] ), 29),
 				("Average Price", NAMEOF ( fact_vc03_closing_value_inventor[average_price] ), 30),
 				("Amount", NAMEOF ( fact_vc03_closing_value_inventor[amount] ), 31)
 				}

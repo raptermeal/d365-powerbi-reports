@@ -1,6 +1,42 @@
 /// I06 Inventory Movement Value (During data testing) Report (엑셀 시트 R_I06)
 table fact_i06_inventory_movement_value_during_data_testing_report
 
+	/// Opening Balance (기간 첫날 값)
+	measure 'opening_balance_i06' =
+			SUMX (
+			    SUMMARIZE ( fact_i06_inventory_movement_value_during_data_testing_report, fact_i06_inventory_movement_value_during_data_testing_report[legal], fact_i06_inventory_movement_value_during_data_testing_report[site], fact_i06_inventory_movement_value_during_data_testing_report[warehouse], fact_i06_inventory_movement_value_during_data_testing_report[item_number] ),
+			    VAR _d = CALCULATE ( MIN ( fact_i06_inventory_movement_value_during_data_testing_report[posting_date] ) )
+			    RETURN CALCULATE ( SUM ( fact_i06_inventory_movement_value_during_data_testing_report[opening_balance] ), fact_i06_inventory_movement_value_during_data_testing_report[posting_date] = _d )
+			)
+		formatString: #,##0
+
+	/// Opening Amount (기간 첫날 값)
+	measure 'opening_amount_i06' =
+			SUMX (
+			    SUMMARIZE ( fact_i06_inventory_movement_value_during_data_testing_report, fact_i06_inventory_movement_value_during_data_testing_report[legal], fact_i06_inventory_movement_value_during_data_testing_report[site], fact_i06_inventory_movement_value_during_data_testing_report[warehouse], fact_i06_inventory_movement_value_during_data_testing_report[item_number] ),
+			    VAR _d = CALCULATE ( MIN ( fact_i06_inventory_movement_value_during_data_testing_report[posting_date] ) )
+			    RETURN CALCULATE ( SUM ( fact_i06_inventory_movement_value_during_data_testing_report[opening_amount] ), fact_i06_inventory_movement_value_during_data_testing_report[posting_date] = _d )
+			)
+		formatString: #,##0
+
+	/// Closing Balance (기간 마지막 날 값)
+	measure 'closing_balance_i06' =
+			SUMX (
+			    SUMMARIZE ( fact_i06_inventory_movement_value_during_data_testing_report, fact_i06_inventory_movement_value_during_data_testing_report[legal], fact_i06_inventory_movement_value_during_data_testing_report[site], fact_i06_inventory_movement_value_during_data_testing_report[warehouse], fact_i06_inventory_movement_value_during_data_testing_report[item_number] ),
+			    VAR _d = CALCULATE ( MAX ( fact_i06_inventory_movement_value_during_data_testing_report[posting_date] ) )
+			    RETURN CALCULATE ( SUM ( fact_i06_inventory_movement_value_during_data_testing_report[closing_balance] ), fact_i06_inventory_movement_value_during_data_testing_report[posting_date] = _d )
+			)
+		formatString: #,##0
+
+	/// Closing Amount (기간 마지막 날 값)
+	measure 'closing_amount_i06' =
+			SUMX (
+			    SUMMARIZE ( fact_i06_inventory_movement_value_during_data_testing_report, fact_i06_inventory_movement_value_during_data_testing_report[legal], fact_i06_inventory_movement_value_during_data_testing_report[site], fact_i06_inventory_movement_value_during_data_testing_report[warehouse], fact_i06_inventory_movement_value_during_data_testing_report[item_number] ),
+			    VAR _d = CALCULATE ( MAX ( fact_i06_inventory_movement_value_during_data_testing_report[posting_date] ) )
+			    RETURN CALCULATE ( SUM ( fact_i06_inventory_movement_value_during_data_testing_report[closing_amount] ), fact_i06_inventory_movement_value_during_data_testing_report[posting_date] = _d )
+			)
+		formatString: #,##0
+
 	/// Legal
 	column 'legal'
 		dataType: string

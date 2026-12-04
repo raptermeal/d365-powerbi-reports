@@ -122,17 +122,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_vc03_closing_value_inventor"
                     }
                   },
-                  "Property": "opening_balance"
+                  "Property": "opening_balance_vc03"
                 }
               },
-              "queryRef": "fact_vc03_closing_value_inventor.opening_balance",
-              "nativeQueryRef": "opening_balance",
+              "queryRef": "fact_vc03_closing_value_inventor.opening_balance_vc03",
+              "nativeQueryRef": "opening_balance_vc03",
               "displayName": "Opening Balance"
             },
             {
@@ -452,17 +452,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_vc03_closing_value_inventor"
                     }
                   },
-                  "Property": "closing_balance"
+                  "Property": "closing_balance_vc03"
                 }
               },
-              "queryRef": "fact_vc03_closing_value_inventor.closing_balance",
-              "nativeQueryRef": "closing_balance",
+              "queryRef": "fact_vc03_closing_value_inventor.closing_balance_vc03",
+              "nativeQueryRef": "closing_balance_vc03",
               "displayName": "Closing Balance"
             },
             {
@@ -871,7 +871,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_vc03_closing_value_inventor.opening_balance"
+            "metadata": "fact_vc03_closing_value_inventor.opening_balance_vc03"
           }
         },
         {
@@ -1179,7 +1179,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_vc03_closing_value_inventor.closing_balance"
+            "metadata": "fact_vc03_closing_value_inventor.closing_balance_vc03"
           }
         },
         {

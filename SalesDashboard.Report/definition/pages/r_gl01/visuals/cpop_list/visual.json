@@ -180,7 +180,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''fact_gl01_trial_balance''[opening_balance]'"
+                                "Value": "'''fact_gl01_trial_balance''[opening_balance_gl01]'"
                               }
                             }
                           ],
@@ -201,7 +201,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''fact_gl01_trial_balance''[closing_balance]'"
+                                "Value": "'''fact_gl01_trial_balance''[closing_balance_gl01]'"
                               }
                             }
                           ]

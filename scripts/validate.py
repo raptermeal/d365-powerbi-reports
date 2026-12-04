@@ -31,7 +31,7 @@ for f in (DEF_M / "tables").glob("*.tmdl"):
     csv_path = ROOT / "data" / f"{tbl}.csv"
     if csv_path.exists():
         header = next(csv.reader(open(csv_path, encoding="utf-8")))
-        cols = [n for n in names if not re.match(r"^(In Period|Period |Export )", n)]
+        cols = [m.strip("'") for m in re.findall(r"^\tcolumn ('[^']+'|\S+)", t, re.M)]  # 측정값 제외
         check(header == cols, f"CSV/TMDL column mismatch: {tbl}")
 
 rels = re.findall(r"fromColumn: (\S+)\.'([^']+)'\s+toColumn: (\S+)\.'([^']+)'",

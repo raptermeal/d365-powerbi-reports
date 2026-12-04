@@ -92,17 +92,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_gl01_trial_balance"
                     }
                   },
-                  "Property": "opening_balance"
+                  "Property": "opening_balance_gl01"
                 }
               },
-              "queryRef": "fact_gl01_trial_balance.opening_balance",
-              "nativeQueryRef": "opening_balance",
+              "queryRef": "fact_gl01_trial_balance.opening_balance_gl01",
+              "nativeQueryRef": "opening_balance_gl01",
               "displayName": "Opening Balance"
             },
             {
@@ -137,17 +137,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_gl01_trial_balance"
                     }
                   },
-                  "Property": "closing_balance"
+                  "Property": "closing_balance_gl01"
                 }
               },
-              "queryRef": "fact_gl01_trial_balance.closing_balance",
-              "nativeQueryRef": "closing_balance",
+              "queryRef": "fact_gl01_trial_balance.closing_balance_gl01",
+              "nativeQueryRef": "closing_balance_gl01",
               "displayName": "Closing Balance"
             }
           ],
@@ -462,7 +462,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_gl01_trial_balance.opening_balance"
+            "metadata": "fact_gl01_trial_balance.opening_balance_gl01"
           }
         },
         {
@@ -504,7 +504,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_gl01_trial_balance.closing_balance"
+            "metadata": "fact_gl01_trial_balance.closing_balance_gl01"
           }
         }
       ]
