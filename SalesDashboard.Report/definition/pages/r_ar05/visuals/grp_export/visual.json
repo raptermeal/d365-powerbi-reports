@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 0,
-    "z": 33500,
+    "z": 37500,
     "width": 1280,
     "height": 720,
-    "tabOrder": 33500
+    "tabOrder": 37500
   },
   "visualGroup": {
     "displayName": "Export popup",

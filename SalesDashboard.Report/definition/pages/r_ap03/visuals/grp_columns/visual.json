@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 0,
-    "z": 27500,
+    "z": 31500,
     "width": 1280,
     "height": 720,
-    "tabOrder": 27500
+    "tabOrder": 31500
   },
   "visualGroup": {
     "displayName": "Columns popup",

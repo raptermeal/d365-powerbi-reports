@@ -19,8 +19,9 @@ PERIOD_PRESETS = [
     ("Last 7 days", "dim_date[date] >= _y - 6 && dim_date[date] <= _y"),
     ("Last month", "dim_date[date] >= _lm1 && dim_date[date] <= _lm_end"),
     ("This year (to yesterday)", "dim_date[date] >= DATE ( YEAR ( _y ), 1, 1 ) && dim_date[date] <= _y"),
-    ("Custom (choose dates)", "dim_date[date] <= _y"),
+    ("All dates (to yesterday)", "dim_date[date] <= _y"),
 ]
+CUSTOM_PRESET = PERIOD_PRESETS[-1][0]   # Custom 버튼 = 이 프리셋 + Date range 입력 (build_report._period_cells)
 
 MAX_CELLS = 8  # 필터 최대 칸 수
 

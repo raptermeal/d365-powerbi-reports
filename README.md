@@ -34,7 +34,9 @@ python scripts/validate.py    # 생성물 검증
   - 결과 표: 상단 바 아래 전체 폭, 엑셀 Result 컬럼 순서/이름 그대로.
   - 기간 필터(From/To)는 필터 팝업 첫 줄 **Period**(프리셋 드롭다운) + **Date range**(시작일 ~ 종료일).
     기본 프리셋 `This month (to yesterday)` = **당월 1일 ~ 전일**. 프리셋 날짜는 새로 고침 때 `TODAY()`로 다시 계산되어 매일 자동으로 맞춰짐.
-    다른 기간: Yesterday / Last 7 days / Last month / This year (to yesterday), 직접 고르려면 `Custom (choose dates)` 후 Date range
+    다른 기간: Yesterday / Last 7 days / Last month / This year (to yesterday) / All dates (to yesterday).
+    **Date range는 Period 옆 [Custom] 버튼을 눌러야 나타나고 적용됨** (그 전엔 꺼져 있음 — 프리셋과 겹쳐 의미 없는 조합 방지).
+    [Presets]로 돌아가면 Date range는 해제되고 프리셋은 기본값으로 복귀
     다음 달에 다시 생성하지 않으면 칸에는 예전 기간이 보이지만, 저장된 값 그대로면 실제 조회는 오늘 기준 당월 1일 ~ 전일로 계산
 - 결과 컬럼이 엑셀에 아직 없는 리포트(AR10, AP05, AP06, RC01)는 "Specification pending" 안내
 - 화면 노출 글자는 영문. 엑셀의 베트남어 컬럼명은 `extract_spec.py`의 `HEADER_EN`에서 영문 매핑
