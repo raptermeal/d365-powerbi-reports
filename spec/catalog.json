@@ -1784,7 +1784,7 @@
      "header": "Multiline Discount Percentage",
      "kind": "number",
      "int": false,
-     "summable": true,
+     "summable": false,
      "technical": false
     },
     {
@@ -3335,7 +3335,7 @@
      "header": "Discount percentage 1",
      "kind": "number",
      "int": false,
-     "summable": true,
+     "summable": false,
      "technical": false
     },
     {
@@ -6788,7 +6788,7 @@
      "header": "Overdelivery Percentage for Sales",
      "kind": "number",
      "int": false,
-     "summable": true,
+     "summable": false,
      "technical": false
     },
     {
@@ -6796,7 +6796,7 @@
      "header": "Overdelivery Percentage for Transfer orders",
      "kind": "number",
      "int": false,
-     "summable": true,
+     "summable": false,
      "technical": false
     },
     {
@@ -7639,7 +7639,7 @@
      "header": "ReferenceID",
      "kind": "number",
      "int": true,
-     "summable": true,
+     "summable": false,
      "technical": false
     },
     {

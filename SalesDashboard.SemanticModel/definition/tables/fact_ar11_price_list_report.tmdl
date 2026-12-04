@@ -129,7 +129,7 @@ table fact_ar11_price_list_report
 	column 'discount_percentage_1'
 		dataType: double
 		formatString: #,##0.00
-		summarizeBy: sum
+		summarizeBy: none
 		isAvailableInMdx: false
 		sourceColumn: discount_percentage_1
 

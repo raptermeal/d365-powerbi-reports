@@ -59,7 +59,7 @@ table fact_vc01_fg_production_volumn
 	column 'referenceid'
 		dataType: int64
 		formatString: #,##0
-		summarizeBy: sum
+		summarizeBy: none
 		isAvailableInMdx: false
 		sourceColumn: referenceid
 

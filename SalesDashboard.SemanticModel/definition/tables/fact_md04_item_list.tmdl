@@ -230,7 +230,7 @@ table fact_md04_item_list
 	column 'overdelivery_percentage_for_sales'
 		dataType: double
 		formatString: #,##0.00
-		summarizeBy: sum
+		summarizeBy: none
 		isAvailableInMdx: false
 		sourceColumn: overdelivery_percentage_for_sales
 
@@ -238,7 +238,7 @@ table fact_md04_item_list
 	column 'overdelivery_percentage_for_transfer_orders'
 		dataType: double
 		formatString: #,##0.00
-		summarizeBy: sum
+		summarizeBy: none
 		isAvailableInMdx: false
 		sourceColumn: overdelivery_percentage_for_transfer_orders
 
