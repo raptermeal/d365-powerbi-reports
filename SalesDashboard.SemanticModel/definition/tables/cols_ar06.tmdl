@@ -44,7 +44,7 @@ table cols_ar06
 				("Total Credit Limit", NAMEOF ( fact_ar06_customer_aging_report[total_credit_limit] ), 7),
 				("Secured", NAMEOF ( fact_ar06_customer_aging_report[secured] ), 8),
 				("Insecured", NAMEOF ( fact_ar06_customer_aging_report[insecured] ), 9),
-				("Balance as of 04/05/2026", NAMEOF ( fact_ar06_customer_aging_report[balance_as_of_04_05_2026] ), 10),
+				("Balance as of 04/05/2026", NAMEOF ( fact_ar06_customer_aging_report[balance_as_of_04_05_2026_ar06] ), 10),
 				("Periodic Discount", NAMEOF ( fact_ar06_customer_aging_report[periodic_discount] ), 11),
 				("Outstanding Net", NAMEOF ( fact_ar06_customer_aging_report[outstanding_net] ), 12),
 				("Current", NAMEOF ( fact_ar06_customer_aging_report[current] ), 13),

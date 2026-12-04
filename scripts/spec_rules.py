@@ -119,6 +119,19 @@ def column_ref(fact, c):
     return fact["entity"], c["name"]
 
 
+BALANCE = re.compile(r"^(opening|closing|balance)_")
+
+
+def balance_measures(code, fact, primary):
+    """잔액 컬럼 -> 측정값 {컬럼명: (측정값명, MIN|MAX)}. 잔액은 날짜끼리 더하면 안 됨 (반가산):
+    opening_* = 기간 첫날 값, closing_*/balance_* = 마지막 날 값. 기준 날짜(primary)가 없으면 없음"""
+    if not primary:
+        return {}
+    return {c["name"]: (f"{c['name']}_{code.lower()}", "MIN" if c["name"].startswith("opening_") else "MAX")
+            for c in fact["columns"]
+            if c["kind"] == "number" and not c.get("from_dim") and not c["technical"] and BALANCE.match(c["name"])}
+
+
 def dim_links(fact):
     """사실 테이블의 차원 관계: {차원: 키 컬럼명} (차원 키 속성을 가진 첫 컬럼)"""
     links = {}

@@ -8,6 +8,8 @@
 python scripts/build_all.py   # 엑셀 -> spec -> 샘플 데이터 -> 모델 -> 리포트
 python scripts/validate.py    # 생성물 검증
 ```
+클론 직후(엑셀 사양서는 레포에 없음): `python scripts/build_model.py`만 실행 → `DataFolder`가 이 폴더의 `data\` 경로로 채워짐.
+
 그다음 Power BI Desktop에서 `SalesDashboard.pbip`을 열고 **새로 고침**.
 (열려 있던 Desktop 창은 저장하지 말고 닫은 뒤 다시 열 것 — 저장하면 생성물을 덮어씀)
 

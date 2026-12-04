@@ -22,7 +22,7 @@ from pathlib import Path
 
 import datetime
 
-from spec_rules import PERIOD_PRESETS, column_ref, dim_links, plan_filters
+from spec_rules import PERIOD_PRESETS, balance_measures, column_ref, dim_links, plan_filters
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / "SalesDashboard.Report"
@@ -804,6 +804,7 @@ def page_report(name):
              STYLE["note"])])
         return p
     plan, primary, _ = plan_filters(report, fact)
+    balances = balance_measures(code, fact, primary)
     ent = fact["entity"]
     entries = filter_entries(report, fact, plan)
     # 결과 표 = 엑셀 Result 컬럼 전체 (순서/이름 그대로, 기술 컬럼 제외)
@@ -814,6 +815,11 @@ def page_report(name):
         label = c["header"] if seen[c["header"]] == 1 else f"{c['header']} ({seen[c['header']]})"
         labels.append(label)
         t, cname = column_ref(fact, c)   # 차원 속성은 차원 테이블 컬럼
+        if c["name"] in balances and not c.get("from_dim"):   # 잔액 = 측정값 (build_model.balance_measure_tmdl)
+            mname = balances[c["name"]][0]
+            widths[f"{t}.{mname}"] = column_width(t, c["name"], label, c["kind"])
+            fields.append(measure(mname, label, table=t))
+            continue
         widths[f"{t}.{cname}"] = column_width(t, cname, label, c["kind"])
         fields.append(col(t, cname, label))
     n_cols = len(widths)
@@ -831,8 +837,8 @@ def page_report(name):
             highlight=filtered_columns(fact, plan), field_param=field_param)
     p.search_gate({"tbl_result"}, (x, y, tw, th))  # Search 누르기 전엔 표 숨김(조회 안 함), 안내 문구만
     p.filter_popup(entries, {"field": col(cols_tbl, cols_tbl, "Columns"), "count": n_cols,
-                               "refs": [f"'{fp['field']['Column']['Expression']['SourceRef']['Entity']}'[{fp['field']['Column']['Property']}]"
-                                        for fp in fields]})  # 처음엔 숨김, 상단 Search로 열기
+                               "refs": [f"'{f['Expression']['SourceRef']['Entity']}'[{f['Property']}]"
+                                        for f in (next(iter(fp["field"].values())) for fp in fields)]})  # Column 또는 Measure; 처음엔 숨김, 상단 Search로 열기
     p.export_popup([(label, ent, f"Export {fmt} {code}") for fmt, label in PAGINATED["formats"].items()]
                    if report_id else None)
     return p

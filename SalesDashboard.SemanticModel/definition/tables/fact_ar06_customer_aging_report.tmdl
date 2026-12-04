@@ -1,6 +1,15 @@
 /// AR06 Customer Aging Report (엑셀 시트 R_AR06)
 table fact_ar06_customer_aging_report
 
+	/// Balance as of 04/05/2026 (기간 마지막 날 값)
+	measure 'balance_as_of_04_05_2026_ar06' =
+			SUMX (
+			    SUMMARIZE ( fact_ar06_customer_aging_report, fact_ar06_customer_aging_report[legal_entity], fact_ar06_customer_aging_report[code], fact_ar06_customer_aging_report[name], fact_ar06_customer_aging_report[terms_of_payment], fact_ar06_customer_aging_report[currency_code], fact_ar06_customer_aging_report[secured], fact_ar06_customer_aging_report[current], fact_ar06_customer_aging_report[91_120_days], fact_ar06_customer_aging_report[121_180_days], fact_ar06_customer_aging_report[181_360_days], fact_ar06_customer_aging_report[purchase], fact_ar06_customer_aging_report[payment], fact_ar06_customer_aging_report[sales_responsible], fact_ar06_customer_aging_report[sales_responsible_name], fact_ar06_customer_aging_report[junior_supervisor_name], fact_ar06_customer_aging_report[supervisor_name], fact_ar06_customer_aging_report[junior_area_sales_manager_name], fact_ar06_customer_aging_report[area_sales_manager_name], fact_ar06_customer_aging_report[sales_manager_name], fact_ar06_customer_aging_report[a00_business_unit], fact_ar06_customer_aging_report[customer_account], fact_ar06_customer_aging_report[item_number] ),
+			    VAR _d = CALCULATE ( MAX ( fact_ar06_customer_aging_report[posting_date] ) )
+			    RETURN CALCULATE ( SUM ( fact_ar06_customer_aging_report[balance_as_of_04_05_2026] ), fact_ar06_customer_aging_report[posting_date] = _d )
+			)
+		formatString: #,##0
+
 	/// Legal Entity
 	column 'legal_entity'
 		dataType: string

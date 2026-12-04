@@ -215,7 +215,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''fact_ar06_customer_aging_report''[balance_as_of_04_05_2026]'"
+                                "Value": "'''fact_ar06_customer_aging_report''[balance_as_of_04_05_2026_ar06]'"
                               }
                             }
                           ],

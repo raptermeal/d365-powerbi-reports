@@ -1,6 +1,24 @@
 /// AP01 Vendor blance list (엑셀 시트 R_AP01)
 table fact_ap01_vendor_blance_list
 
+	/// Opening Balance (기간 첫날 값)
+	measure 'opening_balance_ap01' =
+			SUMX (
+			    SUMMARIZE ( fact_ap01_vendor_blance_list, fact_ap01_vendor_blance_list[choose], fact_ap01_vendor_blance_list[legal], fact_ap01_vendor_blance_list[vendor], fact_ap01_vendor_blance_list[name], fact_ap01_vendor_blance_list[currency] ),
+			    VAR _d = CALCULATE ( MIN ( fact_ap01_vendor_blance_list[posting_date] ) )
+			    RETURN CALCULATE ( SUM ( fact_ap01_vendor_blance_list[opening_balance] ), fact_ap01_vendor_blance_list[posting_date] = _d )
+			)
+		formatString: #,##0
+
+	/// Closing Balance (기간 마지막 날 값)
+	measure 'closing_balance_ap01' =
+			SUMX (
+			    SUMMARIZE ( fact_ap01_vendor_blance_list, fact_ap01_vendor_blance_list[choose], fact_ap01_vendor_blance_list[legal], fact_ap01_vendor_blance_list[vendor], fact_ap01_vendor_blance_list[name], fact_ap01_vendor_blance_list[currency] ),
+			    VAR _d = CALCULATE ( MAX ( fact_ap01_vendor_blance_list[posting_date] ) )
+			    RETURN CALCULATE ( SUM ( fact_ap01_vendor_blance_list[closing_balance] ), fact_ap01_vendor_blance_list[posting_date] = _d )
+			)
+		formatString: #,##0
+
 	/// Choose
 	column 'choose'
 		dataType: string

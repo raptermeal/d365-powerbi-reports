@@ -1,6 +1,24 @@
 /// GL01 Trial Balance (엑셀 시트 R_GL01)
 table fact_gl01_trial_balance
 
+	/// Opening Balance (기간 첫날 값)
+	measure 'opening_balance_gl01' =
+			SUMX (
+			    SUMMARIZE ( fact_gl01_trial_balance, fact_gl01_trial_balance[legal], fact_gl01_trial_balance[a02_intercompany], fact_gl01_trial_balance[a03_department], fact_gl01_trial_balance[a05_employee], fact_gl01_trial_balance[name] ),
+			    VAR _d = CALCULATE ( MIN ( fact_gl01_trial_balance[posting_date] ) )
+			    RETURN CALCULATE ( SUM ( fact_gl01_trial_balance[opening_balance] ), fact_gl01_trial_balance[posting_date] = _d )
+			)
+		formatString: #,##0
+
+	/// Closing Balance (기간 마지막 날 값)
+	measure 'closing_balance_gl01' =
+			SUMX (
+			    SUMMARIZE ( fact_gl01_trial_balance, fact_gl01_trial_balance[legal], fact_gl01_trial_balance[a02_intercompany], fact_gl01_trial_balance[a03_department], fact_gl01_trial_balance[a05_employee], fact_gl01_trial_balance[name] ),
+			    VAR _d = CALCULATE ( MAX ( fact_gl01_trial_balance[posting_date] ) )
+			    RETURN CALCULATE ( SUM ( fact_gl01_trial_balance[closing_balance] ), fact_gl01_trial_balance[posting_date] = _d )
+			)
+		formatString: #,##0
+
 	/// Legal
 	column 'legal'
 		dataType: string

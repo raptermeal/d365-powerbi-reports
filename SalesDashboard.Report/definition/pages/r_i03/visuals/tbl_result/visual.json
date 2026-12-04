@@ -122,17 +122,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_i03_inventory_movement_report"
                     }
                   },
-                  "Property": "opening_balance"
+                  "Property": "opening_balance_i03"
                 }
               },
-              "queryRef": "fact_i03_inventory_movement_report.opening_balance",
-              "nativeQueryRef": "opening_balance",
+              "queryRef": "fact_i03_inventory_movement_report.opening_balance_i03",
+              "nativeQueryRef": "opening_balance_i03",
               "displayName": "Opening Balance"
             },
             {
@@ -452,17 +452,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_i03_inventory_movement_report"
                     }
                   },
-                  "Property": "closing_balance"
+                  "Property": "closing_balance_i03"
                 }
               },
-              "queryRef": "fact_i03_inventory_movement_report.closing_balance",
-              "nativeQueryRef": "closing_balance",
+              "queryRef": "fact_i03_inventory_movement_report.closing_balance_i03",
+              "nativeQueryRef": "closing_balance_i03",
               "displayName": "Closing Balance"
             }
           ],
@@ -841,7 +841,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_i03_inventory_movement_report.opening_balance"
+            "metadata": "fact_i03_inventory_movement_report.opening_balance_i03"
           }
         },
         {
@@ -1149,7 +1149,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_i03_inventory_movement_report.closing_balance"
+            "metadata": "fact_i03_inventory_movement_report.closing_balance_i03"
           }
         }
       ]

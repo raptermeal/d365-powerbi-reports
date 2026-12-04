@@ -122,32 +122,32 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_i06_inventory_movement_value_during_data_testing_report"
                     }
                   },
-                  "Property": "opening_balance"
+                  "Property": "opening_balance_i06"
                 }
               },
-              "queryRef": "fact_i06_inventory_movement_value_during_data_testing_report.opening_balance",
-              "nativeQueryRef": "opening_balance",
+              "queryRef": "fact_i06_inventory_movement_value_during_data_testing_report.opening_balance_i06",
+              "nativeQueryRef": "opening_balance_i06",
               "displayName": "Opening Balance"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_i06_inventory_movement_value_during_data_testing_report"
                     }
                   },
-                  "Property": "opening_amount"
+                  "Property": "opening_amount_i06"
                 }
               },
-              "queryRef": "fact_i06_inventory_movement_value_during_data_testing_report.opening_amount",
-              "nativeQueryRef": "opening_amount",
+              "queryRef": "fact_i06_inventory_movement_value_during_data_testing_report.opening_amount_i06",
+              "nativeQueryRef": "opening_amount_i06",
               "displayName": "Opening Amount"
             },
             {
@@ -212,32 +212,32 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_i06_inventory_movement_value_during_data_testing_report"
                     }
                   },
-                  "Property": "closing_balance"
+                  "Property": "closing_balance_i06"
                 }
               },
-              "queryRef": "fact_i06_inventory_movement_value_during_data_testing_report.closing_balance",
-              "nativeQueryRef": "closing_balance",
+              "queryRef": "fact_i06_inventory_movement_value_during_data_testing_report.closing_balance_i06",
+              "nativeQueryRef": "closing_balance_i06",
               "displayName": "Closing Balance"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_i06_inventory_movement_value_during_data_testing_report"
                     }
                   },
-                  "Property": "closing_amount"
+                  "Property": "closing_amount_i06"
                 }
               },
-              "queryRef": "fact_i06_inventory_movement_value_during_data_testing_report.closing_amount",
-              "nativeQueryRef": "closing_amount",
+              "queryRef": "fact_i06_inventory_movement_value_during_data_testing_report.closing_amount_i06",
+              "nativeQueryRef": "closing_amount_i06",
               "displayName": "Closing Amount"
             }
           ],
@@ -652,7 +652,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_i06_inventory_movement_value_during_data_testing_report.opening_balance"
+            "metadata": "fact_i06_inventory_movement_value_during_data_testing_report.opening_balance_i06"
           }
         },
         {
@@ -666,7 +666,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_i06_inventory_movement_value_during_data_testing_report.opening_amount"
+            "metadata": "fact_i06_inventory_movement_value_during_data_testing_report.opening_amount_i06"
           }
         },
         {
@@ -736,7 +736,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_i06_inventory_movement_value_during_data_testing_report.closing_balance"
+            "metadata": "fact_i06_inventory_movement_value_during_data_testing_report.closing_balance_i06"
           }
         },
         {
@@ -750,7 +750,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_i06_inventory_movement_value_during_data_testing_report.closing_amount"
+            "metadata": "fact_i06_inventory_movement_value_during_data_testing_report.closing_amount_i06"
           }
         }
       ]

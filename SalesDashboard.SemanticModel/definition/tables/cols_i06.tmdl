@@ -41,12 +41,12 @@ table cols_i06
 				("Item Number", NAMEOF ( fact_i06_inventory_movement_value_during_data_testing_report[item_number] ), 4),
 				("Item Name", NAMEOF ( dim_item[item_name] ), 5),
 				("UOM", NAMEOF ( dim_item[unit] ), 6),
-				("Opening Balance", NAMEOF ( fact_i06_inventory_movement_value_during_data_testing_report[opening_balance] ), 7),
-				("Opening Amount", NAMEOF ( fact_i06_inventory_movement_value_during_data_testing_report[opening_amount] ), 8),
+				("Opening Balance", NAMEOF ( fact_i06_inventory_movement_value_during_data_testing_report[opening_balance_i06] ), 7),
+				("Opening Amount", NAMEOF ( fact_i06_inventory_movement_value_during_data_testing_report[opening_amount_i06] ), 8),
 				("Received Quantity", NAMEOF ( fact_i06_inventory_movement_value_during_data_testing_report[received_quantity] ), 9),
 				("Received Amount", NAMEOF ( fact_i06_inventory_movement_value_during_data_testing_report[received_amount] ), 10),
 				("Issued Quantity", NAMEOF ( fact_i06_inventory_movement_value_during_data_testing_report[issued_quantity] ), 11),
 				("Issued Amount", NAMEOF ( fact_i06_inventory_movement_value_during_data_testing_report[issued_amount] ), 12),
-				("Closing Balance", NAMEOF ( fact_i06_inventory_movement_value_during_data_testing_report[closing_balance] ), 13),
-				("Closing Amount", NAMEOF ( fact_i06_inventory_movement_value_during_data_testing_report[closing_amount] ), 14)
+				("Closing Balance", NAMEOF ( fact_i06_inventory_movement_value_during_data_testing_report[closing_balance_i06] ), 13),
+				("Closing Amount", NAMEOF ( fact_i06_inventory_movement_value_during_data_testing_report[closing_amount_i06] ), 14)
 				}

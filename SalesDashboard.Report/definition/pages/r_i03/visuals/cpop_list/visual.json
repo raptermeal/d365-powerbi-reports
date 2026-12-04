@@ -194,7 +194,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''fact_i03_inventory_movement_report''[opening_balance]'"
+                                "Value": "'''fact_i03_inventory_movement_report''[opening_balance_i03]'"
                               }
                             }
                           ],
@@ -348,7 +348,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''fact_i03_inventory_movement_report''[closing_balance]'"
+                                "Value": "'''fact_i03_inventory_movement_report''[closing_balance_i03]'"
                               }
                             }
                           ]

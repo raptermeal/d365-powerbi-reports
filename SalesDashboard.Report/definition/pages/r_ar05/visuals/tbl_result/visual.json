@@ -92,17 +92,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_ar05_ar_debt_reconciliation_report"
                     }
                   },
-                  "Property": "opening_balance"
+                  "Property": "opening_balance_ar05"
                 }
               },
-              "queryRef": "fact_ar05_ar_debt_reconciliation_report.opening_balance",
-              "nativeQueryRef": "opening_balance",
+              "queryRef": "fact_ar05_ar_debt_reconciliation_report.opening_balance_ar05",
+              "nativeQueryRef": "opening_balance_ar05",
               "displayName": "Opening Balance"
             },
             {
@@ -182,17 +182,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "fact_ar05_ar_debt_reconciliation_report"
                     }
                   },
-                  "Property": "closing_balance"
+                  "Property": "closing_balance_ar05"
                 }
               },
-              "queryRef": "fact_ar05_ar_debt_reconciliation_report.closing_balance",
-              "nativeQueryRef": "closing_balance",
+              "queryRef": "fact_ar05_ar_debt_reconciliation_report.closing_balance_ar05",
+              "nativeQueryRef": "closing_balance_ar05",
               "displayName": "Closing Balance"
             }
           ],
@@ -543,7 +543,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_ar05_ar_debt_reconciliation_report.opening_balance"
+            "metadata": "fact_ar05_ar_debt_reconciliation_report.opening_balance_ar05"
           }
         },
         {
@@ -627,7 +627,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_ar05_ar_debt_reconciliation_report.closing_balance"
+            "metadata": "fact_ar05_ar_debt_reconciliation_report.closing_balance_ar05"
           }
         }
       ]
