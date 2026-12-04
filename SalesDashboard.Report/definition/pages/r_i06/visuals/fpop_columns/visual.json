@@ -3,11 +3,11 @@
   "name": "fpop_columns",
   "position": {
     "x": 230,
-    "y": 499,
-    "z": 31000,
+    "y": 409,
+    "z": 25000,
     "width": 132,
     "height": 42,
-    "tabOrder": 31000
+    "tabOrder": 25000
   },
   "visual": {
     "visualType": "actionButton",

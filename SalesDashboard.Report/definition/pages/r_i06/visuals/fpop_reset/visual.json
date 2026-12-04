@@ -3,11 +3,11 @@
   "name": "fpop_reset",
   "position": {
     "x": 918,
-    "y": 499,
-    "z": 32000,
+    "y": 409,
+    "z": 26000,
     "width": 132,
     "height": 42,
-    "tabOrder": 32000
+    "tabOrder": 26000
   },
   "visual": {
     "visualType": "actionButton",
@@ -354,7 +354,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Clear all filters (back to default period: 1st of month ~ yesterday)'"
+                  "Value": "'Clear all filters (including Date range = all dates)'"
                 }
               }
             }

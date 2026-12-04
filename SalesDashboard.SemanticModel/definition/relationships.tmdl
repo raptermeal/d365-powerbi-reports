@@ -729,8 +729,3 @@ relationship fact_vc04_cb_adjust__date
 relationship fact_gc05_freight_weight_manifest__date
 	fromColumn: fact_gc05_freight_weight_manifest.'posting_date'
 	toColumn: dim_date.'date'
-
-relationship period_preset__date
-	crossFilteringBehavior: bothDirections
-	fromColumn: period_preset.'date'
-	toColumn: dim_date.'date'

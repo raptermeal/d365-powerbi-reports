@@ -109,4 +109,3 @@ ref table fact_gc04_driver_vehicle_id
 ref table cols_gc04
 ref table fact_gc05_freight_weight_manifest
 ref table cols_gc05
-ref table period_preset

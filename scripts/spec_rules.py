@@ -1,7 +1,7 @@
 """사양(엑셀 Filter 필드) -> 화면 필터 / 모델 관계 결정 규칙. build_model.py, build_report.py 공용.
 
 필터 종류:
-  period   From/To 날짜 -> Start Date / End Date 슬라이서 (2칸, 기본 = 이번 달). 리포트당 1개
+  period   From/To 날짜 -> Date range 슬라이서 (dim_date, 기본 = 생성 시점 당월 1일 ~ 전일). 리포트당 1개
   between  두 번째 From/To 날짜 -> 해당 날짜 컬럼 Between 슬라이서 (2칸)
   before   단일 기준일 (Balance Date, As on ...) -> 기준 날짜 컬럼 Before 슬라이서
   datepart Month / Year -> dim_date 드롭다운 (기준 날짜 컬럼과 관계 필요)
@@ -11,17 +11,6 @@
 """
 import re
 
-
-# 조회기간 프리셋 (순서 = 드롭다운 순서, 첫 번째 = 기본값). 조건은 DAX (_y = 전일, _m1 = 당월 1일, _lm1/_lm_end = 전월)
-PERIOD_PRESETS = [
-    ("This month (to yesterday)", "dim_date[date] >= _m1 && dim_date[date] <= _y"),
-    ("Yesterday", "dim_date[date] = _y"),
-    ("Last 7 days", "dim_date[date] >= _y - 6 && dim_date[date] <= _y"),
-    ("Last month", "dim_date[date] >= _lm1 && dim_date[date] <= _lm_end"),
-    ("This year (to yesterday)", "dim_date[date] >= DATE ( YEAR ( _y ), 1, 1 ) && dim_date[date] <= _y"),
-    ("All dates (to yesterday)", "dim_date[date] <= _y"),
-]
-CUSTOM_PRESET = PERIOD_PRESETS[-1][0]   # Custom 버튼 = 이 프리셋 + Date range 입력 (build_report._period_cells)
 
 MAX_CELLS = 8  # 필터 최대 칸 수
 
