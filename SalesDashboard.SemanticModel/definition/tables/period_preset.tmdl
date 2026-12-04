@@ -48,5 +48,5 @@ table period_preset
 				SELECTCOLUMNS ( FILTER ( dim_date, dim_date[date] >= _y - 6 && dim_date[date] <= _y ), "preset", "Last 7 days", "preset_order", 3, "date", dim_date[date] ),
 				SELECTCOLUMNS ( FILTER ( dim_date, dim_date[date] >= _lm1 && dim_date[date] <= _lm_end ), "preset", "Last month", "preset_order", 4, "date", dim_date[date] ),
 				SELECTCOLUMNS ( FILTER ( dim_date, dim_date[date] >= DATE ( YEAR ( _y ), 1, 1 ) && dim_date[date] <= _y ), "preset", "This year (to yesterday)", "preset_order", 5, "date", dim_date[date] ),
-				SELECTCOLUMNS ( FILTER ( dim_date, dim_date[date] <= _y ), "preset", "Custom (choose dates)", "preset_order", 6, "date", dim_date[date] )
+				SELECTCOLUMNS ( FILTER ( dim_date, dim_date[date] <= _y ), "preset", "All dates (to yesterday)", "preset_order", 6, "date", dim_date[date] )
 				)

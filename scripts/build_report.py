@@ -22,7 +22,7 @@ from pathlib import Path
 
 import datetime
 
-from spec_rules import PERIOD_PRESETS, balance_measures, column_ref, dim_links, plan_filters
+from spec_rules import CUSTOM_PRESET, PERIOD_PRESETS, balance_measures, column_ref, dim_links, plan_filters
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / "SalesDashboard.Report"
@@ -156,6 +156,13 @@ STYLE = {
     "reset_button": {"label": "Reset", "size": FONT["body"], "background": COLOR["surface"],
                      "border": COLOR["border"], "font": COLOR["text"],
                      "tooltip": "Clear all filters (back to default period: 1st of month ~ yesterday)"},
+    # 기간 칸: [Custom] = 날짜 직접 입력 모드, [Presets] = 프리셋 드롭다운으로 복귀
+    "custom_button": {"custom_label": "Custom", "presets_label": "Presets", "size": FONT["body"],
+                      "background": COLOR["surface"], "border": COLOR["border"], "font": COLOR["text"],
+                      "custom_tooltip": "Choose your own start and end dates",
+                      "presets_tooltip": "Back to preset periods (This month, Yesterday, ...)",
+                      "custom_text": "Custom dates",
+                      "date_off_text": "Click Custom to choose dates"},
     "popup": {  # 팝업 공통 (Filters / Export)
         "item_size": FONT["body"],
         "close_label": "✕",
@@ -204,6 +211,14 @@ def color(hex_):
 def props(**kw):
     """{"properties": {...}} - 값은 자동으로 리터럴 변환 (color()로 감싼 건 그대로)"""
     return {"properties": {k: (v if isinstance(v, dict) else lit(v)) for k, v in kw.items()}}
+
+
+def slicer_filter(entity, column, values):
+    """목록 슬라이서 선택 상태 (objects.general). 슬라이서 기본값과 데이터 책갈피가 같이 씀"""
+    ref = {"Column": {"Expression": {"SourceRef": {"Source": "s"}}, "Property": column}}
+    cond = {"In": {"Expressions": [ref], "Values": [[lit(v)["expr"]] for v in values]}}
+    return [{"properties": {"filter": {"filter": {
+        "Version": 2, "From": [{"Name": "s", "Entity": entity, "Type": 0}], "Where": [{"Condition": cond}]}}}}]
 
 
 def with_state(entry, state):
@@ -430,11 +445,11 @@ class Page:
                     "Left": {"Comparison": {"ComparisonKind": 2, "Left": ref, "Right": dt(start)}},
                     "Right": {"Comparison": {"ComparisonKind": 3, "Left": ref,
                                              "Right": dt(end + datetime.timedelta(days=1))}}}}
+                objects["general"] = [{"properties": {"filter": {"filter": {
+                    "Version": 2, "From": [{"Name": "s", "Entity": entity, "Type": 0}],
+                    "Where": [{"Condition": cond}]}}}}]
             else:  # 목록 선택
-                cond = {"In": {"Expressions": [ref], "Values": [[lit(v)["expr"]] for v in defaults]}}
-            objects["general"] = [{"properties": {"filter": {"filter": {
-                "Version": 2, "From": [{"Name": "s", "Entity": entity, "Type": 0}],
-                "Where": [{"Condition": cond}]}}}}]
+                objects["general"] = slicer_filter(entity, prop, defaults)
         self.chart(vid, pos, "slicer", {"Values": [field]}, objects=objects, framed=False)
 
     def filter_popup(self, filters, columns_field=None):
@@ -525,12 +540,73 @@ class Page:
         L, s = LAYOUT, STYLE["filter"]
         cols, pad = L["fpop_cols"], L["fpop_pad"]
         lh, ch, rg, cg = L["fpop_label_h"], L["fpop_control_h"], L["fpop_row_gap"], L["fpop_col_gap"]
+        cells = {}
         for i, (vid, field, label, mode, *rest) in enumerate(filters):
             r, c = divmod(i, cols)
             x = x0 + pad + c * (cell_w + cg)
             y = y0 + L["fpop_head_h"] + r * (lh + ch + rg)
+            cells[vid] = (x, y + lh)
             self.text(f"{vid}_label", (x, y, cell_w, lh), [(label, STYLE["label"])])
-            self.slicer(vid, (x, y + lh, cell_w, ch), field, mode, defaults=rest[1] if len(rest) > 1 else None)
+            if field is PRESET_FIELD:   # Period + Custom 버튼 (Date range 칸은 아래 DATE_FIELD에서)
+                self._period_cell(vid, (x, y + lh, cell_w, ch), rest[1])
+            elif field is DATE_FIELD and self._period_vids:
+                self._date_cell(vid, (x, y + lh, cell_w, ch))
+            else:
+                self.slicer(vid, (x, y + lh, cell_w, ch), field, mode, defaults=rest[1] if len(rest) > 1 else None)
+        if self._period_vids:
+            self._period_bookmarks()
+
+    # --- 기간: 프리셋 드롭다운 + [Custom] 버튼. Date range는 Custom일 때만 보이고 적용됨 ---
+    # 숨겨진 슬라이서도 선택값은 적용되므로, 모드를 바꿀 때 책갈피가 두 슬라이서 선택값도 함께 맞춤:
+    #   presets 모드 = 드롭다운 표시 + 첫 프리셋 선택, Date range 숨김 + 선택 해제
+    #   custom  모드 = 'Custom dates' 표시 + CUSTOM_PRESET(전체 기간) 선택, Date range 표시 (사용자가 입력)
+    _period_vids = None
+
+    def _period_cell(self, vid, pos, defaults):
+        L, st = LAYOUT, STYLE["custom_button"]
+        x, y, w, h = pos
+        bw = L["action_btn_w"]
+        self.slicer(vid, (x, y, w - bw - 8, h), PRESET_FIELD, "Single", defaults=defaults)
+        self.text(f"{vid}_custom_text", (x, y, w - bw - 8, h), [(st["custom_text"], STYLE["body"])])
+        bstate = {"font": st["font"], "bold": False}
+        for key in ("custom", "presets"):
+            self.button(f"{vid}_{key}_btn", (x + w - bw, y + (h - L["action_btn_h"]) / 2, bw, L["action_btn_h"]),
+                        st[f"{key}_label"],
+                        {"type": "Bookmark", "bookmark": f"bm_period_{key}_{self.name}", "tooltip": st[f"{key}_tooltip"]},
+                        st["size"], {"default": bstate, "hover": bstate, "press": bstate},
+                        background=st["background"], radius=L["radius"], border=st["border"])
+        self._period_vids = {"preset": vid}
+        self._set_hidden(f"{vid}_custom_text", f"{vid}_presets_btn")
+
+    def _date_cell(self, vid, pos):
+        self.slicer(vid, pos, DATE_FIELD, "Between")
+        x, y, w, h = pos
+        self.text(f"{vid}_off", (x, y, w, h), [(STYLE["custom_button"]["date_off_text"], STYLE["note"])])
+        self._period_vids["date"] = vid
+        self._set_hidden(vid)
+
+    def _set_hidden(self, *vids):
+        for v in self.visuals:
+            if v["name"] in vids:
+                v["isHidden"] = True
+
+    def _period_bookmarks(self):
+        p, d = self._period_vids["preset"], self._period_vids.get("date")
+        preset_filter = lambda value: slicer_filter("period_preset", "preset", [value])
+        for mode in ("presets", "custom"):
+            custom = mode == "custom"
+            show = {p: not custom, f"{p}_custom_btn": not custom, f"{p}_custom_text": custom,
+                    f"{p}_presets_btn": custom}
+            if d:
+                show.update({d: custom, f"{d}_off": not custom})
+            vtype = {p: "slicer", **({d: "slicer"} if d else {})}
+            states = [(v, vtype.get(v, "actionButton" if v.endswith("_btn") else "textbox"), not s)
+                      for v, s in show.items()]
+            data = {p: preset_filter(CUSTOM_PRESET if custom else PERIOD_PRESETS[0][0])}
+            if d:
+                data[d] = None   # 선택 해제 (custom 모드에서도 빈 상태로 시작 -> 사용자가 날짜 입력)
+            self.bookmarks.append(self.bookmark_json(f"bm_period_{mode}_{self.name}",
+                                                     f"Period {mode} - {self.display}", states, data=data))
     def _filter_footer(self, x0, y0, w, h, with_columns=False):
         """하단: 왼쪽 [Columns] (컬럼 선택 팝업), 오른쪽 [Search] [Reset]  (Search = 확인 및 조회)"""
         L, pad = LAYOUT, LAYOUT["fpop_pad"]
@@ -614,8 +690,10 @@ class Page:
                   [("Click Search to set the filters and load data.", STYLE["note"])])
         self.gate_results = [(v["name"], v["visual"]["visualType"]) for v in hidden]  # 책갈피는 filter_popup에서
 
-    def bookmark_json(self, name, display, states, navigate=False):
-        """표시 전용 책갈피: states = [(비주얼, 타입, 숨김여부)]. 대상 비주얼에만 적용, 필터/데이터는 안 건드림"""
+    def bookmark_json(self, name, display, states, navigate=False, data=None):
+        """표시 책갈피: states = [(비주얼, 타입, 숨김여부)]. 대상 비주얼에만 적용
+        data = {슬라이서: objects.general 또는 None(선택 해제)} -> 그 슬라이서 선택값도 바꿈. 없으면 필터/데이터는 안 건드림"""
+        data = data or {}
         names = [vid for vid, _, _ in states]
         containers, groups = {}, {}
         for vid, vtype, hidden in states:
@@ -623,6 +701,9 @@ class Page:
                 groups[vid] = {"isHidden": hidden}
                 continue
             sv = {"visualType": vtype, "objects": {}}
+            if vid in data:   # Desktop 책갈피 형식: 선택값 = objects.merge.general, 해제 = objects.remove.general
+                sv["objects"] = ({"merge": {"general": data[vid]}} if data[vid] is not None
+                                 else {"remove": {"general": [{"properties": {"filter": {}}}]}})
             if hidden:
                 sv["display"] = {"mode": "hidden"}
             containers[vid] = {"singleVisual": sv}
@@ -631,7 +712,7 @@ class Page:
             "displayName": display,
             "name": name,
             "options": {"targetVisualNames": names, "applyOnlyToTargetVisuals": True,
-                        "suppressData": True, "suppressActiveSection": not navigate},
+                        "suppressData": not data, "suppressActiveSection": not navigate},
             "explorationState": {
                 "version": "1.3",
                 "activeSection": self.name,

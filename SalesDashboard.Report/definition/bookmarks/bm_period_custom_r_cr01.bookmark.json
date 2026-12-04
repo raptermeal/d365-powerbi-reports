@@ -1,0 +1,133 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Period custom - CR01  Checking Technology recipe unposted D365",
+  "name": "bm_period_custom_r_cr01",
+  "options": {
+    "targetVisualNames": [
+      "sl_1_preset",
+      "sl_1_preset_custom_btn",
+      "sl_1_preset_custom_text",
+      "sl_1_preset_presets_btn",
+      "sl_1",
+      "sl_1_off"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": false,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_cr01",
+    "sections": {
+      "r_cr01": {
+        "visualContainers": {
+          "sl_1_preset": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "s",
+                                "Entity": "period_preset",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "s"
+                                            }
+                                          },
+                                          "Property": "preset"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'All dates (to yesterday)'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sl_1_preset_custom_btn": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "sl_1_preset_custom_text": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "sl_1_preset_presets_btn": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "sl_1": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "remove": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {}
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "sl_1_off": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
