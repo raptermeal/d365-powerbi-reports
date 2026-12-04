@@ -1,0 +1,58 @@
+/// MD02 Customer Address List (엑셀 시트 R_MD02)
+table fact_md02_customer_address_list
+
+	/// Customer Account
+	column 'customer_account'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_account
+
+	/// Address Description
+	column 'address_description'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: address_description
+
+	/// District Name
+	column 'district_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: district_name
+
+	/// Location Role
+	column 'location_role'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: location_role
+
+	/// Address Street
+	column 'address_street'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: address_street
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_md02_customer_address_list = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_md02_customer_address_list"),
+					Typed = Table.TransformColumnTypes(Source, {{"customer_account", type text}, {"address_description", type text}, {"district_name", type text}, {"location_role", type text}, {"address_street", type text}, {"item_number", type text}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

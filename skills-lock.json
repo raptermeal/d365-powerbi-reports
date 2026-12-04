@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "find-skills": {
+      "commit": "48b26c69ffee94fe2208b77230204f5200d76a80",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "tmdl": {
+      "commit": "5f09fd9847eda14a5b1299f251f9756be7973061",
+      "computedHash": "e716ff36faefe5bf150a5a578fee5690753664aa4c106ac61bca4fda2c106d2a",
+      "skillPath": "plugins/pbip/skills/tmdl/SKILL.md",
+      "source": "data-goblin/power-bi-agentic-development",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

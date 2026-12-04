@@ -1,0 +1,67 @@
+/// AR12 표시 컬럼 선택 (필드 매개 변수)
+table cols_ar12
+
+	column cols_ar12
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_ar12_order
+
+		relatedColumnDetails
+			groupByColumn: cols_ar12_fields
+
+	column cols_ar12_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_ar12_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_ar12_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_ar12 = calculated
+		mode: import
+		source =
+				{
+				("Rebate management header number", NAMEOF ( fact_ar12_rebate_management_deal_report[rebate_management_header_number] ), 0),
+				("Rebate management line number", NAMEOF ( fact_ar12_rebate_management_deal_report[rebate_management_line_number] ), 1),
+				("Type", NAMEOF ( fact_ar12_rebate_management_deal_report[type] ), 2),
+				("Description", NAMEOF ( fact_ar12_rebate_management_deal_report[description] ), 3),
+				("Company", NAMEOF ( dim_customer[customer_name] ), 4),
+				("Account code", NAMEOF ( fact_ar12_rebate_management_deal_report[account_code] ), 5),
+				("Account relation", NAMEOF ( fact_ar12_rebate_management_deal_report[account_relation] ), 6),
+				("Item code", NAMEOF ( fact_ar12_rebate_management_deal_report[item_code] ), 7),
+				("Item relation", NAMEOF ( fact_ar12_rebate_management_deal_report[item_relation] ), 8),
+				("Unit type", NAMEOF ( fact_ar12_rebate_management_deal_report[unit_type] ), 9),
+				("Variant number", NAMEOF ( fact_ar12_rebate_management_deal_report[variant_number] ), 10),
+				("Site", NAMEOF ( fact_ar12_rebate_management_deal_report[site] ), 11),
+				("Warehouse", NAMEOF ( fact_ar12_rebate_management_deal_report[warehouse] ), 12),
+				("Rebate status", NAMEOF ( fact_ar12_rebate_management_deal_report[rebate_status] ), 13),
+				("Active", NAMEOF ( fact_ar12_rebate_management_deal_report[active] ), 14),
+				("Approval status", NAMEOF ( fact_ar12_rebate_management_deal_report[approval_status] ), 15),
+				("From date", NAMEOF ( fact_ar12_rebate_management_deal_report[from_date] ), 16),
+				("To date", NAMEOF ( fact_ar12_rebate_management_deal_report[to_date] ), 17),
+				("Posting Profile", NAMEOF ( fact_ar12_rebate_management_deal_report[posting_profile] ), 18),
+				("Currency", NAMEOF ( fact_ar12_rebate_management_deal_report[currency] ), 19),
+				("Terms Of Payment", NAMEOF ( fact_ar12_rebate_management_deal_report[terms_of_payment] ), 20),
+				("Amount per kg", NAMEOF ( fact_ar12_rebate_management_deal_report[amount_per_kg] ), 21),
+				("Payment Discount", NAMEOF ( fact_ar12_rebate_management_deal_report[payment_discount] ), 22),
+				("Personal Income Tax Deduct", NAMEOF ( fact_ar12_rebate_management_deal_report[personal_income_tax_deduct] ), 23),
+				("5Class Kind", NAMEOF ( fact_ar12_rebate_management_deal_report[5class_kind] ), 24),
+				("5Class Sub Group", NAMEOF ( fact_ar12_rebate_management_deal_report[5class_sub_group] ), 25),
+				("5Class Type", NAMEOF ( fact_ar12_rebate_management_deal_report[5class_type] ), 26),
+				("5Class Ultra Group", NAMEOF ( fact_ar12_rebate_management_deal_report[5class_ultra_group] ), 27),
+				("Journal", NAMEOF ( fact_ar12_rebate_management_deal_report[journal] ), 28),
+				("Line", NAMEOF ( fact_ar12_rebate_management_deal_report[line] ), 29)
+				}

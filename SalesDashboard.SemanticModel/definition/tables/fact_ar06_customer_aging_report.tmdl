@@ -1,0 +1,266 @@
+/// AR06 Customer Aging Report (엑셀 시트 R_AR06)
+table fact_ar06_customer_aging_report
+
+	/// Legal Entity
+	column 'legal_entity'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal_entity
+
+	/// Code
+	column 'code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: code
+
+	/// Name
+	column 'name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: name
+
+	/// Terms Of Payment
+	column 'terms_of_payment'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: terms_of_payment
+
+	/// Currency Code
+	column 'currency_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency_code
+
+	/// Total Credit Limit
+	column 'total_credit_limit'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: total_credit_limit
+
+	/// Secured
+	column 'secured'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: secured
+
+	/// Insecured
+	column 'insecured'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: insecured
+
+	/// Balance as of 04/05/2026
+	column 'balance_as_of_04_05_2026'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: balance_as_of_04_05_2026
+
+	/// Periodic Discount
+	column 'periodic_discount'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: periodic_discount
+
+	/// Outstanding Net
+	column 'outstanding_net'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: outstanding_net
+
+	/// Current
+	column 'current'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: current
+
+	/// 1-90 Days
+	column '1_90_days'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 1_90_days
+
+	/// 91-120 Days
+	column '91_120_days'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 91_120_days
+
+	/// 121-180 Days
+	column '121_180_days'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 121_180_days
+
+	/// 181-360 Days
+	column '181_360_days'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 181_360_days
+
+	/// Over 360 Days
+	column 'over_360_days'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: over_360_days
+
+	/// Purchase
+	column 'purchase'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: purchase
+
+	/// Payment
+	column 'payment'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: payment
+
+	/// Sales responsible
+	column 'sales_responsible'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sales_responsible
+
+	/// Sales responsible name
+	column 'sales_responsible_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sales_responsible_name
+
+	/// Junior Supervisor
+	column 'junior_supervisor'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: junior_supervisor
+
+	/// Junior Supervisor Name
+	column 'junior_supervisor_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: junior_supervisor_name
+
+	/// Supervisor
+	column 'supervisor'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: supervisor
+
+	/// Supervisor Name
+	column 'supervisor_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: supervisor_name
+
+	/// Junior Area Sales Manager
+	column 'junior_area_sales_manager'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: junior_area_sales_manager
+
+	/// Junior Area Sales Manager Name
+	column 'junior_area_sales_manager_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: junior_area_sales_manager_name
+
+	/// Area Sales Manager
+	column 'area_sales_manager'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: area_sales_manager
+
+	/// Area Sales Manager Name
+	column 'area_sales_manager_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: area_sales_manager_name
+
+	/// Sales Manager
+	column 'sales_manager'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: sales_manager
+
+	/// Sales Manager Name
+	column 'sales_manager_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sales_manager_name
+
+	/// A00 Business Unit
+	column 'a00_business_unit'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a00_business_unit
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'customer_account'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_account
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'posting_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: posting_date
+	partition fact_ar06_customer_aging_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ar06_customer_aging_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal_entity", type text}, {"code", type text}, {"name", type text}, {"terms_of_payment", type text}, {"currency_code", type text}, {"total_credit_limit", Int64.Type}, {"secured", type text}, {"insecured", Int64.Type}, {"balance_as_of_04_05_2026", Int64.Type}, {"periodic_discount", type number}, {"outstanding_net", Int64.Type}, {"current", type text}, {"1_90_days", Int64.Type}, {"91_120_days", type text}, {"121_180_days", type text}, {"181_360_days", type text}, {"over_360_days", Int64.Type}, {"purchase", type text}, {"payment", type text}, {"sales_responsible", type text}, {"sales_responsible_name", type text}, {"junior_supervisor", Int64.Type}, {"junior_supervisor_name", type text}, {"supervisor", Int64.Type}, {"supervisor_name", type text}, {"junior_area_sales_manager", Int64.Type}, {"junior_area_sales_manager_name", type text}, {"area_sales_manager", Int64.Type}, {"area_sales_manager_name", type text}, {"sales_manager", Int64.Type}, {"sales_manager_name", type text}, {"a00_business_unit", type text}, {"customer_account", type text}, {"item_number", type text}, {"posting_date", type date}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

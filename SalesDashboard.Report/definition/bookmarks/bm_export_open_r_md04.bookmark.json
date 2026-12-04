@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Open export - MD04  Item List",
+  "name": "bm_export_open_r_md04",
+  "options": {
+    "targetVisualNames": [
+      "grp_export"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_md04",
+    "sections": {
+      "r_md04": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_export": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

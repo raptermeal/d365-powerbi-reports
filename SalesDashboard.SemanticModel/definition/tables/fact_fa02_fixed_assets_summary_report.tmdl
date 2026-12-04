@@ -1,0 +1,138 @@
+/// FA02 Fixed Assets Summary Report (엑셀 시트 R_FA02)
+table fact_fa02_fixed_assets_summary_report
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// No.
+	column 'no'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: no
+
+	/// Name
+	column 'name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: name
+
+	/// FA Number
+	column 'fa_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: fa_number
+
+	/// Asset Group
+	column 'asset_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: asset_group
+
+	/// BU
+	column 'bu'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: bu
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Depreciation Account
+	column 'depreciation_account'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: depreciation_account
+
+	/// FA Account
+	column 'fa_account'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: fa_account
+
+	/// Fee Account
+	column 'fee_account'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: fee_account
+
+	/// A01_Cost
+	column 'a01_cost'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a01_cost
+
+	/// A03_Dep
+	column 'a03_dep'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a03_dep
+
+	/// Quantity
+	column 'quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity
+
+	/// Date Used
+	column 'date_used'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date_used
+
+	/// FA Opening
+	column 'fa_opening'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: fa_opening
+
+	/// FA Arising During The Period
+	column 'fa_arising_during_the_period'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: fa_arising_during_the_period
+
+	/// Life Time
+	column 'life_time'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: life_time
+
+	/// FA Closing
+	column 'fa_closing'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: fa_closing
+	partition fact_fa02_fixed_assets_summary_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_fa02_fixed_assets_summary_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"no", type text}, {"name", type text}, {"fa_number", type text}, {"asset_group", type text}, {"bu", type text}, {"site", type text}, {"depreciation_account", type text}, {"fa_account", type text}, {"fee_account", type text}, {"a01_cost", type text}, {"a03_dep", type text}, {"quantity", Int64.Type}, {"date_used", type date}, {"fa_opening", type text}, {"fa_arising_during_the_period", type text}, {"life_time", Int64.Type}, {"fa_closing", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

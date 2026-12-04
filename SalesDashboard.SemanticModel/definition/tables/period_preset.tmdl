@@ -1,0 +1,52 @@
+/// 조회기간 프리셋 (dim_date와 양방향 관계). 필터 팝업의 Period 드롭다운
+table period_preset
+
+	/// 적용 시작일 = 프리셋 + Date range 선택으로 걸러진 날짜의 처음 (Export 매개변수 등)
+	measure 'Period Start' = MIN ( dim_date[date] )
+		formatString: yyyy-mm-dd
+
+	/// 적용 종료일
+	measure 'Period End' = MAX ( dim_date[date] )
+		formatString: yyyy-mm-dd
+
+	/// 표 제목에 표시하는 적용 기간
+	measure 'Period Label' = "Period: " & FORMAT ( [Period Start], "yyyy-mm-dd" ) & " ~ " & FORMAT ( [Period End], "yyyy-mm-dd" )
+
+	column preset
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [preset]
+		sortByColumn: preset_order
+
+	column preset_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [preset_order]
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [date]
+
+	partition period_preset = calculated
+		mode: import
+		source =
+				VAR _y = TODAY () - 1
+				VAR _m1 = DATE ( YEAR ( _y ), MONTH ( _y ), 1 )
+				VAR _lm_end = _m1 - 1
+				VAR _lm1 = DATE ( YEAR ( _lm_end ), MONTH ( _lm_end ), 1 )
+				RETURN UNION (
+				SELECTCOLUMNS ( FILTER ( dim_date, dim_date[date] >= _m1 && dim_date[date] <= _y ), "preset", "This month (to yesterday)", "preset_order", 1, "date", dim_date[date] ),
+				SELECTCOLUMNS ( FILTER ( dim_date, dim_date[date] = _y ), "preset", "Yesterday", "preset_order", 2, "date", dim_date[date] ),
+				SELECTCOLUMNS ( FILTER ( dim_date, dim_date[date] >= _y - 6 && dim_date[date] <= _y ), "preset", "Last 7 days", "preset_order", 3, "date", dim_date[date] ),
+				SELECTCOLUMNS ( FILTER ( dim_date, dim_date[date] >= _lm1 && dim_date[date] <= _lm_end ), "preset", "Last month", "preset_order", 4, "date", dim_date[date] ),
+				SELECTCOLUMNS ( FILTER ( dim_date, dim_date[date] >= DATE ( YEAR ( _y ), 1, 1 ) && dim_date[date] <= _y ), "preset", "This year (to yesterday)", "preset_order", 5, "date", dim_date[date] ),
+				SELECTCOLUMNS ( FILTER ( dim_date, dim_date[date] <= _y ), "preset", "Custom (choose dates)", "preset_order", 6, "date", dim_date[date] )
+				)

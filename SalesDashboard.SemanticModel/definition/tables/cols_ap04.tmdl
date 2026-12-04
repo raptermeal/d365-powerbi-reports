@@ -1,0 +1,115 @@
+/// AP04 표시 컬럼 선택 (필드 매개 변수)
+table cols_ap04
+
+	column cols_ap04
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_ap04_order
+
+		relatedColumnDetails
+			groupByColumn: cols_ap04_fields
+
+	column cols_ap04_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_ap04_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_ap04_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_ap04 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_ap04_po_to_payment_retail_report[legal] ), 0),
+				("Pag Number", NAMEOF ( fact_ap04_po_to_payment_retail_report[pag_number] ), 1),
+				("Pag Created Date", NAMEOF ( fact_ap04_po_to_payment_retail_report[pag_created_date] ), 2),
+				("Vendor Code", NAMEOF ( fact_ap04_po_to_payment_retail_report[vendor_code] ), 3),
+				("Item Code", NAMEOF ( fact_ap04_po_to_payment_retail_report[item_code] ), 4),
+				("Uom", NAMEOF ( dim_item[unit] ), 5),
+				("Pag Qty", NAMEOF ( fact_ap04_po_to_payment_retail_report[pag_qty] ), 6),
+				("Unit Price", NAMEOF ( fact_ap04_po_to_payment_retail_report[unit_price] ), 7),
+				("Total Amount", NAMEOF ( fact_ap04_po_to_payment_retail_report[total_amount] ), 8),
+				("Delivery Address Street", NAMEOF ( fact_ap04_po_to_payment_retail_report[delivery_address_street] ), 9),
+				("Pag Status", NAMEOF ( fact_ap04_po_to_payment_retail_report[pag_status] ), 10),
+				("Pag Approved Date", NAMEOF ( fact_ap04_po_to_payment_retail_report[pag_approved_date] ), 11),
+				("Pag Approved User", NAMEOF ( fact_ap04_po_to_payment_retail_report[pag_approved_user] ), 12),
+				("Pag Created By", NAMEOF ( fact_ap04_po_to_payment_retail_report[pag_created_by] ), 13),
+				("PO Number", NAMEOF ( fact_ap04_po_to_payment_retail_report[po_number] ), 14),
+				("PO Created Date", NAMEOF ( fact_ap04_po_to_payment_retail_report[po_created_date] ), 15),
+				("PO Delivery Date", NAMEOF ( fact_ap04_po_to_payment_retail_report[po_delivery_date] ), 16),
+				("Vendor Account", NAMEOF ( fact_ap04_po_to_payment_retail_report[vendor_account] ), 17),
+				("Vendor Name", NAMEOF ( dim_vendor[vendor_name] ), 18),
+				("Item Number", NAMEOF ( fact_ap04_po_to_payment_retail_report[item_number] ), 19),
+				("Item Name", NAMEOF ( dim_item[item_name] ), 20),
+				("Item Group", NAMEOF ( dim_item[item_group] ), 21),
+				("Uom (2)", NAMEOF ( fact_ap04_po_to_payment_retail_report[uom_2] ), 22),
+				("Currency", NAMEOF ( fact_ap04_po_to_payment_retail_report[currency] ), 23),
+				("Exchange Rate", NAMEOF ( fact_ap04_po_to_payment_retail_report[exchange_rate] ), 24),
+				("Quantity", NAMEOF ( fact_ap04_po_to_payment_retail_report[quantity] ), 25),
+				("PO Unit Price", NAMEOF ( fact_ap04_po_to_payment_retail_report[po_unit_price] ), 26),
+				("Total PO Amount", NAMEOF ( fact_ap04_po_to_payment_retail_report[total_po_amount] ), 27),
+				("PO Status", NAMEOF ( fact_ap04_po_to_payment_retail_report[po_status] ), 28),
+				("Approval Status", NAMEOF ( fact_ap04_po_to_payment_retail_report[approval_status] ), 29),
+				("Received Quantity", NAMEOF ( fact_ap04_po_to_payment_retail_report[received_quantity] ), 30),
+				("Total Received Amount", NAMEOF ( fact_ap04_po_to_payment_retail_report[total_received_amount] ), 31),
+				("Remainning PO Quantity", NAMEOF ( fact_ap04_po_to_payment_retail_report[remainning_po_quantity] ), 32),
+				("Remainning PO Amount", NAMEOF ( fact_ap04_po_to_payment_retail_report[remainning_po_amount] ), 33),
+				("PO Created By User", NAMEOF ( fact_ap04_po_to_payment_retail_report[po_created_by_user] ), 34),
+				("PO Approved Date", NAMEOF ( fact_ap04_po_to_payment_retail_report[po_approved_date] ), 35),
+				("PO Approved User", NAMEOF ( fact_ap04_po_to_payment_retail_report[po_approved_user] ), 36),
+				("Incoterm", NAMEOF ( fact_ap04_po_to_payment_retail_report[incoterm] ), 37),
+				("Pool", NAMEOF ( fact_ap04_po_to_payment_retail_report[pool] ), 38),
+				("Reference Number", NAMEOF ( fact_ap04_po_to_payment_retail_report[reference_number] ), 39),
+				("Product Receipt Number", NAMEOF ( fact_ap04_po_to_payment_retail_report[product_receipt_number] ), 40),
+				("Product Receipt Date", NAMEOF ( fact_ap04_po_to_payment_retail_report[product_receipt_date] ), 41),
+				("Site", NAMEOF ( fact_ap04_po_to_payment_retail_report[site] ), 42),
+				("Location", NAMEOF ( fact_ap04_po_to_payment_retail_report[location] ), 43),
+				("Vendor Code (2)", NAMEOF ( fact_ap04_po_to_payment_retail_report[vendor_code_2] ), 44),
+				("Item Number (2)", NAMEOF ( fact_ap04_po_to_payment_retail_report[item_number_2] ), 45),
+				("Truck Plate Number", NAMEOF ( fact_ap04_po_to_payment_retail_report[truck_plate_number] ), 46),
+				("Item Name (2)", NAMEOF ( fact_ap04_po_to_payment_retail_report[item_name_2] ), 47),
+				("Quantity (2)", NAMEOF ( fact_ap04_po_to_payment_retail_report[quantity_2] ), 48),
+				("POR Created Date", NAMEOF ( fact_ap04_po_to_payment_retail_report[por_created_date] ), 49),
+				("POR Created By User", NAMEOF ( fact_ap04_po_to_payment_retail_report[por_created_by_user] ), 50),
+				("Invoice Number", NAMEOF ( fact_ap04_po_to_payment_retail_report[invoice_number] ), 51),
+				("Invoice Voucher", NAMEOF ( fact_ap04_po_to_payment_retail_report[invoice_voucher] ), 52),
+				("Ovs Request ID", NAMEOF ( fact_ap04_po_to_payment_retail_report[ovs_request_id] ), 53),
+				("Date", NAMEOF ( fact_ap04_po_to_payment_retail_report[date] ), 54),
+				("Invoice Date", NAMEOF ( fact_ap04_po_to_payment_retail_report[invoice_date] ), 55),
+				("Payment Voucher", NAMEOF ( fact_ap04_po_to_payment_retail_report[payment_voucher] ), 56),
+				("Paid Date", NAMEOF ( fact_ap04_po_to_payment_retail_report[paid_date] ), 57),
+				("Item Number (3)", NAMEOF ( fact_ap04_po_to_payment_retail_report[item_number_3] ), 58),
+				("Item Name (3)", NAMEOF ( fact_ap04_po_to_payment_retail_report[item_name_3] ), 59),
+				("Currency (2)", NAMEOF ( fact_ap04_po_to_payment_retail_report[currency_2] ), 60),
+				("Exchange Rate (2)", NAMEOF ( fact_ap04_po_to_payment_retail_report[exchange_rate_2] ), 61),
+				("Quantity (3)", NAMEOF ( fact_ap04_po_to_payment_retail_report[quantity_3] ), 62),
+				("%VAT Rate", NAMEOF ( fact_ap04_po_to_payment_retail_report[vat_rate] ), 63),
+				("Invoice Unit Price", NAMEOF ( fact_ap04_po_to_payment_retail_report[invoice_unit_price] ), 64),
+				("Net Amount", NAMEOF ( fact_ap04_po_to_payment_retail_report[net_amount] ), 65),
+				("Net Amount MST", NAMEOF ( fact_ap04_po_to_payment_retail_report[net_amount_mst] ), 66),
+				("Invoice Amount", NAMEOF ( fact_ap04_po_to_payment_retail_report[invoice_amount] ), 67),
+				("Invoice Amount MST", NAMEOF ( fact_ap04_po_to_payment_retail_report[invoice_amount_mst] ), 68),
+				("VT Number", NAMEOF ( fact_ap04_po_to_payment_retail_report[vt_number] ), 69),
+				("VT Date", NAMEOF ( fact_ap04_po_to_payment_retail_report[vt_date] ), 70),
+				("Truck Plate Number (2)", NAMEOF ( fact_ap04_po_to_payment_retail_report[truck_plate_number_2] ), 71),
+				("Vendor Code (3)", NAMEOF ( fact_ap04_po_to_payment_retail_report[vendor_code_3] ), 72),
+				("Item Code (2)", NAMEOF ( fact_ap04_po_to_payment_retail_report[item_code_2] ), 73),
+				("Packing Form", NAMEOF ( fact_ap04_po_to_payment_retail_report[packing_form] ), 74),
+				("Net Weight", NAMEOF ( fact_ap04_po_to_payment_retail_report[net_weight] ), 75),
+				("Due Date", NAMEOF ( fact_ap04_po_to_payment_retail_report[due_date] ), 76),
+				("Terms Of Payment", NAMEOF ( fact_ap04_po_to_payment_retail_report[terms_of_payment] ), 77)
+				}

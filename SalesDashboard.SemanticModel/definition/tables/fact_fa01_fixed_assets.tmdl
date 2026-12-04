@@ -1,0 +1,256 @@
+/// FA01 Fixed Assets (엑셀 시트 R_FA01)
+table fact_fa01_fixed_assets
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Book
+	column 'book'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: book
+
+	/// Fixed Asset Number
+	column 'fixed_asset_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: fixed_asset_number
+
+	/// Name
+	column 'name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: name
+
+	/// Fixed Asset Group
+	column 'fixed_asset_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: fixed_asset_group
+
+	/// Type
+	column 'type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: type
+
+	/// Location
+	column 'location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: location
+
+	/// Linked item during fixed asset disposal
+	column 'linked_item_during_fixed_asset_disposal'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: linked_item_during_fixed_asset_disposal
+
+	/// Status
+	column 'status'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: status
+
+	/// Acquisition date
+	column 'acquisition_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: acquisition_date
+
+	/// Acquisition price
+	column 'acquisition_price'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: acquisition_price
+
+	/// Calculate depreciation
+	column 'calculate_depreciation'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: calculate_depreciation
+
+	/// Placed in service
+	column 'placed_in_service'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: placed_in_service
+
+	/// Depreciation run date
+	column 'depreciation_run_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: depreciation_run_date
+
+	/// Date when depreciation was last run
+	column 'date_when_depreciation_was_last_run'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: date_when_depreciation_was_last_run
+
+	/// Service life
+	column 'service_life'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: service_life
+
+	/// Depreciation periods
+	column 'depreciation_periods'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: depreciation_periods
+
+	/// Depreciation periods remaining
+	column 'depreciation_periods_remaining'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: depreciation_periods_remaining
+
+	/// Default dimension display value
+	column 'default_dimension_display_value'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: default_dimension_display_value
+
+	/// A00_BusinessUnit
+	column 'a00_businessunit'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a00_businessunit
+
+	/// A01_CostCategory
+	column 'a01_costcategory'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a01_costcategory
+
+	/// A02_DepartmentGroup
+	column 'a02_departmentgroup'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a02_departmentgroup
+
+	/// A03_Department
+	column 'a03_department'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a03_department
+
+	/// A04_Location
+	column 'a04_location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a04_location
+
+	/// A05_Employee
+	column 'a05_employee'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a05_employee
+
+	/// A06_CashFlow
+	column 'a06_cashflow'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a06_cashflow
+
+	/// A07_Plant
+	column 'a07_plant'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a07_plant
+
+	/// A08_Division
+	column 'a08_division'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a08_division
+
+	/// A09_Species
+	column 'a09_species'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a09_species
+
+	/// A10_BankAccount
+	column 'a10_bankaccount'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a10_bankaccount
+
+	/// A11_Project
+	column 'a11_project'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a11_project
+
+	/// A12_Customer
+	column 'a12_customer'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a12_customer
+
+	/// A13_CostCenter
+	column 'a13_costcenter'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a13_costcenter
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+	partition fact_fa01_fixed_assets = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_fa01_fixed_assets"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"book", type text}, {"fixed_asset_number", type text}, {"name", type text}, {"fixed_asset_group", type text}, {"type", type text}, {"location", type text}, {"linked_item_during_fixed_asset_disposal", type text}, {"status", type text}, {"acquisition_date", type date}, {"acquisition_price", Int64.Type}, {"calculate_depreciation", type text}, {"placed_in_service", type date}, {"depreciation_run_date", type date}, {"date_when_depreciation_was_last_run", type date}, {"service_life", Int64.Type}, {"depreciation_periods", Int64.Type}, {"depreciation_periods_remaining", Int64.Type}, {"default_dimension_display_value", Int64.Type}, {"a00_businessunit", type text}, {"a01_costcategory", type text}, {"a02_departmentgroup", type text}, {"a03_department", type text}, {"a04_location", type text}, {"a05_employee", type text}, {"a06_cashflow", type text}, {"a07_plant", type text}, {"a08_division", type text}, {"a09_species", type text}, {"a10_bankaccount", type text}, {"a11_project", type text}, {"a12_customer", type text}, {"a13_costcenter", type text}, {"item_number", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

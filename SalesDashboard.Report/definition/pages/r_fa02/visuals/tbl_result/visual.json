@@ -1,0 +1,835 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tbl_result",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 7000,
+    "width": 1240,
+    "height": 604,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "legal"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.legal",
+              "nativeQueryRef": "legal",
+              "displayName": "Legal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "no"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.no",
+              "nativeQueryRef": "no",
+              "displayName": "No."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.name",
+              "nativeQueryRef": "name",
+              "displayName": "Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "fa_number"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.fa_number",
+              "nativeQueryRef": "fa_number",
+              "displayName": "FA Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "asset_group"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.asset_group",
+              "nativeQueryRef": "asset_group",
+              "displayName": "Asset Group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "bu"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.bu",
+              "nativeQueryRef": "bu",
+              "displayName": "BU"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "site"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.site",
+              "nativeQueryRef": "site",
+              "displayName": "Site"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "depreciation_account"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.depreciation_account",
+              "nativeQueryRef": "depreciation_account",
+              "displayName": "Depreciation Account"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "fa_account"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.fa_account",
+              "nativeQueryRef": "fa_account",
+              "displayName": "FA Account"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "fee_account"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.fee_account",
+              "nativeQueryRef": "fee_account",
+              "displayName": "Fee Account"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "a01_cost"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.a01_cost",
+              "nativeQueryRef": "a01_cost",
+              "displayName": "A01_Cost"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "a03_dep"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.a03_dep",
+              "nativeQueryRef": "a03_dep",
+              "displayName": "A03_Dep"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "quantity"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.quantity",
+              "nativeQueryRef": "quantity",
+              "displayName": "Quantity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "date_used"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.date_used",
+              "nativeQueryRef": "date_used",
+              "displayName": "Date Used"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "fa_opening"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.fa_opening",
+              "nativeQueryRef": "fa_opening",
+              "displayName": "FA Opening"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "fa_arising_during_the_period"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.fa_arising_during_the_period",
+              "nativeQueryRef": "fa_arising_during_the_period",
+              "displayName": "FA Arising During The Period"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "life_time"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.life_time",
+              "nativeQueryRef": "life_time",
+              "displayName": "Life Time"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fa02_fixed_assets_summary_report"
+                    }
+                  },
+                  "Property": "fa_closing"
+                }
+              },
+              "queryRef": "fact_fa02_fixed_assets_summary_report.fa_closing",
+              "nativeQueryRef": "fa_closing",
+              "displayName": "FA Closing"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cols_fa02"
+                    }
+                  },
+                  "Property": "cols_fa02"
+                }
+              },
+              "index": 0,
+              "length": 18
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.legal"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.date_used"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFF4E0'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.legal"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "109D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.no"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "81D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.fa_number"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.asset_group"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.bu"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.site"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.depreciation_account"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.fa_account"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.fee_account"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.a01_cost"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.a03_dep"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.quantity"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.date_used"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.fa_opening"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "158D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.fa_arising_during_the_period"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.life_time"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_fa02_fixed_assets_summary_report.fa_closing"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

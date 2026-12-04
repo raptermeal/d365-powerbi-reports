@@ -1,0 +1,1020 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tbl_result",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 7000,
+    "width": 1240,
+    "height": 604,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "legal"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.legal",
+              "nativeQueryRef": "legal",
+              "displayName": "Legal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "customer_code"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.customer_code",
+              "nativeQueryRef": "customer_code",
+              "displayName": "Customer Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_item"
+                    }
+                  },
+                  "Property": "search_name"
+                }
+              },
+              "queryRef": "dim_item.search_name",
+              "nativeQueryRef": "search_name",
+              "displayName": "Search Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_customer"
+                    }
+                  },
+                  "Property": "customer_name"
+                }
+              },
+              "queryRef": "dim_customer.customer_name",
+              "nativeQueryRef": "customer_name",
+              "displayName": "Customer Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "customer_type"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.customer_type",
+              "nativeQueryRef": "customer_type",
+              "displayName": "Customer Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "business_sector"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.business_sector",
+              "nativeQueryRef": "business_sector",
+              "displayName": "Business Sector"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "local_item_classification"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.local_item_classification",
+              "nativeQueryRef": "local_item_classification",
+              "displayName": "Local Item Classification"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "representative_code"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.representative_code",
+              "nativeQueryRef": "representative_code",
+              "displayName": "Representative Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "representative_name"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.representative_name",
+              "nativeQueryRef": "representative_name",
+              "displayName": "Representative Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "junior_supervisor_code"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.junior_supervisor_code",
+              "nativeQueryRef": "junior_supervisor_code",
+              "displayName": "Junior Supervisor Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "junior_supervisor_name"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.junior_supervisor_name",
+              "nativeQueryRef": "junior_supervisor_name",
+              "displayName": "Junior Supervisor Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "supervisor_code"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.supervisor_code",
+              "nativeQueryRef": "supervisor_code",
+              "displayName": "Supervisor Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "supervisor_name"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.supervisor_name",
+              "nativeQueryRef": "supervisor_name",
+              "displayName": "Supervisor Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "junior_area_manager_code"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.junior_area_manager_code",
+              "nativeQueryRef": "junior_area_manager_code",
+              "displayName": "Junior Area Manager Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "junior_area_manager_name"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.junior_area_manager_name",
+              "nativeQueryRef": "junior_area_manager_name",
+              "displayName": "Junior Area Manager Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "area_manager_code"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.area_manager_code",
+              "nativeQueryRef": "area_manager_code",
+              "displayName": "Area Manager Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "area_manager_name"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.area_manager_name",
+              "nativeQueryRef": "area_manager_name",
+              "displayName": "Area Manager Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "junior_sales_manager_code"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.junior_sales_manager_code",
+              "nativeQueryRef": "junior_sales_manager_code",
+              "displayName": "Junior Sales Manager Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "junior_sales_manager_name"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.junior_sales_manager_name",
+              "nativeQueryRef": "junior_sales_manager_name",
+              "displayName": "Junior Sales Manager Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "sales_manager_code"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.sales_manager_code",
+              "nativeQueryRef": "sales_manager_code",
+              "displayName": "Sales Manager Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "sales_manager_name"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.sales_manager_name",
+              "nativeQueryRef": "sales_manager_name",
+              "displayName": "Sales Manager Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "senior_sales_manager_code"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.senior_sales_manager_code",
+              "nativeQueryRef": "senior_sales_manager_code",
+              "displayName": "Senior Sales Manager Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "senior_sales_manager_name"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.senior_sales_manager_name",
+              "nativeQueryRef": "senior_sales_manager_name",
+              "displayName": "Senior Sales Manager Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "commercial_director_code"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.commercial_director_code",
+              "nativeQueryRef": "commercial_director_code",
+              "displayName": "Commercial Director Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_md05_customer_sales_structure"
+                    }
+                  },
+                  "Property": "commercial_director_name"
+                }
+              },
+              "queryRef": "fact_md05_customer_sales_structure.commercial_director_name",
+              "nativeQueryRef": "commercial_director_name",
+              "displayName": "Commercial Director Name"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cols_md05"
+                    }
+                  },
+                  "Property": "cols_md05"
+                }
+              },
+              "index": 0,
+              "length": 25
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.legal"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFF4E0'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.legal"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.customer_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_item.search_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "221D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_customer.customer_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.customer_type"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "151D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.business_sector"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "221D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.local_item_classification"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "121D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.representative_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "179D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.representative_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "129D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.junior_supervisor_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "200D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.junior_supervisor_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.supervisor_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "151D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.supervisor_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.junior_area_manager_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "214D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.junior_area_manager_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.area_manager_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "165D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.area_manager_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.junior_sales_manager_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.junior_sales_manager_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.sales_manager_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.sales_manager_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.senior_sales_manager_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.senior_sales_manager_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.commercial_director_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "214D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_md05_customer_sales_structure.commercial_director_name"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

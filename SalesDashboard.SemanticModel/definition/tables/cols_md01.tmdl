@@ -1,0 +1,115 @@
+/// MD01 표시 컬럼 선택 (필드 매개 변수)
+table cols_md01
+
+	column cols_md01
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_md01_order
+
+		relatedColumnDetails
+			groupByColumn: cols_md01_fields
+
+	column cols_md01_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_md01_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_md01_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_md01 = calculated
+		mode: import
+		source =
+				{
+				("Company", NAMEOF ( fact_md01_customer_list[company] ), 0),
+				("Party Type", NAMEOF ( fact_md01_customer_list[party_type] ), 1),
+				("Country/Region", NAMEOF ( fact_md01_customer_list[country_region] ), 2),
+				("Invoice Account", NAMEOF ( fact_md01_customer_list[invoice_account] ), 3),
+				("Main Customer", NAMEOF ( fact_md01_customer_list[main_customer] ), 4),
+				("Customer Account", NAMEOF ( fact_md01_customer_list[customer_account] ), 5),
+				("Organization Name", NAMEOF ( fact_md01_customer_list[organization_name] ), 6),
+				("Search Name", NAMEOF ( dim_item[search_name] ), 7),
+				("Street", NAMEOF ( fact_md01_customer_list[street] ), 8),
+				("Tax Exempt Number", NAMEOF ( fact_md01_customer_list[tax_exempt_number] ), 9),
+				("Primary Phone", NAMEOF ( fact_md01_customer_list[primary_phone] ), 10),
+				("Primary Email", NAMEOF ( fact_md01_customer_list[primary_email] ), 11),
+				("Customer Group", NAMEOF ( dim_customer[customer_group] ), 12),
+				("Customer Classification Group", NAMEOF ( fact_md01_customer_list[customer_classification_group] ), 13),
+				("Registration Type", NAMEOF ( fact_md01_customer_list[registration_type] ), 14),
+				("Registration Number", NAMEOF ( fact_md01_customer_list[registration_number] ), 15),
+				("Issuing agency", NAMEOF ( fact_md01_customer_list[issuing_agency] ), 16),
+				("Issued Date", NAMEOF ( fact_md01_customer_list[issued_date] ), 17),
+				("Delivery Terms", NAMEOF ( fact_md01_customer_list[delivery_terms] ), 18),
+				("Mode of Delivery", NAMEOF ( fact_md01_customer_list[mode_of_delivery] ), 19),
+				("Price Group", NAMEOF ( fact_md01_customer_list[price_group] ), 20),
+				("Segment", NAMEOF ( fact_md01_customer_list[segment] ), 21),
+				("Subsegment", NAMEOF ( fact_md01_customer_list[subsegment] ), 22),
+				("Currency", NAMEOF ( fact_md01_customer_list[currency] ), 23),
+				("Second Currency", NAMEOF ( fact_md01_customer_list[second_currency] ), 24),
+				("Sales Tax Group", NAMEOF ( fact_md01_customer_list[sales_tax_group] ), 25),
+				("Mandatory Credit Limit", NAMEOF ( fact_md01_customer_list[mandatory_credit_limit] ), 26),
+				("Credit Limit", NAMEOF ( fact_md01_customer_list[credit_limit] ), 27),
+				("Dimension", NAMEOF ( fact_md01_customer_list[dimension] ), 28),
+				("Insurance or Guarantee Value", NAMEOF ( fact_md01_customer_list[insurance_or_guarantee_value] ), 29),
+				("Terms of Payment", NAMEOF ( fact_md01_customer_list[terms_of_payment] ), 30),
+				("Method of Payment", NAMEOF ( fact_md01_customer_list[method_of_payment] ), 31),
+				("Number Sequence Group", NAMEOF ( fact_md01_customer_list[number_sequence_group] ), 32),
+				("Site", NAMEOF ( fact_md01_customer_list[site] ), 33),
+				("Warehouse", NAMEOF ( fact_md01_customer_list[warehouse] ), 34),
+				("Invoicing and Delivery on Hold", NAMEOF ( fact_md01_customer_list[invoicing_and_delivery_on_hold] ), 35),
+				("Create By", NAMEOF ( fact_md01_customer_list[create_by] ), 36),
+				("Create Date", NAMEOF ( fact_md01_customer_list[create_date] ), 37),
+				("Last Modify By", NAMEOF ( fact_md01_customer_list[last_modify_by] ), 38),
+				("Last Modify Date", NAMEOF ( fact_md01_customer_list[last_modify_date] ), 39),
+				("Product Receipt Number", NAMEOF ( fact_md01_customer_list[product_receipt_number] ), 40),
+				("Product Receipt Date", NAMEOF ( fact_md01_customer_list[product_receipt_date] ), 41),
+				("Site (2)", NAMEOF ( fact_md01_customer_list[site_2] ), 42),
+				("Location", NAMEOF ( fact_md01_customer_list[location] ), 43),
+				("Vendor Code", NAMEOF ( fact_md01_customer_list[vendor_code] ), 44),
+				("Item Number", NAMEOF ( fact_md01_customer_list[item_number] ), 45),
+				("Truck Plate Number", NAMEOF ( fact_md01_customer_list[truck_plate_number] ), 46),
+				("Item Name", NAMEOF ( dim_item[item_name] ), 47),
+				("Quantity", NAMEOF ( fact_md01_customer_list[quantity] ), 48),
+				("POR Created Date", NAMEOF ( fact_md01_customer_list[por_created_date] ), 49),
+				("POR Created By User", NAMEOF ( fact_md01_customer_list[por_created_by_user] ), 50),
+				("Invoice Number", NAMEOF ( fact_md01_customer_list[invoice_number] ), 51),
+				("Invoice Voucher", NAMEOF ( fact_md01_customer_list[invoice_voucher] ), 52),
+				("Ovs Request ID", NAMEOF ( fact_md01_customer_list[ovs_request_id] ), 53),
+				("Date", NAMEOF ( fact_md01_customer_list[date] ), 54),
+				("Invoice Date", NAMEOF ( fact_md01_customer_list[invoice_date] ), 55),
+				("Payment Voucher", NAMEOF ( fact_md01_customer_list[payment_voucher] ), 56),
+				("Paid Date", NAMEOF ( fact_md01_customer_list[paid_date] ), 57),
+				("Item Number (2)", NAMEOF ( fact_md01_customer_list[item_number_2] ), 58),
+				("Item Name (2)", NAMEOF ( fact_md01_customer_list[item_name_2] ), 59),
+				("Currency (2)", NAMEOF ( fact_md01_customer_list[currency_2] ), 60),
+				("Exchange Rate", NAMEOF ( fact_md01_customer_list[exchange_rate] ), 61),
+				("Quantity (2)", NAMEOF ( fact_md01_customer_list[quantity_2] ), 62),
+				("%VAT Rate", NAMEOF ( fact_md01_customer_list[vat_rate] ), 63),
+				("Invoice Unit Price", NAMEOF ( fact_md01_customer_list[invoice_unit_price] ), 64),
+				("Net Amount", NAMEOF ( fact_md01_customer_list[net_amount] ), 65),
+				("Net Amount MST", NAMEOF ( fact_md01_customer_list[net_amount_mst] ), 66),
+				("Invoice Amount", NAMEOF ( fact_md01_customer_list[invoice_amount] ), 67),
+				("Invoice Amount MST", NAMEOF ( fact_md01_customer_list[invoice_amount_mst] ), 68),
+				("VT Number", NAMEOF ( fact_md01_customer_list[vt_number] ), 69),
+				("VT Date", NAMEOF ( fact_md01_customer_list[vt_date] ), 70),
+				("Truck Plate Number (2)", NAMEOF ( fact_md01_customer_list[truck_plate_number_2] ), 71),
+				("Vendor Code (2)", NAMEOF ( fact_md01_customer_list[vendor_code_2] ), 72),
+				("Item Code", NAMEOF ( fact_md01_customer_list[item_code] ), 73),
+				("Packing Form", NAMEOF ( fact_md01_customer_list[packing_form] ), 74),
+				("Net Weight", NAMEOF ( fact_md01_customer_list[net_weight] ), 75),
+				("Due Date", NAMEOF ( fact_md01_customer_list[due_date] ), 76),
+				("Terms Of Payment", NAMEOF ( fact_md01_customer_list[terms_of_payment_2] ), 77)
+				}

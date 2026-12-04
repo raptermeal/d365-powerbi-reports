@@ -1,0 +1,203 @@
+/// AP03 Inquiry product receipt line (엑셀 시트 R_AP03)
+table fact_ap03_inquiry_product_receipt_line
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Purchase Order
+	column 'purchase_order'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: purchase_order
+
+	/// Purchase Agreement
+	column 'purchase_agreement'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: purchase_agreement
+
+	/// Product receipt
+	column 'product_receipt'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: product_receipt
+
+	/// Order Account
+	column 'order_account'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: order_account
+
+	/// Line Number
+	column 'line_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: line_number
+
+	/// Terms of payment
+	column 'terms_of_payment'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: terms_of_payment
+
+	/// Item
+	column 'item'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item
+
+	/// Description
+	column 'description'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: description
+
+	/// Ordered
+	column 'ordered'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: ordered
+
+	/// Received
+	column 'received'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: received
+
+	/// Amount
+	column 'amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount
+
+	/// Remaining Quantity
+	column 'remaining_quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: remaining_quantity
+
+	/// Unposted Invoice
+	column 'unposted_invoice'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: unposted_invoice
+
+	/// Truck Number
+	column 'truck_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: truck_number
+
+	/// Packing Form
+	column 'packing_form'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: packing_form
+
+	/// VT ID
+	column 'vt_id'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vt_id
+
+	/// Driver Name
+	column 'driver_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: driver_name
+
+	/// Document Number
+	column 'document_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: document_number
+
+	/// PO Delivery Date
+	column 'po_delivery_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: po_delivery_date
+
+	/// PO Confirmed Delivery Date
+	column 'po_confirmed_delivery_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: po_confirmed_delivery_date
+
+	/// POR Date
+	column 'por_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: por_date
+
+	/// Incoterm
+	column 'incoterm'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: incoterm
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'vendor_account'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor_account
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+	partition fact_ap03_inquiry_product_receipt_line = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ap03_inquiry_product_receipt_line"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"purchase_order", type text}, {"purchase_agreement", type text}, {"product_receipt", type text}, {"order_account", type text}, {"line_number", type text}, {"terms_of_payment", type text}, {"item", type text}, {"description", type text}, {"ordered", Int64.Type}, {"received", Int64.Type}, {"amount", Int64.Type}, {"remaining_quantity", Int64.Type}, {"unposted_invoice", type number}, {"truck_number", type text}, {"packing_form", type text}, {"vt_id", type text}, {"driver_name", type text}, {"document_number", type text}, {"po_delivery_date", type date}, {"po_confirmed_delivery_date", type date}, {"por_date", type date}, {"incoterm", type text}, {"item_number", type text}, {"site", type text}, {"vendor_account", type text}, {"warehouse", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

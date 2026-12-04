@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Search - CM01  Materials In Process",
+  "name": "bm_search_r_cm01",
+  "options": {
+    "targetVisualNames": [
+      "grp_filters",
+      "grp_columns",
+      "tbl_result",
+      "search_hint_text"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_cm01",
+    "sections": {
+      "r_cm01": {
+        "visualContainers": {
+          "tbl_result": {
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          },
+          "search_hint_text": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

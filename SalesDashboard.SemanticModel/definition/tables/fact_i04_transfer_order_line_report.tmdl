@@ -1,0 +1,191 @@
+/// I04 Transfer Order Line Report (엑셀 시트 R_I04)
+table fact_i04_transfer_order_line_report
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Transfer ID
+	column 'transfer_id'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: transfer_id
+
+	/// Created By
+	column 'created_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: created_by
+
+	/// Transfer Status
+	column 'transfer_status'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: transfer_status
+
+	/// Document Status
+	column 'document_status'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: document_status
+
+	/// Item No
+	column 'item_no'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_no
+
+	/// From Warehouse
+	column 'from_warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: from_warehouse
+
+	/// To Warehouse
+	column 'to_warehouse'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: to_warehouse
+
+	/// From Site
+	column 'from_site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: from_site
+
+	/// To Site
+	column 'to_site'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: to_site
+
+	/// Division
+	column 'division'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: division
+
+	/// Shipped Date
+	column 'shipped_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: shipped_date
+
+	/// Received Date
+	column 'received_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: received_date
+
+	/// Transfer Qty
+	column 'transfer_qty'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: transfer_qty
+
+	/// Shipped Qty
+	column 'shipped_qty'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: shipped_qty
+
+	/// Posted Qty To Onhand
+	column 'posted_qty_to_onhand'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: posted_qty_to_onhand
+
+	/// Scrapped Qty
+	column 'scrapped_qty'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: scrapped_qty
+
+	/// Received Qty
+	column 'received_qty'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: received_qty
+
+	/// DHC Qty
+	column 'dhc_qty'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: dhc_qty
+
+	/// Different Qty With DHC Qty
+	column 'different_qty_with_dhc_qty'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: different_qty_with_dhc_qty
+
+	/// Shipping Carrier
+	column 'shipping_carrier'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: shipping_carrier
+
+	/// Truck Number
+	column 'truck_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: truck_number
+
+	/// Driver Name
+	column 'driver_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: driver_name
+
+	/// Internal Transfer Number
+	column 'internal_transfer_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: internal_transfer_number
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+	partition fact_i04_transfer_order_line_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_i04_transfer_order_line_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"transfer_id", type text}, {"created_by", type text}, {"transfer_status", type text}, {"document_status", type text}, {"item_no", type text}, {"from_warehouse", type text}, {"to_warehouse", type text}, {"from_site", type text}, {"to_site", type text}, {"division", type text}, {"shipped_date", type date}, {"received_date", type date}, {"transfer_qty", Int64.Type}, {"shipped_qty", Int64.Type}, {"posted_qty_to_onhand", Int64.Type}, {"scrapped_qty", Int64.Type}, {"received_qty", Int64.Type}, {"dhc_qty", Int64.Type}, {"different_qty_with_dhc_qty", Int64.Type}, {"shipping_carrier", type text}, {"truck_number", type text}, {"driver_name", type text}, {"internal_transfer_number", type text}, {"item_number", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

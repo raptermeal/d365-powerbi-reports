@@ -1,0 +1,84 @@
+/// I02 Stock On Hand (엑셀 시트 R_I02)
+table fact_i02_stock_on_hand
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Item Number
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// Physical Inventory
+	column 'physical_inventory'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: physical_inventory
+
+	/// Physical Reserved
+	column 'physical_reserved'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: physical_reserved
+
+	/// Available Physical
+	column 'available_physical'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: available_physical
+
+	/// Ordered In Total
+	column 'ordered_in_total'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: ordered_in_total
+
+	/// On Order
+	column 'on_order'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: on_order
+
+	/// Total Available
+	column 'total_available'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: total_available
+	partition fact_i02_stock_on_hand = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_i02_stock_on_hand"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"site", type text}, {"warehouse", type text}, {"item_number", type text}, {"physical_inventory", Int64.Type}, {"physical_reserved", type number}, {"available_physical", Int64.Type}, {"ordered_in_total", type number}, {"on_order", Int64.Type}, {"total_available", Int64.Type}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

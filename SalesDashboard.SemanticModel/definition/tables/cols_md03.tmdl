@@ -1,0 +1,67 @@
+/// MD03 표시 컬럼 선택 (필드 매개 변수)
+table cols_md03
+
+	column cols_md03
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_md03_order
+
+		relatedColumnDetails
+			groupByColumn: cols_md03_fields
+
+	column cols_md03_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_md03_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_md03_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_md03 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_md03_vendor_list[legal] ), 0),
+				("Country/region", NAMEOF ( fact_md03_vendor_list[country_region] ), 1),
+				("Vendor Party Type", NAMEOF ( fact_md03_vendor_list[vendor_party_type] ), 2),
+				("Vendor Account", NAMEOF ( fact_md03_vendor_list[vendor_account] ), 3),
+				("Name", NAMEOF ( fact_md03_vendor_list[name] ), 4),
+				("Search Name", NAMEOF ( dim_item[search_name] ), 5),
+				("Group", NAMEOF ( fact_md03_vendor_list[group] ), 6),
+				("Street", NAMEOF ( fact_md03_vendor_list[street] ), 7),
+				("Tax Exempt Number", NAMEOF ( fact_md03_vendor_list[tax_exempt_number] ), 8),
+				("Terms of Payment", NAMEOF ( fact_md03_vendor_list[terms_of_payment] ), 9),
+				("Bank Account", NAMEOF ( fact_md03_vendor_list[bank_account] ), 10),
+				("Bank name", NAMEOF ( fact_md03_vendor_list[bank_name] ), 11),
+				("Bank account number", NAMEOF ( fact_md03_vendor_list[bank_account_number] ), 12),
+				("SWIFT code", NAMEOF ( fact_md03_vendor_list[swift_code] ), 13),
+				("IBAN", NAMEOF ( fact_md03_vendor_list[iban] ), 14),
+				("Recipient name", NAMEOF ( fact_md03_vendor_list[recipient_name] ), 15),
+				("Routing number", NAMEOF ( fact_md03_vendor_list[routing_number] ), 16),
+				("Bank code 1", NAMEOF ( fact_md03_vendor_list[bank_code_1] ), 17),
+				("Primary Phone", NAMEOF ( fact_md03_vendor_list[primary_phone] ), 18),
+				("Primary Email", NAMEOF ( fact_md03_vendor_list[primary_email] ), 19),
+				("Chain", NAMEOF ( fact_md03_vendor_list[chain] ), 20),
+				("Currency", NAMEOF ( fact_md03_vendor_list[currency] ), 21),
+				("Master Contract Effective Date", NAMEOF ( fact_md03_vendor_list[master_contract_effective_date] ), 22),
+				("Master Contract No.", NAMEOF ( fact_md03_vendor_list[master_contract_no] ), 23),
+				("Vendor hold", NAMEOF ( fact_md03_vendor_list[vendor_hold] ), 24),
+				("KREIsSync", NAMEOF ( fact_md03_vendor_list[kreissync] ), 25),
+				("Create By", NAMEOF ( fact_md03_vendor_list[create_by] ), 26),
+				("Create Date", NAMEOF ( fact_md03_vendor_list[create_date] ), 27),
+				("Last Modify By", NAMEOF ( fact_md03_vendor_list[last_modify_by] ), 28),
+				("Last Modify Date", NAMEOF ( fact_md03_vendor_list[last_modify_date] ), 29)
+				}

@@ -1,0 +1,340 @@
+/// MD04 Item List (엑셀 시트 R_MD04)
+table fact_md04_item_list
+
+	/// Company
+	column 'company'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: company
+
+	/// Item Number
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// DHH Item Code
+	column 'dhh_item_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: dhh_item_code
+
+	/// Description
+	column 'description'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: description
+
+	/// PPN information
+	column 'ppn_information'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: ppn_information
+
+	/// Packing group
+	column 'packing_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: packing_group
+
+	/// Production type
+	column 'production_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: production_type
+
+	/// Bag item
+	column 'bag_item'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: bag_item
+
+	/// Unit conversions
+	column 'unit_conversions'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: unit_conversions
+
+	/// Business sector
+	column 'business_sector'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: business_sector
+
+	/// Local Item Classification
+	column 'local_item_classification'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: local_item_classification
+
+	/// Item Model Group
+	column 'item_model_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_model_group
+
+	/// Storage Dimension Group
+	column 'storage_dimension_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: storage_dimension_group
+
+	/// Tracking Dimension Group
+	column 'tracking_dimension_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: tracking_dimension_group
+
+	/// 5Class Group
+	column '5class_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_group
+
+	/// 5Class Kind
+	column '5class_kind'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_kind
+
+	/// 5Class Sub Group
+	column '5class_sub_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_sub_group
+
+	/// 5Class Type
+	column '5class_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_type
+
+	/// 5Class Ultra Group
+	column '5class_ultra_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_ultra_group
+
+	/// Product category name
+	column 'product_category_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: product_category_name
+
+	/// Product category hierarchy name
+	column 'product_category_hierarchy_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: product_category_hierarchy_name
+
+	/// Attribute type name
+	column 'attribute_type_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: attribute_type_name
+
+	/// Product form
+	column 'product_form'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: product_form
+
+	/// Shelf advice period in days
+	column 'shelf_advice_period_in_days'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: shelf_advice_period_in_days
+
+	/// Shelf life period in days
+	column 'shelf_life_period_in_days'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: shelf_life_period_in_days
+
+	/// Item Sales Tax Group for Purchases
+	column 'item_sales_tax_group_for_purchases'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_sales_tax_group_for_purchases
+
+	/// Item Sales Tax Group for Sales
+	column 'item_sales_tax_group_for_sales'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_sales_tax_group_for_sales
+
+	/// Item from DHC
+	column 'item_from_dhc'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_from_dhc
+
+	/// Purchase unit
+	column 'purchase_unit'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: purchase_unit
+
+	/// Sales unit
+	column 'sales_unit'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sales_unit
+
+	/// Default financial dimensions
+	column 'default_financial_dimensions'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: default_financial_dimensions
+
+	/// Approved vendor check method
+	column 'approved_vendor_check_method'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: approved_vendor_check_method
+
+	/// Overdelivery Percentage for Sales
+	column 'overdelivery_percentage_for_sales'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: overdelivery_percentage_for_sales
+
+	/// Overdelivery Percentage for Transfer orders
+	column 'overdelivery_percentage_for_transfer_orders'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: overdelivery_percentage_for_transfer_orders
+
+	/// KREIsSync
+	column 'kreissync'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: kreissync
+
+	/// Purchased item quality
+	column 'purchased_item_quality'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: purchased_item_quality
+
+	/// Line discount group for purchases
+	column 'line_discount_group_for_purchases'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: line_discount_group_for_purchases
+
+	/// Line discount group for sales
+	column 'line_discount_group_for_sales'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: line_discount_group_for_sales
+
+	/// Yield percent
+	column 'yield_percent'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: yield_percent
+
+	/// Cost group
+	column 'cost_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: cost_group
+
+	/// Latest cost price
+	column 'latest_cost_price'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: latest_cost_price
+
+	/// Default order setting
+	column 'default_order_setting'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: default_order_setting
+
+	/// Create By
+	column 'create_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: create_by
+
+	/// Create date
+	column 'create_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: create_date
+
+	/// Last modify by
+	column 'last_modify_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: last_modify_by
+
+	/// Last modify date
+	column 'last_modify_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: last_modify_date
+	partition fact_md04_item_list = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_md04_item_list"),
+					Typed = Table.TransformColumnTypes(Source, {{"company", type text}, {"item_number", type text}, {"dhh_item_code", type text}, {"description", type text}, {"ppn_information", type text}, {"packing_group", type text}, {"production_type", type text}, {"bag_item", type number}, {"unit_conversions", type text}, {"business_sector", type text}, {"local_item_classification", type text}, {"item_model_group", type text}, {"storage_dimension_group", type text}, {"tracking_dimension_group", type text}, {"5class_group", type text}, {"5class_kind", type text}, {"5class_sub_group", type text}, {"5class_type", type text}, {"5class_ultra_group", type text}, {"product_category_name", type text}, {"product_category_hierarchy_name", type text}, {"attribute_type_name", type text}, {"product_form", type text}, {"shelf_advice_period_in_days", type number}, {"shelf_life_period_in_days", type number}, {"item_sales_tax_group_for_purchases", type text}, {"item_sales_tax_group_for_sales", type text}, {"item_from_dhc", type text}, {"purchase_unit", type text}, {"sales_unit", type text}, {"default_financial_dimensions", type text}, {"approved_vendor_check_method", type text}, {"overdelivery_percentage_for_sales", type number}, {"overdelivery_percentage_for_transfer_orders", type number}, {"kreissync", type text}, {"purchased_item_quality", type text}, {"line_discount_group_for_purchases", type text}, {"line_discount_group_for_sales", type text}, {"yield_percent", type number}, {"cost_group", type text}, {"latest_cost_price", Int64.Type}, {"default_order_setting", type text}, {"create_by", type text}, {"create_date", type date}, {"last_modify_by", type text}, {"last_modify_date", type date}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

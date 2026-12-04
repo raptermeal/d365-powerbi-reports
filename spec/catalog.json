@@ -1,0 +1,8305 @@
+{
+ "dims": {
+  "dim_legal_entity": [
+   "legal",
+   "legal_name"
+  ],
+  "dim_site": [
+   "site",
+   "site_name",
+   "legal",
+   "site_group"
+  ],
+  "dim_warehouse": [
+   "warehouse",
+   "warehouse_name",
+   "site"
+  ],
+  "dim_item": [
+   "item_number",
+   "item_name",
+   "product_name",
+   "search_name",
+   "item_group",
+   "unit"
+  ],
+  "dim_customer": [
+   "customer_account",
+   "customer_name",
+   "customer_group"
+  ],
+  "dim_vendor": [
+   "vendor_account",
+   "vendor_name",
+   "vendor_group"
+  ],
+  "dim_date": [
+   "date",
+   "year",
+   "quarter",
+   "month_no",
+   "month_name",
+   "year_month"
+  ]
+ },
+ "facts": {
+  "I01": {
+   "entity": "fact_i01_inventory_transactions",
+   "rows": 5607,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "product_name",
+     "header": "Product Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "product_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "unit",
+     "header": "Unit",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "location",
+     "header": "Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "physical_date",
+     "header": "Physical Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "financial_date",
+     "header": "Financial Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "number",
+     "header": "Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "number_marking",
+     "header": "Number Marking",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "number_return",
+     "header": "Number Return",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_or_vendor_reference",
+     "header": "Customer or Vendor Reference",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "reference",
+     "header": "Reference",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "status_receipt",
+     "header": "Status Receipt",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "status_issue",
+     "header": "Status Issue",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "quantiy",
+     "header": "Quantiy",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "cost_amount",
+     "header": "Cost Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "physical_cost_amount",
+     "header": "Physical Cost Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "financial_cost_amount",
+     "header": "Financial Cost Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "adjustment",
+     "header": "Adjustment",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "truck_number",
+     "header": "Truck Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "financial_voucher",
+     "header": "Financial Voucher",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "invoice_number",
+     "header": "Invoice Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "packing_slip",
+     "header": "Packing Slip",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "lot_id",
+     "header": "Lot ID",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "batch_number",
+     "header": "Batch Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "nomor_polisi_car_police_number",
+     "header": "Nomor Polisi / Car Police Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "so_notes",
+     "header": "SO Notes",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "driver_s_phone_number",
+     "header": "Driver's Phone Number",
+     "kind": "text",
+     "technical": false
+    }
+   ]
+  },
+  "I02": {
+   "entity": "fact_i02_stock_on_hand",
+   "rows": 4984,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_group",
+     "header": "Item Group",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "product_name",
+     "header": "Product Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "product_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "search_name",
+     "header": "Search Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "search_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "physical_inventory",
+     "header": "Physical Inventory",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "physical_reserved",
+     "header": "Physical Reserved",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "available_physical",
+     "header": "Available Physical",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "ordered_in_total",
+     "header": "Ordered In Total",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "on_order",
+     "header": "On Order",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "total_available",
+     "header": "Total Available",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    }
+   ]
+  },
+  "I03": {
+   "entity": "fact_i03_inventory_movement_report",
+   "rows": 6383,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_group",
+     "header": "Item Group",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_name",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "uom",
+     "header": "UOM",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "opening_balance",
+     "header": "Opening Balance",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "production",
+     "header": "Production",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "receiving",
+     "header": "Receiving",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "sales_return",
+     "header": "Sales Return",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "stock_transfer_in",
+     "header": "Stock Transfer In",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "stock_adjustment_in",
+     "header": "Stock Adjustment In",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "physical_stock_count_adjustment",
+     "header": "Physical Stock Count Adjustment",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "inventory_movement_in",
+     "header": "Inventory Movement In",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "reclassification_in",
+     "header": "Reclassification In",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "co_product_production_in",
+     "header": "Co-product production In",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "transfer_in",
+     "header": "Transfer In",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "feed_sales",
+     "header": "Feed Sales",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "consumption",
+     "header": "Consumption",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "purchase_return",
+     "header": "Purchase Return",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "stock_transfer_out",
+     "header": "Stock Transfer Out",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "stock_adjustment_out",
+     "header": "Stock Adjustment Out",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "physical_stock_count_adjustment_out",
+     "header": "Physical Stock Count Adjustment Out",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "inventory_movement_out",
+     "header": "Inventory Movement Out",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "reclassification_out",
+     "header": "Reclassification Out",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "transfer_order_scrap",
+     "header": "Transfer Order Scrap",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "co_product_production_out",
+     "header": "Co-product production Out",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "transfer_out",
+     "header": "Transfer Out",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "closing_balance",
+     "header": "Closing Balance",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "posting_date",
+     "header": "Posting Date",
+     "kind": "date",
+     "technical": true
+    }
+   ]
+  },
+  "I04": {
+   "entity": "fact_i04_transfer_order_line_report",
+   "rows": 4831,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "transfer_id",
+     "header": "Transfer ID",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "created_by",
+     "header": "Created By",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "transfer_status",
+     "header": "Transfer Status",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "document_status",
+     "header": "Document Status",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_no",
+     "header": "Item No",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "search_name",
+     "header": "Search Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "search_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "item_group",
+     "header": "Item Group",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "from_warehouse",
+     "header": "From Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "to_warehouse",
+     "header": "To Warehouse",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "from_site",
+     "header": "From Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "to_site",
+     "header": "To Site",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "division",
+     "header": "Division",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "shipped_date",
+     "header": "Shipped Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "received_date",
+     "header": "Received Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "transfer_qty",
+     "header": "Transfer Qty",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "shipped_qty",
+     "header": "Shipped Qty",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "posted_qty_to_onhand",
+     "header": "Posted Qty To Onhand",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "scrapped_qty",
+     "header": "Scrapped Qty",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "received_qty",
+     "header": "Received Qty",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "dhc_qty",
+     "header": "DHC Qty",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "different_qty_with_dhc_qty",
+     "header": "Different Qty With DHC Qty",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "shipping_carrier",
+     "header": "Shipping Carrier",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "truck_number",
+     "header": "Truck Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "driver_name",
+     "header": "Driver Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "internal_transfer_number",
+     "header": "Internal Transfer Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "item_number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "I05": {
+   "entity": "fact_i05_movement_journal_line_report",
+   "rows": 6459,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "number",
+     "header": "Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "name",
+     "header": "Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "description",
+     "header": "Description",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "created_by",
+     "header": "Created By",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "created_date_time",
+     "header": "Created Date Time",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "worker",
+     "header": "Worker",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "worker_name",
+     "header": "Worker Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "request",
+     "header": "Request",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "receiver_deliver",
+     "header": "Receiver / Deliver",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "truck_number",
+     "header": "Truck Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_group",
+     "header": "Item Group",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "product_name",
+     "header": "Product Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "product_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "search_name",
+     "header": "Search Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "search_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "unit",
+     "header": "Unit",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "physical_date",
+     "header": "Physical Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "financial_date",
+     "header": "Financial Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "reference",
+     "header": "Reference",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "status_receipt",
+     "header": "Status Receipt",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "status_issue",
+     "header": "Status Issue",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "quantiy",
+     "header": "Quantiy",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "cost_price",
+     "header": "Cost Price",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "cost_amount",
+     "header": "Cost Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "physical_cost_amount",
+     "header": "Physical Cost Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "financial_cost_amount",
+     "header": "Financial Cost Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "adjustment",
+     "header": "Adjustment",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "voucher",
+     "header": "Voucher",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "offset",
+     "header": "Offset",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "default_demension",
+     "header": "Default Demension",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a00_businessunit",
+     "header": "A00_BusinessUnit",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a01_costcategory",
+     "header": "A01_CostCategory",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a02_departmentgroup",
+     "header": "A02_DepartmentGroup",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a03_department",
+     "header": "A03_Department",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a04_location",
+     "header": "A04_Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a05_employee",
+     "header": "A05_Employee",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a06_cashflow",
+     "header": "A06_CashFlow",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a07_plant",
+     "header": "A07_Plant",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a08_division",
+     "header": "A08_Division",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a09_species",
+     "header": "A09_Species",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a10_bankaccount",
+     "header": "A10_BankAccount",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a11_project",
+     "header": "A11_Project",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a12_customer",
+     "header": "A12_Customer",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a13_costcenter",
+     "header": "A13_CostCenter",
+     "kind": "text",
+     "technical": false
+    }
+   ]
+  },
+  "I06": {
+   "entity": "fact_i06_inventory_movement_value_during_data_testing_report",
+   "rows": 6033,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_group",
+     "header": "Item Group",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_name",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "uom",
+     "header": "UOM",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "opening_balance",
+     "header": "Opening Balance",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "opening_amount",
+     "header": "Opening Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "received_quantity",
+     "header": "Received Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "received_amount",
+     "header": "Received Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "issued_quantity",
+     "header": "Issued Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "issued_amount",
+     "header": "Issued Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "closing_balance",
+     "header": "Closing Balance",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "closing_amount",
+     "header": "Closing Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "posting_date",
+     "header": "Posting Date",
+     "kind": "date",
+     "technical": true
+    }
+   ]
+  },
+  "I07": {
+   "entity": "fact_i07_asc_material_tracking_report",
+   "rows": 4131,
+   "columns": [
+    {
+     "name": "plant",
+     "header": "Plant",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "date",
+     "header": "Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "receipt_voucher_no",
+     "header": "Receipt Voucher No",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "po_to_no",
+     "header": "PO/TO No",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "issue_voucher_no",
+     "header": "Issue Voucher No",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "so_to_no",
+     "header": "SO/TO No",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "group",
+     "header": "Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "code",
+     "header": "Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_name",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "quantity_kg",
+     "header": "Quantity (Kg)",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "note",
+     "header": "Note",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "item_number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "site",
+     "header": "site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "AR01": {
+   "entity": "fact_ar01_so_summary",
+   "rows": 4044,
+   "columns": [
+    {
+     "name": "so_number",
+     "header": "SO Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "type",
+     "header": "Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "issues_date",
+     "header": "Issues Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "expected_date",
+     "header": "Expected Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "status",
+     "header": "Status",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "site_id",
+     "header": "Site ID",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_code",
+     "header": "Item Code",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_name",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "product_name",
+     "header": "Product Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "product_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "item_group",
+     "header": "Item Group",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "order_kg",
+     "header": "Order(Kg)",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "order_in_bag",
+     "header": "Order(in bag)",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "eor_qty",
+     "header": "EOR Qty",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "remain",
+     "header": "Remain",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "inventory",
+     "header": "Inventory",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "remain_inventory",
+     "header": "Remain Inventory",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "customer_code",
+     "header": "Customer Code",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "customer_name",
+     "header": "Customer Name",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "truck",
+     "header": "Truck",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "driver_name",
+     "header": "Driver Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "delivery_address",
+     "header": "Delivery Address",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "so_note",
+     "header": "SO Note",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "AR02": {
+   "entity": "fact_ar02_sales_revenue_per_item_report",
+   "rows": 4645,
+   "columns": [
+    {
+     "name": "invoice_type",
+     "header": "Invoice Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sales_order_number",
+     "header": "Sales Order Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vat_serial_number",
+     "header": "VAT Serial Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vat_invoice_number",
+     "header": "VAT Invoice Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "si_no",
+     "header": "SI No",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "voucher_no",
+     "header": "Voucher No",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "date",
+     "header": "Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "invoice_date",
+     "header": "Invoice Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "due_date",
+     "header": "Due Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse_name",
+     "header": "Warehouse Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "location",
+     "header": "Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "line_number",
+     "header": "Line Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_code",
+     "header": "Item Code",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "description",
+     "header": "Description",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "search_name",
+     "header": "Search Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "search_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "item_group",
+     "header": "Item Group",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "5class_group",
+     "header": "5Class Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "cw_quantity",
+     "header": "CW Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "quantity",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "unit",
+     "header": "Unit",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "sales_price",
+     "header": "Sales Price",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "price_include_sales_tax",
+     "header": "Price Include Sales Tax",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "currency",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "discount_amount",
+     "header": "Discount Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "discount_percent",
+     "header": "Discount Percent",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "multiline_discount",
+     "header": "Multiline Discount",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "multiline_discount_percentage",
+     "header": "Multiline Discount Percentage",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "gross_amount",
+     "header": "Gross Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "total_discount_amount",
+     "header": "Total Discount Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "amount",
+     "header": "Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "amount_before_tax",
+     "header": "Amount Before Tax",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "tax_amount",
+     "header": "Tax Amount",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "amount_included_sales_tax",
+     "header": "Amount Included Sales Tax",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "exchange_rate",
+     "header": "Exchange Rate",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "sales_tax_group",
+     "header": "Sales Tax Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_sales_tax_group",
+     "header": "Item Sales Tax Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "main_customer",
+     "header": "Main Customer",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "target_customer_code",
+     "header": "Target Customer Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "targe_customer",
+     "header": "Targe Customer",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_group",
+     "header": "Customer Group",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "salesman_code",
+     "header": "Salesman Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "salesman_name",
+     "header": "Salesman Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a00_businessunit",
+     "header": "A00_BusinessUnit",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a04_location",
+     "header": "A04_Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a08_division",
+     "header": "A08_Division",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a09_species",
+     "header": "A09_Species",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sales_pool",
+     "header": "Sales Pool",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "created_by",
+     "header": "Created by",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_account",
+     "header": "customer_account",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "AR03": {
+   "entity": "fact_ar03_customer_payment_report",
+   "rows": 4678,
+   "columns": [
+    {
+     "name": "trans_date",
+     "header": "Trans Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "customer_code",
+     "header": "Customer Code",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "cdn_code",
+     "header": "CDN Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_name",
+     "header": "Customer Name",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "description",
+     "header": "Description",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "amount",
+     "header": "Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "bank_account",
+     "header": "Bank Account",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "AR04": {
+   "entity": "fact_ar04_invoice_report",
+   "rows": 6459,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "group",
+     "header": "Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_id",
+     "header": "Customer ID",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "company",
+     "header": "Company",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "invoice_id",
+     "header": "Invoice ID",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "invoice_reference",
+     "header": "Invoice Reference",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "invoice_date",
+     "header": "Invoice Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "currency",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "siteid",
+     "header": "SiteID",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "location_id",
+     "header": "Location ID",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sor_number",
+     "header": "SOR Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "truck_number",
+     "header": "Truck Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_id",
+     "header": "Item ID",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "5_class_group",
+     "header": "5 Class Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5_class_sub_group",
+     "header": "5 Class Sub Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5_class_kind",
+     "header": "5 Class Kind",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5_class_type",
+     "header": "5 Class Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5_class_ultra_group",
+     "header": "5 Class Ultra Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "description",
+     "header": "Description",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "price_unit",
+     "header": "Price Unit",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "price",
+     "header": "Price",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "cn",
+     "header": "CN",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "qty",
+     "header": "Qty",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "amount_gross",
+     "header": "Amount Gross",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "amount_cn",
+     "header": "Amount CN",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "amount_net",
+     "header": "Amount Net",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "created_by",
+     "header": "Created By",
+     "kind": "text",
+     "technical": false
+    }
+   ]
+  },
+  "AR05": {
+   "entity": "fact_ar05_ar_debt_reconciliation_report",
+   "rows": 5968,
+   "columns": [
+    {
+     "name": "choose",
+     "header": "Choose",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "customerid",
+     "header": "CustomerID",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "customer_name",
+     "header": "Customer Name",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "currency",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "opening_balance",
+     "header": "Opening Balance",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "purchase_amount",
+     "header": "Purchase Amount",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "other_arising",
+     "header": "Other Arising",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "payment_amount",
+     "header": "Payment Amount",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "other",
+     "header": "Other",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "discount_amount",
+     "header": "Discount Amount",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "closing_balance",
+     "header": "Closing Balance",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "posting_date",
+     "header": "Posting Date",
+     "kind": "date",
+     "technical": true
+    }
+   ]
+  },
+  "AR06": {
+   "entity": "fact_ar06_customer_aging_report",
+   "rows": 6339,
+   "columns": [
+    {
+     "name": "legal_entity",
+     "header": "Legal Entity",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "code",
+     "header": "Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "search_name",
+     "header": "Search Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "search_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "name",
+     "header": "Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_group",
+     "header": "Customer Group",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "terms_of_payment",
+     "header": "Terms Of Payment",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "currency_code",
+     "header": "Currency Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "total_credit_limit",
+     "header": "Total Credit Limit",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "secured",
+     "header": "Secured",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "insecured",
+     "header": "Insecured",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "balance_as_of_04_05_2026",
+     "header": "Balance as of 04/05/2026",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "periodic_discount",
+     "header": "Periodic Discount",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "outstanding_net",
+     "header": "Outstanding Net",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "current",
+     "header": "Current",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "1_90_days",
+     "header": "1-90 Days",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "91_120_days",
+     "header": "91-120 Days",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "121_180_days",
+     "header": "121-180 Days",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "181_360_days",
+     "header": "181-360 Days",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "over_360_days",
+     "header": "Over 360 Days",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "purchase",
+     "header": "Purchase",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "payment",
+     "header": "Payment",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sales_responsible",
+     "header": "Sales responsible",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sales_responsible_name",
+     "header": "Sales responsible name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "junior_supervisor",
+     "header": "Junior Supervisor",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "junior_supervisor_name",
+     "header": "Junior Supervisor Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "supervisor",
+     "header": "Supervisor",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "supervisor_name",
+     "header": "Supervisor Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "junior_area_sales_manager",
+     "header": "Junior Area Sales Manager",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "junior_area_sales_manager_name",
+     "header": "Junior Area Sales Manager Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "area_sales_manager",
+     "header": "Area Sales Manager",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "area_sales_manager_name",
+     "header": "Area Sales Manager Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sales_manager",
+     "header": "Sales Manager",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "sales_manager_name",
+     "header": "Sales Manager Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a00_business_unit",
+     "header": "A00 Business Unit",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_account",
+     "header": "customer_account",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "item_number",
+     "header": "item_number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "posting_date",
+     "header": "Posting Date",
+     "kind": "date",
+     "technical": true
+    }
+   ]
+  },
+  "AR07": {
+   "entity": "fact_ar07_nav_report",
+   "rows": 4109,
+   "columns": [
+    {
+     "name": "type",
+     "header": "Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "invent_trans_id",
+     "header": "Invent Trans ID",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "so_number",
+     "header": "SO Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sales_pool",
+     "header": "Sales Pool",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "si_no",
+     "header": "SI No",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "invoice_date",
+     "header": "Invoice Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "due_date",
+     "header": "Due Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "date_full_payment",
+     "header": "Date Full Payment",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "local_classification",
+     "header": "Local Classification",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse_name",
+     "header": "Warehouse Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "location",
+     "header": "Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sor_number",
+     "header": "SOR Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sor_issue_date",
+     "header": "SOR Issue Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "item_code",
+     "header": "Item Code",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_name",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "feed_item",
+     "header": "Feed Item",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "group",
+     "header": "Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "kind",
+     "header": "Kind",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sub_group",
+     "header": "Sub Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "type_2",
+     "header": "Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "ultra_group",
+     "header": "Ultra Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "quantity",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "unit",
+     "header": "Unit",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "invoiced_sales_price",
+     "header": "Invoiced Sales Price",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "invoiced_sales_value",
+     "header": "Invoiced Sales Value",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "actucal_discount",
+     "header": "Actucal Discount",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "line_discount",
+     "header": "Line Discount",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "invoice_sales_value_after_discount",
+     "header": "Invoice Sales Value After Discount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "cogs",
+     "header": "COGS",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "cogs_per_unit",
+     "header": "COGS Per Unit",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "currency",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "ex_rate",
+     "header": "Ex Rate",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "main_customer_code",
+     "header": "Main Customer Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "main_customer",
+     "header": "Main Customer",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "target_customer_code",
+     "header": "Target Customer Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "target_customer_name",
+     "header": "Target Customer Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "order_account",
+     "header": "Order Account",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "order_account_name",
+     "header": "Order Account Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "salesman_code",
+     "header": "Salesman Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "salesman_name",
+     "header": "Salesman Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_account",
+     "header": "customer_account",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "AR08": {
+   "entity": "fact_ar08_sales_volume_silo_report",
+   "rows": 5377,
+   "columns": [
+    {
+     "name": "factory_code",
+     "header": "Factory Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sales_manager_code",
+     "header": "Sales Manager Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "class_group",
+     "header": "Class Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "class_subgroup",
+     "header": "Class Subgroup",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_code",
+     "header": "Customer Code",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "customer_name",
+     "header": "Customer Name",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "customer_gidnumer",
+     "header": "Customer Gidnumer",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_type",
+     "header": "Customer Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "product_code",
+     "header": "Product Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "quantity",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "ci_number",
+     "header": "CI Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sor_number",
+     "header": "SOR Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vehicle_ticket_document",
+     "header": "Vehicle Ticket Document",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "plate_number",
+     "header": "Plate Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sale_date",
+     "header": "Sale Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "sales_date_month",
+     "header": "Sales Date Month",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "warehouse_code",
+     "header": "Warehouse Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "class_type",
+     "header": "Class Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "packaging_type",
+     "header": "Packaging Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "car_in_out",
+     "header": "Car In/Out",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "si",
+     "header": "SI",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "site",
+     "header": "site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "warehouse",
+     "header": "warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "AR09": {
+   "entity": "fact_ar09_sales_volume_report",
+   "rows": 4120,
+   "columns": [
+    {
+     "name": "factory_code",
+     "header": "Factory Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sales_manager_code",
+     "header": "Sales Manager Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "class_group",
+     "header": "Class Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "class_subgroup",
+     "header": "Class Subgroup",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_code",
+     "header": "Customer Code",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "customer_name",
+     "header": "Customer Name",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "customer_gidnumer",
+     "header": "Customer Gidnumer",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_type",
+     "header": "Customer Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "product_code",
+     "header": "Product Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "quantity",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "ci_number",
+     "header": "CI Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sor_number",
+     "header": "SOR Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vehicle_ticket_document",
+     "header": "Vehicle Ticket Document",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "plate_number",
+     "header": "Plate Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sale_date",
+     "header": "Sale Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "sales_date_month",
+     "header": "Sales Date Month",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "warehouse_code",
+     "header": "Warehouse Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "class_type",
+     "header": "Class Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "packaging_type",
+     "header": "Packaging Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "car_in_out",
+     "header": "Car In/Out",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "si",
+     "header": "SI",
+     "kind": "text",
+     "technical": false
+    }
+   ]
+  },
+  "AR11": {
+   "entity": "fact_ar11_price_list_report",
+   "rows": 101,
+   "columns": [
+    {
+     "name": "relation",
+     "header": "Relation",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "currency",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "party_code_type",
+     "header": "Party code type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "account_selection",
+     "header": "Account selection",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "account_name",
+     "header": "Account name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "product_code_type",
+     "header": "Product code type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item",
+     "header": "Item",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_name",
+     "header": "Item name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "unit",
+     "header": "Unit",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "from_date",
+     "header": "From date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "to_date",
+     "header": "To date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "from",
+     "header": "From",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "to",
+     "header": "To",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "amount_in_transaction_currency",
+     "header": "Amount in transaction currency",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "price_1",
+     "header": "Price 1",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "price_2",
+     "header": "Price 2",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "price_unit",
+     "header": "Price unit",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "discount_percentage_1",
+     "header": "Discount percentage 1",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "fixed_amount",
+     "header": "Fixed amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "find_next",
+     "header": "Find next",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_group",
+     "header": "Item group",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "5class_group",
+     "header": "5Class group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5class_kind",
+     "header": "5Class Kind",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5class_sub_group",
+     "header": "5Class Sub Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5class_type",
+     "header": "5Class Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5class_ultra_group",
+     "header": "5Class Ultra Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "journal",
+     "header": "Journal",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "line",
+     "header": "Line",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "item_number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "AR12": {
+   "entity": "fact_ar12_rebate_management_deal_report",
+   "rows": 114,
+   "columns": [
+    {
+     "name": "rebate_management_header_number",
+     "header": "Rebate management header number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "rebate_management_line_number",
+     "header": "Rebate management line number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "type",
+     "header": "Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "description",
+     "header": "Description",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "company",
+     "header": "Company",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "account_code",
+     "header": "Account code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "account_relation",
+     "header": "Account relation",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_code",
+     "header": "Item code",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_relation",
+     "header": "Item relation",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "unit_type",
+     "header": "Unit type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "variant_number",
+     "header": "Variant number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "rebate_status",
+     "header": "Rebate status",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "active",
+     "header": "Active",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "approval_status",
+     "header": "Approval status",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "from_date",
+     "header": "From date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "to_date",
+     "header": "To date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "posting_profile",
+     "header": "Posting Profile",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "currency",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "terms_of_payment",
+     "header": "Terms Of Payment",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "amount_per_kg",
+     "header": "Amount per kg",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "payment_discount",
+     "header": "Payment Discount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "personal_income_tax_deduct",
+     "header": "Personal Income Tax Deduct",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "5class_kind",
+     "header": "5Class Kind",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5class_sub_group",
+     "header": "5Class Sub Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5class_type",
+     "header": "5Class Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5class_ultra_group",
+     "header": "5Class Ultra Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "journal",
+     "header": "Journal",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "line",
+     "header": "Line",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "customer_account",
+     "header": "customer_account",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "AP01": {
+   "entity": "fact_ap01_vendor_blance_list",
+   "rows": 5049,
+   "columns": [
+    {
+     "name": "choose",
+     "header": "Choose",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "vendor",
+     "header": "Vendor",
+     "kind": "text",
+     "dim": "vendor",
+     "attr": "vendor_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "name",
+     "header": "Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "currency",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "opening_balance",
+     "header": "Opening Balance",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "debit",
+     "header": "Debit",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "credit",
+     "header": "Credit",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "closing_balance",
+     "header": "Closing Balance",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "posting_date",
+     "header": "Posting Date",
+     "kind": "date",
+     "technical": true
+    }
+   ]
+  },
+  "AP02": {
+   "entity": "fact_ap02_po_list",
+   "rows": 4776,
+   "columns": [
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "issue_date",
+     "header": "Issue Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "validity_date",
+     "header": "Validity Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "pag_number",
+     "header": "PAG Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "order",
+     "header": "Order",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "status",
+     "header": "Status",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "supplier_code",
+     "header": "Supplier Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "supplier_name",
+     "header": "Supplier Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "code",
+     "header": "Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "name",
+     "header": "Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "line_status",
+     "header": "Line Status",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "unit",
+     "header": "Unit",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "ordered_qty",
+     "header": "Ordered Qty",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "regular_price",
+     "header": "Regular Price",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "agreed_price",
+     "header": "Agreed Price",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "net_value",
+     "header": "Net Value",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "value_include_vat",
+     "header": "Value Include VAT",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "variation",
+     "header": "Variation",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "ordered_qty_incl_variation",
+     "header": "Ordered Qty(incl.Variation)",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "quantity_execute",
+     "header": "Quantity Execute",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "difference",
+     "header": "Difference",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "sales_tax_group",
+     "header": "Sales Tax Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_sales_tax_group",
+     "header": "Item Sales Tax Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "currency",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "po_type",
+     "header": "PO Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "due_date",
+     "header": "Due Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "terms_of_payment",
+     "header": "Terms of payment",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "incoterm",
+     "header": "Incoterm",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "a01_costcategory",
+     "header": "A01 CostCategory",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a03_department",
+     "header": "A03 Department",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a04_location",
+     "header": "A04 Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "note",
+     "header": "Note",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "po_notes",
+     "header": "PO Notes",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "created_by",
+     "header": "Created By",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "created_datetime",
+     "header": "Created Datetime",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "item_number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "AP03": {
+   "entity": "fact_ap03_inquiry_product_receipt_line",
+   "rows": 4350,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "purchase_order",
+     "header": "Purchase Order",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "purchase_agreement",
+     "header": "Purchase Agreement",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "product_receipt",
+     "header": "Product receipt",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "order_account",
+     "header": "Order Account",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vendor_name",
+     "header": "Vendor Name",
+     "kind": "text",
+     "dim": "vendor",
+     "attr": "vendor_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "line_number",
+     "header": "Line Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "terms_of_payment",
+     "header": "Terms of payment",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item",
+     "header": "Item",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "description",
+     "header": "Description",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "ordered",
+     "header": "Ordered",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "received",
+     "header": "Received",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "amount",
+     "header": "Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "remaining_quantity",
+     "header": "Remaining Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "unposted_invoice",
+     "header": "Unposted Invoice",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "truck_number",
+     "header": "Truck Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "packing_form",
+     "header": "Packing Form",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vt_id",
+     "header": "VT ID",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "driver_name",
+     "header": "Driver Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "document_number",
+     "header": "Document Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "po_delivery_date",
+     "header": "PO Delivery Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "po_confirmed_delivery_date",
+     "header": "PO Confirmed Delivery Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "por_date",
+     "header": "POR Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "incoterm",
+     "header": "Incoterm",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "item_number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "site",
+     "header": "site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "vendor_account",
+     "header": "vendor_account",
+     "kind": "text",
+     "dim": "vendor",
+     "attr": "vendor_account",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "warehouse",
+     "header": "warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "AP04": {
+   "entity": "fact_ap04_po_to_payment_retail_report",
+   "rows": 5432,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "pag_number",
+     "header": "Pag Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "pag_created_date",
+     "header": "Pag Created Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "vendor_code",
+     "header": "Vendor Code",
+     "kind": "text",
+     "dim": "vendor",
+     "attr": "vendor_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_code",
+     "header": "Item Code",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "uom",
+     "header": "Uom",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "pag_qty",
+     "header": "Pag Qty",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "unit_price",
+     "header": "Unit Price",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "total_amount",
+     "header": "Total Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "delivery_address_street",
+     "header": "Delivery Address Street",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "pag_status",
+     "header": "Pag Status",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "pag_approved_date",
+     "header": "Pag Approved Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "pag_approved_user",
+     "header": "Pag Approved User",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "pag_created_by",
+     "header": "Pag Created By",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "po_number",
+     "header": "PO Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "po_created_date",
+     "header": "PO Created Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "po_delivery_date",
+     "header": "PO Delivery Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "vendor_account",
+     "header": "Vendor Account",
+     "kind": "text",
+     "dim": "vendor",
+     "attr": "vendor_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "vendor_name",
+     "header": "Vendor Name",
+     "kind": "text",
+     "dim": "vendor",
+     "attr": "vendor_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_name",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "item_group",
+     "header": "Item Group",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "uom_2",
+     "header": "Uom",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "currency",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "exchange_rate",
+     "header": "Exchange Rate",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "quantity",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "po_unit_price",
+     "header": "PO Unit Price",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "total_po_amount",
+     "header": "Total PO Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "po_status",
+     "header": "PO Status",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "approval_status",
+     "header": "Approval Status",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "received_quantity",
+     "header": "Received Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "total_received_amount",
+     "header": "Total Received Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "remainning_po_quantity",
+     "header": "Remainning PO Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "remainning_po_amount",
+     "header": "Remainning PO Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "po_created_by_user",
+     "header": "PO Created By User",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "po_approved_date",
+     "header": "PO Approved Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "po_approved_user",
+     "header": "PO Approved User",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "incoterm",
+     "header": "Incoterm",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "pool",
+     "header": "Pool",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "reference_number",
+     "header": "Reference Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "product_receipt_number",
+     "header": "Product Receipt Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "product_receipt_date",
+     "header": "Product Receipt Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "location",
+     "header": "Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vendor_code_2",
+     "header": "Vendor Code",
+     "kind": "text",
+     "dim": "vendor",
+     "attr": "vendor_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_number_2",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "truck_plate_number",
+     "header": "Truck Plate Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_name_2",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "quantity_2",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "por_created_date",
+     "header": "POR Created Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "por_created_by_user",
+     "header": "POR Created By User",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "invoice_number",
+     "header": "Invoice Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "invoice_voucher",
+     "header": "Invoice Voucher",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "ovs_request_id",
+     "header": "Ovs Request ID",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "date",
+     "header": "Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "invoice_date",
+     "header": "Invoice Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "payment_voucher",
+     "header": "Payment Voucher",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "paid_date",
+     "header": "Paid Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "item_number_3",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_name_3",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "currency_2",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "exchange_rate_2",
+     "header": "Exchange Rate",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "quantity_3",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "vat_rate",
+     "header": "%VAT Rate",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "invoice_unit_price",
+     "header": "Invoice Unit Price",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "net_amount",
+     "header": "Net Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "net_amount_mst",
+     "header": "Net Amount MST",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "invoice_amount",
+     "header": "Invoice Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "invoice_amount_mst",
+     "header": "Invoice Amount MST",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "vt_number",
+     "header": "VT Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vt_date",
+     "header": "VT Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "truck_plate_number_2",
+     "header": "Truck Plate Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vendor_code_3",
+     "header": "Vendor Code",
+     "kind": "text",
+     "dim": "vendor",
+     "attr": "vendor_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_code_2",
+     "header": "Item Code",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "packing_form",
+     "header": "Packing Form",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "net_weight",
+     "header": "Net Weight",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "due_date",
+     "header": "Due Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "terms_of_payment",
+     "header": "Terms Of Payment",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "FA01": {
+   "entity": "fact_fa01_fixed_assets",
+   "rows": 92,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "book",
+     "header": "Book",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "fixed_asset_number",
+     "header": "Fixed Asset Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "name",
+     "header": "Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "search_name",
+     "header": "Search Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "search_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "fixed_asset_group",
+     "header": "Fixed Asset Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "type",
+     "header": "Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "location",
+     "header": "Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "linked_item_during_fixed_asset_disposal",
+     "header": "Linked item during fixed asset disposal",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "status",
+     "header": "Status",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "acquisition_date",
+     "header": "Acquisition date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "acquisition_price",
+     "header": "Acquisition price",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "calculate_depreciation",
+     "header": "Calculate depreciation",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "placed_in_service",
+     "header": "Placed in service",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "depreciation_run_date",
+     "header": "Depreciation run date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "date_when_depreciation_was_last_run",
+     "header": "Date when depreciation was last run",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "service_life",
+     "header": "Service life",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "depreciation_periods",
+     "header": "Depreciation periods",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "depreciation_periods_remaining",
+     "header": "Depreciation periods remaining",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "default_dimension_display_value",
+     "header": "Default dimension display value",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "a00_businessunit",
+     "header": "A00_BusinessUnit",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a01_costcategory",
+     "header": "A01_CostCategory",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a02_departmentgroup",
+     "header": "A02_DepartmentGroup",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a03_department",
+     "header": "A03_Department",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a04_location",
+     "header": "A04_Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a05_employee",
+     "header": "A05_Employee",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a06_cashflow",
+     "header": "A06_CashFlow",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a07_plant",
+     "header": "A07_Plant",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a08_division",
+     "header": "A08_Division",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a09_species",
+     "header": "A09_Species",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a10_bankaccount",
+     "header": "A10_BankAccount",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a11_project",
+     "header": "A11_Project",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a12_customer",
+     "header": "A12_Customer",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a13_costcenter",
+     "header": "A13_CostCenter",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "item_number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "FA02": {
+   "entity": "fact_fa02_fixed_assets_summary_report",
+   "rows": 5246,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "no",
+     "header": "No.",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "name",
+     "header": "Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "fa_number",
+     "header": "FA Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "asset_group",
+     "header": "Asset Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "bu",
+     "header": "BU",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "depreciation_account",
+     "header": "Depreciation Account",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "fa_account",
+     "header": "FA Account",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "fee_account",
+     "header": "Fee Account",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a01_cost",
+     "header": "A01_Cost",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a03_dep",
+     "header": "A03_Dep",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "quantity",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "date_used",
+     "header": "Date Used",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "fa_opening",
+     "header": "FA Opening",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "fa_arising_during_the_period",
+     "header": "FA Arising During The Period",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "life_time",
+     "header": "Life Time",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "fa_closing",
+     "header": "FA Closing",
+     "kind": "text",
+     "technical": false
+    }
+   ]
+  },
+  "FA03": {
+   "entity": "fact_fa03_allocation_rule",
+   "rows": 102,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "account",
+     "header": "Account",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "account_type",
+     "header": "Account Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "percent",
+     "header": "Percent",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "allocation_history_number",
+     "header": "Allocation History Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "book",
+     "header": "Book",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "fixed_asset_number",
+     "header": "Fixed Asset Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "status",
+     "header": "Status",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "location",
+     "header": "Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "main_account",
+     "header": "Main Account",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a00_businessunit",
+     "header": "A00_BusinessUnit",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a01_costcategory",
+     "header": "A01_CostCategory",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a02_departmentgroup",
+     "header": "A02_DepartmentGroup",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a03_department",
+     "header": "A03_Department",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a04_location",
+     "header": "A04_Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a05_employee",
+     "header": "A05_Employee",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a06_cashflow",
+     "header": "A06_CashFlow",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a07_plant",
+     "header": "A07_Plant",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a08_division",
+     "header": "A08_Division",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a09_species",
+     "header": "A09_Species",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a10_bankaccount",
+     "header": "A10_BankAccount",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a11_project",
+     "header": "A11_Project",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a12_customer",
+     "header": "A12_Customer",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a13_costcenter",
+     "header": "A13_CostCenter",
+     "kind": "text",
+     "technical": false
+    }
+   ]
+  },
+  "PC01": {
+   "entity": "fact_pc01_bom_journal",
+   "rows": 4394,
+   "columns": [
+    {
+     "name": "journal",
+     "header": "Journal",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "name",
+     "header": "Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "description",
+     "header": "Description",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "date",
+     "header": "Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "created_by",
+     "header": "Created By",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "posted",
+     "header": "Posted",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "product_name",
+     "header": "Product Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "product_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "quantity",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "cost_price",
+     "header": "Cost Price",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "cost_amount",
+     "header": "Cost Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "location",
+     "header": "Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "batch_number",
+     "header": "Batch Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "PC02": {
+   "entity": "fact_pc02_production_order",
+   "rows": 6361,
+   "columns": [
+    {
+     "name": "production",
+     "header": "Production",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "date_of_lsx",
+     "header": "Date of LSX",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "picking_list",
+     "header": "Picking List",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "report_as_finished",
+     "header": "Report As Finished",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "date_of_raf_picking_list",
+     "header": "Date of RAF/Picking List",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "product_name",
+     "header": "Product Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "product_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "consumption",
+     "header": "Consumption",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "location",
+     "header": "Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "batch_number",
+     "header": "Batch Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "lot_id",
+     "header": "Lot ID",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "posted",
+     "header": "Posted",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "posted_on",
+     "header": "Posted On",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "PC03": {
+   "entity": "fact_pc03_formulas",
+   "rows": 72,
+   "columns": [
+    {
+     "name": "company",
+     "header": "Company",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "formula_id",
+     "header": "Formula ID",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "quantity",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "approved_by",
+     "header": "Approved By",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "name",
+     "header": "Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "modified_date_and_time",
+     "header": "Modified date and time",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "customer_account",
+     "header": "customer_account",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "CM01": {
+   "entity": "fact_cm01_materials_in_process",
+   "rows": 3989,
+   "columns": [
+    {
+     "name": "production",
+     "header": "Production",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "product_name",
+     "header": "Product Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "product_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "physical_date",
+     "header": "Physical Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "financial_date",
+     "header": "Financial Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "quantity",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "inventory_unit",
+     "header": "Inventory Unit",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "physical_cost_amount",
+     "header": "Physical Cost Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "posted_physical_value",
+     "header": "Posted Physical Value",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "site",
+     "header": "site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "MD01": {
+   "entity": "fact_md01_customer_list",
+   "rows": 116,
+   "columns": [
+    {
+     "name": "company",
+     "header": "Company",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "party_type",
+     "header": "Party Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "country_region",
+     "header": "Country/Region",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "invoice_account",
+     "header": "Invoice Account",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "main_customer",
+     "header": "Main Customer",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_account",
+     "header": "Customer Account",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "organization_name",
+     "header": "Organization Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "search_name",
+     "header": "Search Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "search_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "street",
+     "header": "Street",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "tax_exempt_number",
+     "header": "Tax Exempt Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "primary_phone",
+     "header": "Primary Phone",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "primary_email",
+     "header": "Primary Email",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "customer_group",
+     "header": "Customer Group",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "customer_classification_group",
+     "header": "Customer Classification Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "registration_type",
+     "header": "Registration Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "registration_number",
+     "header": "Registration Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "issuing_agency",
+     "header": "Issuing agency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "issued_date",
+     "header": "Issued Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "delivery_terms",
+     "header": "Delivery Terms",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "mode_of_delivery",
+     "header": "Mode of Delivery",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "price_group",
+     "header": "Price Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "segment",
+     "header": "Segment",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "subsegment",
+     "header": "Subsegment",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "currency",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "second_currency",
+     "header": "Second Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sales_tax_group",
+     "header": "Sales Tax Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "mandatory_credit_limit",
+     "header": "Mandatory Credit Limit",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "credit_limit",
+     "header": "Credit Limit",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "dimension",
+     "header": "Dimension",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "insurance_or_guarantee_value",
+     "header": "Insurance or Guarantee Value",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "terms_of_payment",
+     "header": "Terms of Payment",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "method_of_payment",
+     "header": "Method of Payment",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "number_sequence_group",
+     "header": "Number Sequence Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "invoicing_and_delivery_on_hold",
+     "header": "Invoicing and Delivery on Hold",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "create_by",
+     "header": "Create By",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "create_date",
+     "header": "Create Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "last_modify_by",
+     "header": "Last Modify By",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "last_modify_date",
+     "header": "Last Modify Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "product_receipt_number",
+     "header": "Product Receipt Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "product_receipt_date",
+     "header": "Product Receipt Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "site_2",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "location",
+     "header": "Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vendor_code",
+     "header": "Vendor Code",
+     "kind": "text",
+     "dim": "vendor",
+     "attr": "vendor_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "truck_plate_number",
+     "header": "Truck Plate Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_name",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "quantity",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "por_created_date",
+     "header": "POR Created Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "por_created_by_user",
+     "header": "POR Created By User",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "invoice_number",
+     "header": "Invoice Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "invoice_voucher",
+     "header": "Invoice Voucher",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "ovs_request_id",
+     "header": "Ovs Request ID",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "date",
+     "header": "Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "invoice_date",
+     "header": "Invoice Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "payment_voucher",
+     "header": "Payment Voucher",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "paid_date",
+     "header": "Paid Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "item_number_2",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_name_2",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "currency_2",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "exchange_rate",
+     "header": "Exchange Rate",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "quantity_2",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "vat_rate",
+     "header": "%VAT Rate",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "invoice_unit_price",
+     "header": "Invoice Unit Price",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "net_amount",
+     "header": "Net Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "net_amount_mst",
+     "header": "Net Amount MST",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "invoice_amount",
+     "header": "Invoice Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "invoice_amount_mst",
+     "header": "Invoice Amount MST",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "vt_number",
+     "header": "VT Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vt_date",
+     "header": "VT Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "truck_plate_number_2",
+     "header": "Truck Plate Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vendor_code_2",
+     "header": "Vendor Code",
+     "kind": "text",
+     "dim": "vendor",
+     "attr": "vendor_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_code",
+     "header": "Item Code",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "packing_form",
+     "header": "Packing Form",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "net_weight",
+     "header": "Net Weight",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "due_date",
+     "header": "Due Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "terms_of_payment_2",
+     "header": "Terms Of Payment",
+     "kind": "text",
+     "technical": false
+    }
+   ]
+  },
+  "MD02": {
+   "entity": "fact_md02_customer_address_list",
+   "rows": 72,
+   "columns": [
+    {
+     "name": "customer_account",
+     "header": "Customer Account",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "search_name",
+     "header": "Search Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "search_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "customer_name",
+     "header": "Customer Name",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "address_description",
+     "header": "Address Description",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "district_name",
+     "header": "District Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "location_role",
+     "header": "Location Role",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "address_street",
+     "header": "Address Street",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "item_number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "MD03": {
+   "entity": "fact_md03_vendor_list",
+   "rows": 87,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "country_region",
+     "header": "Country/region",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vendor_party_type",
+     "header": "Vendor Party Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vendor_account",
+     "header": "Vendor Account",
+     "kind": "text",
+     "dim": "vendor",
+     "attr": "vendor_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "name",
+     "header": "Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "search_name",
+     "header": "Search Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "search_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "group",
+     "header": "Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "street",
+     "header": "Street",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "tax_exempt_number",
+     "header": "Tax Exempt Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "terms_of_payment",
+     "header": "Terms of Payment",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "bank_account",
+     "header": "Bank Account",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "bank_name",
+     "header": "Bank name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "bank_account_number",
+     "header": "Bank account number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "swift_code",
+     "header": "SWIFT code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "iban",
+     "header": "IBAN",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "recipient_name",
+     "header": "Recipient name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "routing_number",
+     "header": "Routing number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "bank_code_1",
+     "header": "Bank code 1",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "primary_phone",
+     "header": "Primary Phone",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "primary_email",
+     "header": "Primary Email",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "chain",
+     "header": "Chain",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "currency",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "master_contract_effective_date",
+     "header": "Master Contract Effective Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "master_contract_no",
+     "header": "Master Contract No.",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vendor_hold",
+     "header": "Vendor hold",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "kreissync",
+     "header": "KREIsSync",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "create_by",
+     "header": "Create By",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "create_date",
+     "header": "Create Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "last_modify_by",
+     "header": "Last Modify By",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "last_modify_date",
+     "header": "Last Modify Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "item_number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "MD04": {
+   "entity": "fact_md04_item_list",
+   "rows": 100,
+   "columns": [
+    {
+     "name": "company",
+     "header": "Company",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "dhh_item_code",
+     "header": "DHH Item Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_name",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "search_name",
+     "header": "Search Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "search_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "description",
+     "header": "Description",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "ppn_information",
+     "header": "PPN information",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "packing_group",
+     "header": "Packing group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_group",
+     "header": "Item group",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "production_type",
+     "header": "Production type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "bag_item",
+     "header": "Bag item",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "unit",
+     "header": "Unit",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "unit_conversions",
+     "header": "Unit conversions",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "business_sector",
+     "header": "Business sector",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "local_item_classification",
+     "header": "Local Item Classification",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_model_group",
+     "header": "Item Model Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "storage_dimension_group",
+     "header": "Storage Dimension Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "tracking_dimension_group",
+     "header": "Tracking Dimension Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5class_group",
+     "header": "5Class Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5class_kind",
+     "header": "5Class Kind",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5class_sub_group",
+     "header": "5Class Sub Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5class_type",
+     "header": "5Class Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "5class_ultra_group",
+     "header": "5Class Ultra Group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "product_category_name",
+     "header": "Product category name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "product_category_hierarchy_name",
+     "header": "Product category hierarchy name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "attribute_type_name",
+     "header": "Attribute type name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "product_form",
+     "header": "Product form",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "shelf_advice_period_in_days",
+     "header": "Shelf advice period in days",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "shelf_life_period_in_days",
+     "header": "Shelf life period in days",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "item_sales_tax_group_for_purchases",
+     "header": "Item Sales Tax Group for Purchases",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_sales_tax_group_for_sales",
+     "header": "Item Sales Tax Group for Sales",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_from_dhc",
+     "header": "Item from DHC",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "purchase_unit",
+     "header": "Purchase unit",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sales_unit",
+     "header": "Sales unit",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "default_financial_dimensions",
+     "header": "Default financial dimensions",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "approved_vendor_check_method",
+     "header": "Approved vendor check method",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "overdelivery_percentage_for_sales",
+     "header": "Overdelivery Percentage for Sales",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "overdelivery_percentage_for_transfer_orders",
+     "header": "Overdelivery Percentage for Transfer orders",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "kreissync",
+     "header": "KREIsSync",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "purchased_item_quality",
+     "header": "Purchased item quality",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "line_discount_group_for_purchases",
+     "header": "Line discount group for purchases",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "line_discount_group_for_sales",
+     "header": "Line discount group for sales",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "yield_percent",
+     "header": "Yield percent",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "cost_group",
+     "header": "Cost group",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "latest_cost_price",
+     "header": "Latest cost price",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "default_order_setting",
+     "header": "Default order setting",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "create_by",
+     "header": "Create By",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "create_date",
+     "header": "Create date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "last_modify_by",
+     "header": "Last modify by",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "last_modify_date",
+     "header": "Last modify date",
+     "kind": "date",
+     "technical": false
+    }
+   ]
+  },
+  "MD05": {
+   "entity": "fact_md05_customer_sales_structure",
+   "rows": 93,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "customer_code",
+     "header": "Customer Code",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "search_name",
+     "header": "Search Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "search_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "customer_name",
+     "header": "Customer Name",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "customer_type",
+     "header": "Customer Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "business_sector",
+     "header": "Business Sector",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "local_item_classification",
+     "header": "Local Item Classification",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "representative_code",
+     "header": "Representative Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "representative_name",
+     "header": "Representative Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "junior_supervisor_code",
+     "header": "Junior Supervisor Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "junior_supervisor_name",
+     "header": "Junior Supervisor Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "supervisor_code",
+     "header": "Supervisor Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "supervisor_name",
+     "header": "Supervisor Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "junior_area_manager_code",
+     "header": "Junior Area Manager Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "junior_area_manager_name",
+     "header": "Junior Area Manager Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "area_manager_code",
+     "header": "Area Manager Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "area_manager_name",
+     "header": "Area Manager Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "junior_sales_manager_code",
+     "header": "Junior Sales Manager Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "junior_sales_manager_name",
+     "header": "Junior Sales Manager Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sales_manager_code",
+     "header": "Sales Manager Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sales_manager_name",
+     "header": "Sales Manager Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "senior_sales_manager_code",
+     "header": "Senior Sales Manager Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "senior_sales_manager_name",
+     "header": "Senior Sales Manager Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "commercial_director_code",
+     "header": "Commercial Director Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "commercial_director_name",
+     "header": "Commercial Director Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "item_number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "GL01": {
+   "entity": "fact_gl01_trial_balance",
+   "rows": 4230,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "a02_intercompany",
+     "header": "A02_Intercompany",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a03_department",
+     "header": "A03_Department",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a05_employee",
+     "header": "A05_Employee",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "name",
+     "header": "Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "opening_balance",
+     "header": "Opening Balance",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "debit",
+     "header": "Debit",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "credit",
+     "header": "Credit",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "closing_balance",
+     "header": "Closing Balance",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "posting_date",
+     "header": "Posting Date",
+     "kind": "date",
+     "technical": true
+    }
+   ]
+  },
+  "GL02": {
+   "entity": "fact_gl02_voucher_transactions",
+   "rows": 5662,
+   "columns": [
+    {
+     "name": "journal_number",
+     "header": "Journal Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "voucher",
+     "header": "Voucher",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "date",
+     "header": "Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "ledger_account",
+     "header": "Ledger Account",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "account_name",
+     "header": "Account Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "description",
+     "header": "Description",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "currency",
+     "header": "Currency",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "amount_in_transaction_currency",
+     "header": "Amount In Transaction Currency",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "amount",
+     "header": "Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "amount_in_reporting_currency",
+     "header": "Amount In Reporting Currency",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "posting_type",
+     "header": "Posting Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "posting_layer",
+     "header": "Posting Layer",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "vendor_account",
+     "header": "Vendor Account",
+     "kind": "text",
+     "dim": "vendor",
+     "attr": "vendor_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "vendor_name",
+     "header": "Vendor Name",
+     "kind": "text",
+     "dim": "vendor",
+     "attr": "vendor_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "customer_account",
+     "header": "Customer Account",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_account",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "customer_name",
+     "header": "Customer Name",
+     "kind": "text",
+     "dim": "customer",
+     "attr": "customer_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "vas_description",
+     "header": "VAS Description",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "po_so_number",
+     "header": "PO/SO Number",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "pag",
+     "header": "PAG",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "request_id",
+     "header": "Request ID",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "crediting",
+     "header": "Crediting",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "created_by",
+     "header": "Created By",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "created_date_and_time",
+     "header": "Created Date and Time",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "main_account",
+     "header": "Main Account",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a00_businessunit",
+     "header": "A00_BusinessUnit",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a01_costcategory",
+     "header": "A01_CostCategory",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a02_departmentgroup",
+     "header": "A02_DepartmentGroup",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a03_department",
+     "header": "A03_Department",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a04_location",
+     "header": "A04_Location",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a05_employee",
+     "header": "A05_Employee",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a06_cashflow",
+     "header": "A06_CashFlow",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a07_plant",
+     "header": "A07_Plant",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a08_division",
+     "header": "A08_Division",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a09_species",
+     "header": "A09_Species",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a10_bankaccount",
+     "header": "A10_BankAccount",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a11_project",
+     "header": "A11_Project",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a12_customer",
+     "header": "A12_Customer",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "a13_costcenter",
+     "header": "A13_CostCenter",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "dataareaid",
+     "header": "DataareaID",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "GL03": {
+   "entity": "fact_gl03_sales_revenue_for_top_skus_by_legal",
+   "rows": 5640,
+   "columns": [
+    {
+     "name": "stt",
+     "header": "STT",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "top_20_product_name",
+     "header": "Top 20 Product Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "product_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "unit",
+     "header": "Unit",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "produced_qty_received",
+     "header": "Produced Qty Received",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "sold_qty",
+     "header": "Sold Qty",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "posting_date",
+     "header": "Posting Date",
+     "kind": "date",
+     "technical": true
+    }
+   ]
+  },
+  "GL04": {
+   "entity": "fact_gl04_financial_dimensions_values",
+   "rows": 64,
+   "columns": [
+    {
+     "name": "dimension_name",
+     "header": "Dimension Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "dimension_value",
+     "header": "Dimension Value",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "not_suspended",
+     "header": "Not Suspended",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "suspended",
+     "header": "Suspended",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "CR01": {
+   "entity": "fact_cr01_checking_technology_recipe_unposted_d365",
+   "rows": 6099,
+   "columns": [
+    {
+     "name": "dhcid",
+     "header": "Dhcid",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "site_name",
+     "header": "Site Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "code",
+     "header": "Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "ccreate_date",
+     "header": "Ccreate Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "item_number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "site",
+     "header": "site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "VC01": {
+   "entity": "fact_vc01_fg_production_volumn",
+   "rows": 4984,
+   "columns": [
+    {
+     "name": "document",
+     "header": "Document",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "intake_date",
+     "header": "Intake Date",
+     "kind": "date",
+     "technical": false
+    },
+    {
+     "name": "item_code",
+     "header": "Item Code",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_name",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "isbagitem",
+     "header": "isBagItem",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "quantity",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "siteid",
+     "header": "SiteID",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "reference",
+     "header": "Reference",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "referenceid",
+     "header": "ReferenceID",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "item_type",
+     "header": "Item Type",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "status_issue",
+     "header": "Status Issue",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "status_receipt",
+     "header": "Status Receipt",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "company_id",
+     "header": "Company ID",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    }
+   ]
+  },
+  "VC02": {
+   "entity": "fact_vc02_fg_production_price",
+   "rows": 5443,
+   "columns": [
+    {
+     "name": "siteid",
+     "header": "SiteID",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "isbagitem",
+     "header": "isBagItem",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "item_code",
+     "header": "Item Code",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_name",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "quantity",
+     "header": "Quantity",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "value",
+     "header": "Value",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "average_price",
+     "header": "Average Price",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "production_cost_vnd_kg",
+     "header": "Production cost (vnd kg)",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "material_cost_vnd_kg",
+     "header": "Material cost (vnd/kg)",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "raw_material_cost_vnd_kg",
+     "header": "Raw Material cost (vnd/kg)",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "packaging_cost_vnd_kg",
+     "header": "Packaging cost (vnd/kg)",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "production_value_vnd",
+     "header": "Production value (vnd)",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "material_value_vnd",
+     "header": "Material value (vnd)",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "raw_material_value_vnd",
+     "header": "Raw Material value (vnd)",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "packaging_value_vnd",
+     "header": "Packaging value (vnd)",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "legal",
+     "header": "legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": true
+    },
+    {
+     "name": "posting_date",
+     "header": "Posting Date",
+     "kind": "date",
+     "technical": true
+    }
+   ]
+  },
+  "VC03": {
+   "entity": "fact_vc03_closing_value_inventor",
+   "rows": 6547,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "warehouse",
+     "header": "Warehouse",
+     "kind": "text",
+     "dim": "warehouse",
+     "attr": "warehouse",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_group",
+     "header": "Item Group",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_group",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_name",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "uom",
+     "header": "UOM",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "opening_balance",
+     "header": "Opening Balance",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "production",
+     "header": "Production",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "receiving",
+     "header": "Receiving",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "sales_return",
+     "header": "Sales Return",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "stock_transfer_in",
+     "header": "Stock Transfer In",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "stock_adjustment_in",
+     "header": "Stock Adjustment In",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "physical_stock_count_adjustment",
+     "header": "Physical Stock Count Adjustment",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "inventory_movement_in",
+     "header": "Inventory Movement In",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "reclassification_in",
+     "header": "Reclassification In",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "co_product_production_in",
+     "header": "Co-product production In",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "transfer_in",
+     "header": "Transfer In",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "feed_sales",
+     "header": "Feed Sales",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "consumption",
+     "header": "Consumption",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "purchase_return",
+     "header": "Purchase Return",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "stock_transfer_out",
+     "header": "Stock Transfer Out",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "stock_adjustment_out",
+     "header": "Stock Adjustment Out",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "physical_stock_count_adjustment_out",
+     "header": "Physical Stock Count Adjustment Out",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "inventory_movement_out",
+     "header": "Inventory Movement Out",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "reclassification_out",
+     "header": "Reclassification Out",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "transfer_order_scrap",
+     "header": "Transfer Order Scrap",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "co_product_production_out",
+     "header": "Co-product production Out",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "transfer_out",
+     "header": "Transfer Out",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "closing_balance",
+     "header": "Closing Balance",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "average_price",
+     "header": "Average Price",
+     "kind": "number",
+     "int": false,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "amount",
+     "header": "Amount",
+     "kind": "number",
+     "int": false,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "posting_date",
+     "header": "Posting Date",
+     "kind": "date",
+     "technical": true
+    }
+   ]
+  },
+  "VC04": {
+   "entity": "fact_vc04_cb_adjust",
+   "rows": 5279,
+   "columns": [
+    {
+     "name": "legal",
+     "header": "Legal",
+     "kind": "text",
+     "dim": "legal",
+     "attr": "legal",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "site",
+     "header": "Site",
+     "kind": "text",
+     "dim": "site",
+     "attr": "site",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_number",
+     "header": "Item Number",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_number",
+     "from_dim": false,
+     "technical": false
+    },
+    {
+     "name": "item_name",
+     "header": "Item Name",
+     "kind": "text",
+     "dim": "item",
+     "attr": "item_name",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "uom",
+     "header": "UOM",
+     "kind": "text",
+     "dim": "item",
+     "attr": "unit",
+     "from_dim": true,
+     "technical": false
+    },
+    {
+     "name": "original",
+     "header": "Original",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "adjust",
+     "header": "Adjust",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "difference",
+     "header": "Difference",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "note",
+     "header": "Note",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "drop_point_fee",
+     "header": "Drop Point Fee",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "waiting_fee",
+     "header": "Waiting Fee",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "unloading_fee",
+     "header": "Unloading Fee",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "posting_date",
+     "header": "Posting Date",
+     "kind": "date",
+     "technical": true
+    }
+   ]
+  },
+  "GC03": {
+   "entity": "fact_gc03_shipping_carrier",
+   "rows": 98,
+   "columns": [
+    {
+     "name": "code",
+     "header": "Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "name",
+     "header": "Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "status",
+     "header": "Status",
+     "kind": "text",
+     "technical": false
+    }
+   ]
+  },
+  "GC04": {
+   "entity": "fact_gc04_driver_vehicle_id",
+   "rows": 80,
+   "columns": [
+    {
+     "name": "vehicle_plate",
+     "header": "Vehicle Plate",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "driver",
+     "header": "Driver",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "carrier_code",
+     "header": "Carrier Code",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "carrier_name",
+     "header": "Carrier Name",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "capacity_kg",
+     "header": "Capacity (Kg)",
+     "kind": "number",
+     "int": true,
+     "summable": false,
+     "technical": false
+    },
+    {
+     "name": "active",
+     "header": "Active",
+     "kind": "text",
+     "technical": false
+    }
+   ]
+  },
+  "GC05": {
+   "entity": "fact_gc05_freight_weight_manifest",
+   "rows": 3967,
+   "columns": [
+    {
+     "name": "stt",
+     "header": "Stt",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "transport_method",
+     "header": "Transport Method",
+     "kind": "text",
+     "technical": false
+    },
+    {
+     "name": "amount",
+     "header": "Amount",
+     "kind": "number",
+     "int": true,
+     "summable": true,
+     "technical": false
+    },
+    {
+     "name": "posting_date",
+     "header": "Posting Date",
+     "kind": "date",
+     "technical": true
+    }
+   ]
+  }
+ }
+}

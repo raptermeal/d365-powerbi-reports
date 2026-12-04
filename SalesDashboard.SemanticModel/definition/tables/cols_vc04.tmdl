@@ -1,0 +1,49 @@
+/// VC04 표시 컬럼 선택 (필드 매개 변수)
+table cols_vc04
+
+	column cols_vc04
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_vc04_order
+
+		relatedColumnDetails
+			groupByColumn: cols_vc04_fields
+
+	column cols_vc04_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_vc04_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_vc04_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_vc04 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_vc04_cb_adjust[legal] ), 0),
+				("Site", NAMEOF ( fact_vc04_cb_adjust[site] ), 1),
+				("Item Number", NAMEOF ( fact_vc04_cb_adjust[item_number] ), 2),
+				("Item Name", NAMEOF ( dim_item[item_name] ), 3),
+				("UOM", NAMEOF ( dim_item[unit] ), 4),
+				("Original", NAMEOF ( fact_vc04_cb_adjust[original] ), 5),
+				("Adjust", NAMEOF ( fact_vc04_cb_adjust[adjust] ), 6),
+				("Difference", NAMEOF ( fact_vc04_cb_adjust[difference] ), 7),
+				("Note", NAMEOF ( fact_vc04_cb_adjust[note] ), 8),
+				("Drop Point Fee", NAMEOF ( fact_vc04_cb_adjust[drop_point_fee] ), 9),
+				("Waiting Fee", NAMEOF ( fact_vc04_cb_adjust[waiting_fee] ), 10),
+				("Unloading Fee", NAMEOF ( fact_vc04_cb_adjust[unloading_fee] ), 11)
+				}

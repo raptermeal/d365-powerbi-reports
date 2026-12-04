@@ -1,0 +1,230 @@
+/// AR12 Rebate Management Deal report (엑셀 시트 R_AR12)
+table fact_ar12_rebate_management_deal_report
+
+	/// Rebate management header number
+	column 'rebate_management_header_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: rebate_management_header_number
+
+	/// Rebate management line number
+	column 'rebate_management_line_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: rebate_management_line_number
+
+	/// Type
+	column 'type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: type
+
+	/// Description
+	column 'description'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: description
+
+	/// Account code
+	column 'account_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: account_code
+
+	/// Account relation
+	column 'account_relation'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: account_relation
+
+	/// Item code
+	column 'item_code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_code
+
+	/// Item relation
+	column 'item_relation'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_relation
+
+	/// Unit type
+	column 'unit_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: unit_type
+
+	/// Variant number
+	column 'variant_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: variant_number
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Rebate status
+	column 'rebate_status'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: rebate_status
+
+	/// Active
+	column 'active'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: active
+
+	/// Approval status
+	column 'approval_status'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: approval_status
+
+	/// From date
+	column 'from_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: from_date
+
+	/// To date
+	column 'to_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: to_date
+
+	/// Posting Profile
+	column 'posting_profile'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: posting_profile
+
+	/// Currency
+	column 'currency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency
+
+	/// Terms Of Payment
+	column 'terms_of_payment'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: terms_of_payment
+
+	/// Amount per kg
+	column 'amount_per_kg'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount_per_kg
+
+	/// Payment Discount
+	column 'payment_discount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: payment_discount
+
+	/// Personal Income Tax Deduct
+	column 'personal_income_tax_deduct'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: personal_income_tax_deduct
+
+	/// 5Class Kind
+	column '5class_kind'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_kind
+
+	/// 5Class Sub Group
+	column '5class_sub_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_sub_group
+
+	/// 5Class Type
+	column '5class_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_type
+
+	/// 5Class Ultra Group
+	column '5class_ultra_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_ultra_group
+
+	/// Journal
+	column 'journal'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: journal
+
+	/// Line
+	column 'line'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: line
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'customer_account'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_account
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_ar12_rebate_management_deal_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ar12_rebate_management_deal_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"rebate_management_header_number", type text}, {"rebate_management_line_number", type text}, {"type", type text}, {"description", type text}, {"account_code", type text}, {"account_relation", type text}, {"item_code", type text}, {"item_relation", type text}, {"unit_type", type text}, {"variant_number", type text}, {"site", type text}, {"warehouse", type text}, {"rebate_status", type text}, {"active", Int64.Type}, {"approval_status", type text}, {"from_date", type date}, {"to_date", type date}, {"posting_profile", type text}, {"currency", type text}, {"terms_of_payment", type text}, {"amount_per_kg", Int64.Type}, {"payment_discount", Int64.Type}, {"personal_income_tax_deduct", type number}, {"5class_kind", type text}, {"5class_sub_group", type text}, {"5class_type", type text}, {"5class_ultra_group", type text}, {"journal", type text}, {"line", Int64.Type}, {"customer_account", type text}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,736 @@
+relationship fact_i01_inventory_transactions__legal
+	fromColumn: fact_i01_inventory_transactions.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_i01_inventory_transactions__item
+	fromColumn: fact_i01_inventory_transactions.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_i01_inventory_transactions__site
+	fromColumn: fact_i01_inventory_transactions.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_i01_inventory_transactions__warehouse
+	fromColumn: fact_i01_inventory_transactions.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_i01_inventory_transactions__date
+	fromColumn: fact_i01_inventory_transactions.'physical_date'
+	toColumn: dim_date.'date'
+
+relationship fact_i02_stock_on_hand__legal
+	fromColumn: fact_i02_stock_on_hand.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_i02_stock_on_hand__site
+	fromColumn: fact_i02_stock_on_hand.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_i02_stock_on_hand__warehouse
+	fromColumn: fact_i02_stock_on_hand.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_i02_stock_on_hand__item
+	fromColumn: fact_i02_stock_on_hand.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_i03_inventory_movement_report__legal
+	fromColumn: fact_i03_inventory_movement_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_i03_inventory_movement_report__site
+	fromColumn: fact_i03_inventory_movement_report.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_i03_inventory_movement_report__warehouse
+	fromColumn: fact_i03_inventory_movement_report.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_i03_inventory_movement_report__item
+	fromColumn: fact_i03_inventory_movement_report.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_i03_inventory_movement_report__date
+	fromColumn: fact_i03_inventory_movement_report.'posting_date'
+	toColumn: dim_date.'date'
+
+relationship fact_i04_transfer_order_line_report__legal
+	fromColumn: fact_i04_transfer_order_line_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_i04_transfer_order_line_report__warehouse
+	fromColumn: fact_i04_transfer_order_line_report.'from_warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_i04_transfer_order_line_report__site
+	fromColumn: fact_i04_transfer_order_line_report.'from_site'
+	toColumn: dim_site.'site'
+
+relationship fact_i04_transfer_order_line_report__item
+	fromColumn: fact_i04_transfer_order_line_report.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_i04_transfer_order_line_report__date
+	fromColumn: fact_i04_transfer_order_line_report.'shipped_date'
+	toColumn: dim_date.'date'
+
+relationship fact_i05_movement_journal_line_report__legal
+	fromColumn: fact_i05_movement_journal_line_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_i05_movement_journal_line_report__item
+	fromColumn: fact_i05_movement_journal_line_report.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_i05_movement_journal_line_report__site
+	fromColumn: fact_i05_movement_journal_line_report.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_i05_movement_journal_line_report__warehouse
+	fromColumn: fact_i05_movement_journal_line_report.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_i05_movement_journal_line_report__date
+	fromColumn: fact_i05_movement_journal_line_report.'created_date_time'
+	toColumn: dim_date.'date'
+
+relationship fact_i06_inventory_movement_value_during_data_testing_report__legal
+	fromColumn: fact_i06_inventory_movement_value_during_data_testing_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_i06_inventory_movement_value_during_data_testing_report__site
+	fromColumn: fact_i06_inventory_movement_value_during_data_testing_report.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_i06_inventory_movement_value_during_data_testing_report__warehouse
+	fromColumn: fact_i06_inventory_movement_value_during_data_testing_report.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_i06_inventory_movement_value_during_data_testing_report__item
+	fromColumn: fact_i06_inventory_movement_value_during_data_testing_report.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_i06_inventory_movement_value_during_data_testing_report__date
+	fromColumn: fact_i06_inventory_movement_value_during_data_testing_report.'posting_date'
+	toColumn: dim_date.'date'
+
+relationship fact_i07_asc_material_tracking_report__item
+	fromColumn: fact_i07_asc_material_tracking_report.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_i07_asc_material_tracking_report__site
+	fromColumn: fact_i07_asc_material_tracking_report.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_i07_asc_material_tracking_report__date
+	fromColumn: fact_i07_asc_material_tracking_report.'date'
+	toColumn: dim_date.'date'
+
+relationship fact_ar01_so_summary__site
+	fromColumn: fact_ar01_so_summary.'site_id'
+	toColumn: dim_site.'site'
+
+relationship fact_ar01_so_summary__warehouse
+	fromColumn: fact_ar01_so_summary.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_ar01_so_summary__item
+	fromColumn: fact_ar01_so_summary.'item_code'
+	toColumn: dim_item.'item_number'
+
+relationship fact_ar01_so_summary__customer
+	fromColumn: fact_ar01_so_summary.'customer_code'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_ar01_so_summary__legal
+	fromColumn: fact_ar01_so_summary.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ar01_so_summary__date
+	fromColumn: fact_ar01_so_summary.'issues_date'
+	toColumn: dim_date.'date'
+
+relationship fact_ar02_sales_revenue_per_item_report__site
+	fromColumn: fact_ar02_sales_revenue_per_item_report.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_ar02_sales_revenue_per_item_report__warehouse
+	fromColumn: fact_ar02_sales_revenue_per_item_report.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_ar02_sales_revenue_per_item_report__item
+	fromColumn: fact_ar02_sales_revenue_per_item_report.'item_code'
+	toColumn: dim_item.'item_number'
+
+relationship fact_ar02_sales_revenue_per_item_report__customer
+	fromColumn: fact_ar02_sales_revenue_per_item_report.'customer_account'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_ar02_sales_revenue_per_item_report__legal
+	fromColumn: fact_ar02_sales_revenue_per_item_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ar02_sales_revenue_per_item_report__date
+	fromColumn: fact_ar02_sales_revenue_per_item_report.'date'
+	toColumn: dim_date.'date'
+
+relationship fact_ar03_customer_payment_report__customer
+	fromColumn: fact_ar03_customer_payment_report.'customer_code'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_ar03_customer_payment_report__legal
+	fromColumn: fact_ar03_customer_payment_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ar03_customer_payment_report__date
+	fromColumn: fact_ar03_customer_payment_report.'trans_date'
+	toColumn: dim_date.'date'
+
+relationship fact_ar04_invoice_report__legal
+	fromColumn: fact_ar04_invoice_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ar04_invoice_report__customer
+	fromColumn: fact_ar04_invoice_report.'customer_id'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_ar04_invoice_report__site
+	fromColumn: fact_ar04_invoice_report.'siteid'
+	toColumn: dim_site.'site'
+
+relationship fact_ar04_invoice_report__warehouse
+	fromColumn: fact_ar04_invoice_report.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_ar04_invoice_report__item
+	fromColumn: fact_ar04_invoice_report.'item_id'
+	toColumn: dim_item.'item_number'
+
+relationship fact_ar04_invoice_report__date
+	fromColumn: fact_ar04_invoice_report.'invoice_date'
+	toColumn: dim_date.'date'
+
+relationship fact_ar05_ar_debt_reconciliation_report__legal
+	fromColumn: fact_ar05_ar_debt_reconciliation_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ar05_ar_debt_reconciliation_report__customer
+	fromColumn: fact_ar05_ar_debt_reconciliation_report.'customerid'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_ar05_ar_debt_reconciliation_report__date
+	fromColumn: fact_ar05_ar_debt_reconciliation_report.'posting_date'
+	toColumn: dim_date.'date'
+
+relationship fact_ar06_customer_aging_report__legal
+	fromColumn: fact_ar06_customer_aging_report.'legal_entity'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ar06_customer_aging_report__customer
+	fromColumn: fact_ar06_customer_aging_report.'customer_account'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_ar06_customer_aging_report__item
+	fromColumn: fact_ar06_customer_aging_report.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_ar06_customer_aging_report__date
+	fromColumn: fact_ar06_customer_aging_report.'posting_date'
+	toColumn: dim_date.'date'
+
+relationship fact_ar07_nav_report__warehouse
+	fromColumn: fact_ar07_nav_report.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_ar07_nav_report__item
+	fromColumn: fact_ar07_nav_report.'item_code'
+	toColumn: dim_item.'item_number'
+
+relationship fact_ar07_nav_report__customer
+	fromColumn: fact_ar07_nav_report.'customer_account'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_ar07_nav_report__legal
+	fromColumn: fact_ar07_nav_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ar07_nav_report__date
+	fromColumn: fact_ar07_nav_report.'invoice_date'
+	toColumn: dim_date.'date'
+
+relationship fact_ar08_sales_volume_silo_report__customer
+	fromColumn: fact_ar08_sales_volume_silo_report.'customer_code'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_ar08_sales_volume_silo_report__legal
+	fromColumn: fact_ar08_sales_volume_silo_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ar08_sales_volume_silo_report__site
+	fromColumn: fact_ar08_sales_volume_silo_report.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_ar08_sales_volume_silo_report__warehouse
+	fromColumn: fact_ar08_sales_volume_silo_report.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_ar08_sales_volume_silo_report__date
+	fromColumn: fact_ar08_sales_volume_silo_report.'sale_date'
+	toColumn: dim_date.'date'
+
+relationship fact_ar09_sales_volume_report__customer
+	fromColumn: fact_ar09_sales_volume_report.'customer_code'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_ar09_sales_volume_report__date
+	fromColumn: fact_ar09_sales_volume_report.'sale_date'
+	toColumn: dim_date.'date'
+
+relationship fact_ar11_price_list_report__site
+	fromColumn: fact_ar11_price_list_report.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_ar11_price_list_report__warehouse
+	fromColumn: fact_ar11_price_list_report.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_ar11_price_list_report__item
+	fromColumn: fact_ar11_price_list_report.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_ar11_price_list_report__legal
+	fromColumn: fact_ar11_price_list_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ar11_price_list_report__date
+	fromColumn: fact_ar11_price_list_report.'from_date'
+	toColumn: dim_date.'date'
+
+relationship fact_ar12_rebate_management_deal_report__item
+	fromColumn: fact_ar12_rebate_management_deal_report.'item_code'
+	toColumn: dim_item.'item_number'
+
+relationship fact_ar12_rebate_management_deal_report__site
+	fromColumn: fact_ar12_rebate_management_deal_report.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_ar12_rebate_management_deal_report__warehouse
+	fromColumn: fact_ar12_rebate_management_deal_report.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_ar12_rebate_management_deal_report__customer
+	fromColumn: fact_ar12_rebate_management_deal_report.'customer_account'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_ar12_rebate_management_deal_report__legal
+	fromColumn: fact_ar12_rebate_management_deal_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ar12_rebate_management_deal_report__date
+	fromColumn: fact_ar12_rebate_management_deal_report.'from_date'
+	toColumn: dim_date.'date'
+
+relationship fact_ap01_vendor_blance_list__legal
+	fromColumn: fact_ap01_vendor_blance_list.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ap01_vendor_blance_list__vendor
+	fromColumn: fact_ap01_vendor_blance_list.'vendor'
+	toColumn: dim_vendor.'vendor_account'
+
+relationship fact_ap01_vendor_blance_list__date
+	fromColumn: fact_ap01_vendor_blance_list.'posting_date'
+	toColumn: dim_date.'date'
+
+relationship fact_ap02_po_list__site
+	fromColumn: fact_ap02_po_list.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_ap02_po_list__warehouse
+	fromColumn: fact_ap02_po_list.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_ap02_po_list__item
+	fromColumn: fact_ap02_po_list.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_ap02_po_list__legal
+	fromColumn: fact_ap02_po_list.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ap02_po_list__date
+	fromColumn: fact_ap02_po_list.'issue_date'
+	toColumn: dim_date.'date'
+
+relationship fact_ap03_inquiry_product_receipt_line__legal
+	fromColumn: fact_ap03_inquiry_product_receipt_line.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ap03_inquiry_product_receipt_line__item
+	fromColumn: fact_ap03_inquiry_product_receipt_line.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_ap03_inquiry_product_receipt_line__site
+	fromColumn: fact_ap03_inquiry_product_receipt_line.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_ap03_inquiry_product_receipt_line__vendor
+	fromColumn: fact_ap03_inquiry_product_receipt_line.'vendor_account'
+	toColumn: dim_vendor.'vendor_account'
+
+relationship fact_ap03_inquiry_product_receipt_line__warehouse
+	fromColumn: fact_ap03_inquiry_product_receipt_line.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_ap03_inquiry_product_receipt_line__date
+	fromColumn: fact_ap03_inquiry_product_receipt_line.'po_delivery_date'
+	toColumn: dim_date.'date'
+
+relationship fact_ap04_po_to_payment_retail_report__legal
+	fromColumn: fact_ap04_po_to_payment_retail_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_ap04_po_to_payment_retail_report__vendor
+	fromColumn: fact_ap04_po_to_payment_retail_report.'vendor_code'
+	toColumn: dim_vendor.'vendor_account'
+
+relationship fact_ap04_po_to_payment_retail_report__item
+	fromColumn: fact_ap04_po_to_payment_retail_report.'item_code'
+	toColumn: dim_item.'item_number'
+
+relationship fact_ap04_po_to_payment_retail_report__site
+	fromColumn: fact_ap04_po_to_payment_retail_report.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_ap04_po_to_payment_retail_report__warehouse
+	fromColumn: fact_ap04_po_to_payment_retail_report.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_ap04_po_to_payment_retail_report__date
+	fromColumn: fact_ap04_po_to_payment_retail_report.'po_created_date'
+	toColumn: dim_date.'date'
+
+relationship fact_fa01_fixed_assets__legal
+	fromColumn: fact_fa01_fixed_assets.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_fa01_fixed_assets__item
+	fromColumn: fact_fa01_fixed_assets.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_fa01_fixed_assets__date
+	fromColumn: fact_fa01_fixed_assets.'acquisition_date'
+	toColumn: dim_date.'date'
+
+relationship fact_fa02_fixed_assets_summary_report__legal
+	fromColumn: fact_fa02_fixed_assets_summary_report.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_fa02_fixed_assets_summary_report__site
+	fromColumn: fact_fa02_fixed_assets_summary_report.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_fa02_fixed_assets_summary_report__date
+	fromColumn: fact_fa02_fixed_assets_summary_report.'date_used'
+	toColumn: dim_date.'date'
+
+relationship fact_fa03_allocation_rule__legal
+	fromColumn: fact_fa03_allocation_rule.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_pc01_bom_journal__item
+	fromColumn: fact_pc01_bom_journal.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_pc01_bom_journal__site
+	fromColumn: fact_pc01_bom_journal.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_pc01_bom_journal__warehouse
+	fromColumn: fact_pc01_bom_journal.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_pc01_bom_journal__legal
+	fromColumn: fact_pc01_bom_journal.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_pc01_bom_journal__date
+	fromColumn: fact_pc01_bom_journal.'date'
+	toColumn: dim_date.'date'
+
+relationship fact_pc02_production_order__item
+	fromColumn: fact_pc02_production_order.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_pc02_production_order__site
+	fromColumn: fact_pc02_production_order.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_pc02_production_order__warehouse
+	fromColumn: fact_pc02_production_order.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_pc02_production_order__legal
+	fromColumn: fact_pc02_production_order.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_pc02_production_order__date
+	fromColumn: fact_pc02_production_order.'date_of_lsx'
+	toColumn: dim_date.'date'
+
+relationship fact_pc03_formulas__site
+	fromColumn: fact_pc03_formulas.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_pc03_formulas__warehouse
+	fromColumn: fact_pc03_formulas.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_pc03_formulas__item
+	fromColumn: fact_pc03_formulas.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_pc03_formulas__customer
+	fromColumn: fact_pc03_formulas.'customer_account'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_pc03_formulas__legal
+	fromColumn: fact_pc03_formulas.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_pc03_formulas__date
+	fromColumn: fact_pc03_formulas.'modified_date_and_time'
+	toColumn: dim_date.'date'
+
+relationship fact_cm01_materials_in_process__item
+	fromColumn: fact_cm01_materials_in_process.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_cm01_materials_in_process__legal
+	fromColumn: fact_cm01_materials_in_process.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_cm01_materials_in_process__site
+	fromColumn: fact_cm01_materials_in_process.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_cm01_materials_in_process__date
+	fromColumn: fact_cm01_materials_in_process.'physical_date'
+	toColumn: dim_date.'date'
+
+relationship fact_md01_customer_list__legal
+	fromColumn: fact_md01_customer_list.'company'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_md01_customer_list__customer
+	fromColumn: fact_md01_customer_list.'customer_account'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_md01_customer_list__site
+	fromColumn: fact_md01_customer_list.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_md01_customer_list__warehouse
+	fromColumn: fact_md01_customer_list.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_md01_customer_list__vendor
+	fromColumn: fact_md01_customer_list.'vendor_code'
+	toColumn: dim_vendor.'vendor_account'
+
+relationship fact_md01_customer_list__item
+	fromColumn: fact_md01_customer_list.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_md01_customer_list__date
+	fromColumn: fact_md01_customer_list.'issued_date'
+	toColumn: dim_date.'date'
+
+relationship fact_md02_customer_address_list__customer
+	fromColumn: fact_md02_customer_address_list.'customer_account'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_md02_customer_address_list__item
+	fromColumn: fact_md02_customer_address_list.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_md02_customer_address_list__legal
+	fromColumn: fact_md02_customer_address_list.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_md03_vendor_list__legal
+	fromColumn: fact_md03_vendor_list.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_md03_vendor_list__vendor
+	fromColumn: fact_md03_vendor_list.'vendor_account'
+	toColumn: dim_vendor.'vendor_account'
+
+relationship fact_md03_vendor_list__item
+	fromColumn: fact_md03_vendor_list.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_md03_vendor_list__date
+	fromColumn: fact_md03_vendor_list.'master_contract_effective_date'
+	toColumn: dim_date.'date'
+
+relationship fact_md04_item_list__legal
+	fromColumn: fact_md04_item_list.'company'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_md04_item_list__item
+	fromColumn: fact_md04_item_list.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_md04_item_list__date
+	fromColumn: fact_md04_item_list.'create_date'
+	toColumn: dim_date.'date'
+
+relationship fact_md05_customer_sales_structure__legal
+	fromColumn: fact_md05_customer_sales_structure.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_md05_customer_sales_structure__customer
+	fromColumn: fact_md05_customer_sales_structure.'customer_code'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_md05_customer_sales_structure__item
+	fromColumn: fact_md05_customer_sales_structure.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_gl01_trial_balance__legal
+	fromColumn: fact_gl01_trial_balance.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_gl01_trial_balance__date
+	fromColumn: fact_gl01_trial_balance.'posting_date'
+	toColumn: dim_date.'date'
+
+relationship fact_gl02_voucher_transactions__vendor
+	fromColumn: fact_gl02_voucher_transactions.'vendor_account'
+	toColumn: dim_vendor.'vendor_account'
+
+relationship fact_gl02_voucher_transactions__customer
+	fromColumn: fact_gl02_voucher_transactions.'customer_account'
+	toColumn: dim_customer.'customer_account'
+
+relationship fact_gl02_voucher_transactions__legal
+	fromColumn: fact_gl02_voucher_transactions.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_gl02_voucher_transactions__date
+	fromColumn: fact_gl02_voucher_transactions.'date'
+	toColumn: dim_date.'date'
+
+relationship fact_gl03_sales_revenue_for_top_skus_by_legal__item
+	fromColumn: fact_gl03_sales_revenue_for_top_skus_by_legal.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_gl03_sales_revenue_for_top_skus_by_legal__legal
+	fromColumn: fact_gl03_sales_revenue_for_top_skus_by_legal.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_gl03_sales_revenue_for_top_skus_by_legal__date
+	fromColumn: fact_gl03_sales_revenue_for_top_skus_by_legal.'posting_date'
+	toColumn: dim_date.'date'
+
+relationship fact_gl04_financial_dimensions_values__legal
+	fromColumn: fact_gl04_financial_dimensions_values.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_cr01_checking_technology_recipe_unposted_d365__item
+	fromColumn: fact_cr01_checking_technology_recipe_unposted_d365.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_cr01_checking_technology_recipe_unposted_d365__legal
+	fromColumn: fact_cr01_checking_technology_recipe_unposted_d365.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_cr01_checking_technology_recipe_unposted_d365__site
+	fromColumn: fact_cr01_checking_technology_recipe_unposted_d365.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_cr01_checking_technology_recipe_unposted_d365__date
+	fromColumn: fact_cr01_checking_technology_recipe_unposted_d365.'ccreate_date'
+	toColumn: dim_date.'date'
+
+relationship fact_vc01_fg_production_volumn__item
+	fromColumn: fact_vc01_fg_production_volumn.'item_code'
+	toColumn: dim_item.'item_number'
+
+relationship fact_vc01_fg_production_volumn__site
+	fromColumn: fact_vc01_fg_production_volumn.'siteid'
+	toColumn: dim_site.'site'
+
+relationship fact_vc01_fg_production_volumn__warehouse
+	fromColumn: fact_vc01_fg_production_volumn.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_vc01_fg_production_volumn__legal
+	fromColumn: fact_vc01_fg_production_volumn.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_vc01_fg_production_volumn__date
+	fromColumn: fact_vc01_fg_production_volumn.'intake_date'
+	toColumn: dim_date.'date'
+
+relationship fact_vc02_fg_production_price__site
+	fromColumn: fact_vc02_fg_production_price.'siteid'
+	toColumn: dim_site.'site'
+
+relationship fact_vc02_fg_production_price__item
+	fromColumn: fact_vc02_fg_production_price.'item_code'
+	toColumn: dim_item.'item_number'
+
+relationship fact_vc02_fg_production_price__legal
+	fromColumn: fact_vc02_fg_production_price.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_vc02_fg_production_price__date
+	fromColumn: fact_vc02_fg_production_price.'posting_date'
+	toColumn: dim_date.'date'
+
+relationship fact_vc03_closing_value_inventor__legal
+	fromColumn: fact_vc03_closing_value_inventor.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_vc03_closing_value_inventor__site
+	fromColumn: fact_vc03_closing_value_inventor.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_vc03_closing_value_inventor__warehouse
+	fromColumn: fact_vc03_closing_value_inventor.'warehouse'
+	toColumn: dim_warehouse.'warehouse'
+
+relationship fact_vc03_closing_value_inventor__item
+	fromColumn: fact_vc03_closing_value_inventor.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_vc03_closing_value_inventor__date
+	fromColumn: fact_vc03_closing_value_inventor.'posting_date'
+	toColumn: dim_date.'date'
+
+relationship fact_vc04_cb_adjust__legal
+	fromColumn: fact_vc04_cb_adjust.'legal'
+	toColumn: dim_legal_entity.'legal'
+
+relationship fact_vc04_cb_adjust__site
+	fromColumn: fact_vc04_cb_adjust.'site'
+	toColumn: dim_site.'site'
+
+relationship fact_vc04_cb_adjust__item
+	fromColumn: fact_vc04_cb_adjust.'item_number'
+	toColumn: dim_item.'item_number'
+
+relationship fact_vc04_cb_adjust__date
+	fromColumn: fact_vc04_cb_adjust.'posting_date'
+	toColumn: dim_date.'date'
+
+relationship fact_gc05_freight_weight_manifest__date
+	fromColumn: fact_gc05_freight_weight_manifest.'posting_date'
+	toColumn: dim_date.'date'
+
+relationship period_preset__date
+	crossFilteringBehavior: bothDirections
+	fromColumn: period_preset.'date'
+	toColumn: dim_date.'date'

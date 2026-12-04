@@ -1,0 +1,52 @@
+/// PC02 표시 컬럼 선택 (필드 매개 변수)
+table cols_pc02
+
+	column cols_pc02
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_pc02_order
+
+		relatedColumnDetails
+			groupByColumn: cols_pc02_fields
+
+	column cols_pc02_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_pc02_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_pc02_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_pc02 = calculated
+		mode: import
+		source =
+				{
+				("Production", NAMEOF ( fact_pc02_production_order[production] ), 0),
+				("Date of LSX", NAMEOF ( fact_pc02_production_order[date_of_lsx] ), 1),
+				("Picking List", NAMEOF ( fact_pc02_production_order[picking_list] ), 2),
+				("Report As Finished", NAMEOF ( fact_pc02_production_order[report_as_finished] ), 3),
+				("Date of RAF/Picking List", NAMEOF ( fact_pc02_production_order[date_of_raf_picking_list] ), 4),
+				("Item Number", NAMEOF ( fact_pc02_production_order[item_number] ), 5),
+				("Product Name", NAMEOF ( dim_item[product_name] ), 6),
+				("Consumption", NAMEOF ( fact_pc02_production_order[consumption] ), 7),
+				("Site", NAMEOF ( fact_pc02_production_order[site] ), 8),
+				("Warehouse", NAMEOF ( fact_pc02_production_order[warehouse] ), 9),
+				("Location", NAMEOF ( fact_pc02_production_order[location] ), 10),
+				("Batch Number", NAMEOF ( fact_pc02_production_order[batch_number] ), 11),
+				("Lot ID", NAMEOF ( fact_pc02_production_order[lot_id] ), 12),
+				("Posted", NAMEOF ( fact_pc02_production_order[posted] ), 13),
+				("Posted On", NAMEOF ( fact_pc02_production_order[posted_on] ), 14)
+				}

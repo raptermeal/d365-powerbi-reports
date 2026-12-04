@@ -1,0 +1,107 @@
+/// I06 Inventory Movement Value (During data testing) Report (엑셀 시트 R_I06)
+table fact_i06_inventory_movement_value_during_data_testing_report
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Item Number
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// Opening Balance
+	column 'opening_balance'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: opening_balance
+
+	/// Opening Amount
+	column 'opening_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: opening_amount
+
+	/// Received Quantity
+	column 'received_quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: received_quantity
+
+	/// Received Amount
+	column 'received_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: received_amount
+
+	/// Issued Quantity
+	column 'issued_quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: issued_quantity
+
+	/// Issued Amount
+	column 'issued_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: issued_amount
+
+	/// Closing Balance
+	column 'closing_balance'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: closing_balance
+
+	/// Closing Amount
+	column 'closing_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: closing_amount
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'posting_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: posting_date
+	partition fact_i06_inventory_movement_value_during_data_testing_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_i06_inventory_movement_value_during_data_testing_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"site", type text}, {"warehouse", type text}, {"item_number", type text}, {"opening_balance", Int64.Type}, {"opening_amount", Int64.Type}, {"received_quantity", Int64.Type}, {"received_amount", Int64.Type}, {"issued_quantity", Int64.Type}, {"issued_amount", Int64.Type}, {"closing_balance", Int64.Type}, {"closing_amount", Int64.Type}, {"posting_date", type date}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

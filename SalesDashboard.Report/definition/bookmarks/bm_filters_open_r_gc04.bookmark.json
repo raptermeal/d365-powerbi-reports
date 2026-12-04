@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Open filters - GC04  Driver / Vehicle ID",
+  "name": "bm_filters_open_r_gc04",
+  "options": {
+    "targetVisualNames": [
+      "grp_filters",
+      "grp_columns",
+      "tbl_result",
+      "search_hint_text"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_gc04",
+    "sections": {
+      "r_gc04": {
+        "visualContainers": {
+          "tbl_result": {
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "search_hint_text": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": false
+          },
+          "grp_columns": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

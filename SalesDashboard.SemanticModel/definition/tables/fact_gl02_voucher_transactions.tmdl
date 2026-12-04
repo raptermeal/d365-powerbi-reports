@@ -1,0 +1,279 @@
+/// GL02 Voucher Transactions (엑셀 시트 R_GL02)
+table fact_gl02_voucher_transactions
+
+	/// Journal Number
+	column 'journal_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: journal_number
+
+	/// Voucher
+	column 'voucher'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: voucher
+
+	/// Date
+	column 'date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date
+
+	/// Ledger Account
+	column 'ledger_account'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: ledger_account
+
+	/// Account Name
+	column 'account_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: account_name
+
+	/// Description
+	column 'description'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: description
+
+	/// Currency
+	column 'currency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency
+
+	/// Amount In Transaction Currency
+	column 'amount_in_transaction_currency'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount_in_transaction_currency
+
+	/// Amount
+	column 'amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount
+
+	/// Amount In Reporting Currency
+	column 'amount_in_reporting_currency'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount_in_reporting_currency
+
+	/// Posting Type
+	column 'posting_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: posting_type
+
+	/// Posting Layer
+	column 'posting_layer'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: posting_layer
+
+	/// Vendor Account
+	column 'vendor_account'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor_account
+
+	/// Customer Account
+	column 'customer_account'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_account
+
+	/// VAS Description
+	column 'vas_description'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vas_description
+
+	/// PO/SO Number
+	column 'po_so_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: po_so_number
+
+	/// PAG
+	column 'pag'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: pag
+
+	/// Request ID
+	column 'request_id'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: request_id
+
+	/// Crediting
+	column 'crediting'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: crediting
+
+	/// Created By
+	column 'created_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: created_by
+
+	/// Created Date and Time
+	column 'created_date_and_time'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: created_date_and_time
+
+	/// Main Account
+	column 'main_account'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: main_account
+
+	/// A00_BusinessUnit
+	column 'a00_businessunit'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a00_businessunit
+
+	/// A01_CostCategory
+	column 'a01_costcategory'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a01_costcategory
+
+	/// A02_DepartmentGroup
+	column 'a02_departmentgroup'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a02_departmentgroup
+
+	/// A03_Department
+	column 'a03_department'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a03_department
+
+	/// A04_Location
+	column 'a04_location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a04_location
+
+	/// A05_Employee
+	column 'a05_employee'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a05_employee
+
+	/// A06_CashFlow
+	column 'a06_cashflow'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a06_cashflow
+
+	/// A07_Plant
+	column 'a07_plant'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a07_plant
+
+	/// A08_Division
+	column 'a08_division'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a08_division
+
+	/// A09_Species
+	column 'a09_species'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a09_species
+
+	/// A10_BankAccount
+	column 'a10_bankaccount'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a10_bankaccount
+
+	/// A11_Project
+	column 'a11_project'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a11_project
+
+	/// A12_Customer
+	column 'a12_customer'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a12_customer
+
+	/// A13_CostCenter
+	column 'a13_costcenter'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a13_costcenter
+
+	/// DataareaID
+	column 'dataareaid'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: dataareaid
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_gl02_voucher_transactions = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_gl02_voucher_transactions"),
+					Typed = Table.TransformColumnTypes(Source, {{"journal_number", type text}, {"voucher", type text}, {"date", type date}, {"ledger_account", type text}, {"account_name", type text}, {"description", type text}, {"currency", type text}, {"amount_in_transaction_currency", Int64.Type}, {"amount", Int64.Type}, {"amount_in_reporting_currency", Int64.Type}, {"posting_type", type text}, {"posting_layer", type text}, {"vendor_account", type text}, {"customer_account", type text}, {"vas_description", type text}, {"po_so_number", type text}, {"pag", type text}, {"request_id", type text}, {"crediting", type text}, {"created_by", type text}, {"created_date_and_time", type date}, {"main_account", type text}, {"a00_businessunit", type text}, {"a01_costcategory", type text}, {"a02_departmentgroup", type text}, {"a03_department", type text}, {"a04_location", type text}, {"a05_employee", type text}, {"a06_cashflow", type text}, {"a07_plant", type text}, {"a08_division", type text}, {"a09_species", type text}, {"a10_bankaccount", type text}, {"a11_project", type text}, {"a12_customer", type text}, {"a13_costcenter", type text}, {"dataareaid", type text}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

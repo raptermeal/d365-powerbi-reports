@@ -1,0 +1,28 @@
+/// 공용 차원: dim_warehouse
+table dim_warehouse
+
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	column 'warehouse_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse_name
+
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	partition dim_warehouse = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("dim_warehouse"),
+					Typed = Table.TransformColumnTypes(Source, {{"warehouse", type text}, {"warehouse_name", type text}, {"site", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

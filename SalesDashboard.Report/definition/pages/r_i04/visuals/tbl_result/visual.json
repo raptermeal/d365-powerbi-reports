@@ -1,0 +1,1139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tbl_result",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 7000,
+    "width": 1240,
+    "height": 604,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "legal"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.legal",
+              "nativeQueryRef": "legal",
+              "displayName": "Legal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "transfer_id"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.transfer_id",
+              "nativeQueryRef": "transfer_id",
+              "displayName": "Transfer ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "created_by"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.created_by",
+              "nativeQueryRef": "created_by",
+              "displayName": "Created By"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "transfer_status"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.transfer_status",
+              "nativeQueryRef": "transfer_status",
+              "displayName": "Transfer Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "document_status"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.document_status",
+              "nativeQueryRef": "document_status",
+              "displayName": "Document Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "item_no"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.item_no",
+              "nativeQueryRef": "item_no",
+              "displayName": "Item No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_item"
+                    }
+                  },
+                  "Property": "search_name"
+                }
+              },
+              "queryRef": "dim_item.search_name",
+              "nativeQueryRef": "search_name",
+              "displayName": "Search Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_item"
+                    }
+                  },
+                  "Property": "item_group"
+                }
+              },
+              "queryRef": "dim_item.item_group",
+              "nativeQueryRef": "item_group",
+              "displayName": "Item Group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "from_warehouse"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.from_warehouse",
+              "nativeQueryRef": "from_warehouse",
+              "displayName": "From Warehouse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "to_warehouse"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.to_warehouse",
+              "nativeQueryRef": "to_warehouse",
+              "displayName": "To Warehouse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "from_site"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.from_site",
+              "nativeQueryRef": "from_site",
+              "displayName": "From Site"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "to_site"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.to_site",
+              "nativeQueryRef": "to_site",
+              "displayName": "To Site"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "division"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.division",
+              "nativeQueryRef": "division",
+              "displayName": "Division"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "shipped_date"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.shipped_date",
+              "nativeQueryRef": "shipped_date",
+              "displayName": "Shipped Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "received_date"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.received_date",
+              "nativeQueryRef": "received_date",
+              "displayName": "Received Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "transfer_qty"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.transfer_qty",
+              "nativeQueryRef": "transfer_qty",
+              "displayName": "Transfer Qty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "shipped_qty"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.shipped_qty",
+              "nativeQueryRef": "shipped_qty",
+              "displayName": "Shipped Qty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "posted_qty_to_onhand"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.posted_qty_to_onhand",
+              "nativeQueryRef": "posted_qty_to_onhand",
+              "displayName": "Posted Qty To Onhand"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "scrapped_qty"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.scrapped_qty",
+              "nativeQueryRef": "scrapped_qty",
+              "displayName": "Scrapped Qty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "received_qty"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.received_qty",
+              "nativeQueryRef": "received_qty",
+              "displayName": "Received Qty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "dhc_qty"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.dhc_qty",
+              "nativeQueryRef": "dhc_qty",
+              "displayName": "DHC Qty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "different_qty_with_dhc_qty"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.different_qty_with_dhc_qty",
+              "nativeQueryRef": "different_qty_with_dhc_qty",
+              "displayName": "Different Qty With DHC Qty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "shipping_carrier"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.shipping_carrier",
+              "nativeQueryRef": "shipping_carrier",
+              "displayName": "Shipping Carrier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "truck_number"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.truck_number",
+              "nativeQueryRef": "truck_number",
+              "displayName": "Truck Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "driver_name"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.driver_name",
+              "nativeQueryRef": "driver_name",
+              "displayName": "Driver Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_i04_transfer_order_line_report"
+                    }
+                  },
+                  "Property": "internal_transfer_number"
+                }
+              },
+              "queryRef": "fact_i04_transfer_order_line_report.internal_transfer_number",
+              "nativeQueryRef": "internal_transfer_number",
+              "displayName": "Internal Transfer Number"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cols_i04"
+                    }
+                  },
+                  "Property": "cols_i04"
+                }
+              },
+              "index": 0,
+              "length": 26
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.legal"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.shipped_date"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.from_site"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.from_warehouse"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.to_site"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.to_warehouse"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFF4E0'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.legal"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.transfer_id"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.created_by"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.transfer_status"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "81D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.document_status"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.item_no"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_item.search_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_item.item_group"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.from_warehouse"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.to_warehouse"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.from_site"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.to_site"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "144D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.division"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.shipped_date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.received_date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.transfer_qty"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.shipped_qty"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.posted_qty_to_onhand"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.scrapped_qty"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.received_qty"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.dhc_qty"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "114D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.different_qty_with_dhc_qty"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "158D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.shipping_carrier"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.truck_number"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.driver_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "129D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_i04_transfer_order_line_report.internal_transfer_number"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Open columns - AR08  Sales Volume Silo report",
+  "name": "bm_columns_open_r_ar08",
+  "options": {
+    "targetVisualNames": [
+      "grp_columns"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_ar08",
+    "sections": {
+      "r_ar08": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_columns": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

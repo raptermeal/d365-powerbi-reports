@@ -1,0 +1,180 @@
+/// FA03 Allocation Rule (엑셀 시트 R_FA03)
+table fact_fa03_allocation_rule
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Account
+	column 'account'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: account
+
+	/// Account Type
+	column 'account_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: account_type
+
+	/// Percent
+	column 'percent'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: percent
+
+	/// Allocation History Number
+	column 'allocation_history_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: allocation_history_number
+
+	/// Book
+	column 'book'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: book
+
+	/// Fixed Asset Number
+	column 'fixed_asset_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: fixed_asset_number
+
+	/// Status
+	column 'status'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: status
+
+	/// Location
+	column 'location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: location
+
+	/// Main Account
+	column 'main_account'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: main_account
+
+	/// A00_BusinessUnit
+	column 'a00_businessunit'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a00_businessunit
+
+	/// A01_CostCategory
+	column 'a01_costcategory'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a01_costcategory
+
+	/// A02_DepartmentGroup
+	column 'a02_departmentgroup'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a02_departmentgroup
+
+	/// A03_Department
+	column 'a03_department'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a03_department
+
+	/// A04_Location
+	column 'a04_location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a04_location
+
+	/// A05_Employee
+	column 'a05_employee'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a05_employee
+
+	/// A06_CashFlow
+	column 'a06_cashflow'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a06_cashflow
+
+	/// A07_Plant
+	column 'a07_plant'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a07_plant
+
+	/// A08_Division
+	column 'a08_division'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a08_division
+
+	/// A09_Species
+	column 'a09_species'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a09_species
+
+	/// A10_BankAccount
+	column 'a10_bankaccount'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a10_bankaccount
+
+	/// A11_Project
+	column 'a11_project'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a11_project
+
+	/// A12_Customer
+	column 'a12_customer'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a12_customer
+
+	/// A13_CostCenter
+	column 'a13_costcenter'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a13_costcenter
+	partition fact_fa03_allocation_rule = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_fa03_allocation_rule"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"account", type text}, {"account_type", type text}, {"percent", Int64.Type}, {"allocation_history_number", type text}, {"book", type text}, {"fixed_asset_number", type text}, {"status", type text}, {"location", type text}, {"main_account", type text}, {"a00_businessunit", type text}, {"a01_costcategory", type text}, {"a02_departmentgroup", type text}, {"a03_department", type text}, {"a04_location", type text}, {"a05_employee", type text}, {"a06_cashflow", type text}, {"a07_plant", type text}, {"a08_division", type text}, {"a09_species", type text}, {"a10_bankaccount", type text}, {"a11_project", type text}, {"a12_customer", type text}, {"a13_costcenter", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

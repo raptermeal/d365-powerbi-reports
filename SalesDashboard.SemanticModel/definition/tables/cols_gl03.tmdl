@@ -1,0 +1,43 @@
+/// GL03 표시 컬럼 선택 (필드 매개 변수)
+table cols_gl03
+
+	column cols_gl03
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_gl03_order
+
+		relatedColumnDetails
+			groupByColumn: cols_gl03_fields
+
+	column cols_gl03_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_gl03_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_gl03_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_gl03 = calculated
+		mode: import
+		source =
+				{
+				("STT", NAMEOF ( fact_gl03_sales_revenue_for_top_skus_by_legal[stt] ), 0),
+				("Item Number", NAMEOF ( fact_gl03_sales_revenue_for_top_skus_by_legal[item_number] ), 1),
+				("Top 20 Product Name", NAMEOF ( dim_item[product_name] ), 2),
+				("Unit", NAMEOF ( dim_item[unit] ), 3),
+				("Produced Qty Received", NAMEOF ( fact_gl03_sales_revenue_for_top_skus_by_legal[produced_qty_received] ), 4),
+				("Sold Qty", NAMEOF ( fact_gl03_sales_revenue_for_top_skus_by_legal[sold_qty] ), 5)
+				}

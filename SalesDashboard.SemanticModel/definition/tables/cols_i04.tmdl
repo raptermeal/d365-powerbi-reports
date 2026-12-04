@@ -1,0 +1,63 @@
+/// I04 표시 컬럼 선택 (필드 매개 변수)
+table cols_i04
+
+	column cols_i04
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_i04_order
+
+		relatedColumnDetails
+			groupByColumn: cols_i04_fields
+
+	column cols_i04_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_i04_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_i04_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_i04 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_i04_transfer_order_line_report[legal] ), 0),
+				("Transfer ID", NAMEOF ( fact_i04_transfer_order_line_report[transfer_id] ), 1),
+				("Created By", NAMEOF ( fact_i04_transfer_order_line_report[created_by] ), 2),
+				("Transfer Status", NAMEOF ( fact_i04_transfer_order_line_report[transfer_status] ), 3),
+				("Document Status", NAMEOF ( fact_i04_transfer_order_line_report[document_status] ), 4),
+				("Item No", NAMEOF ( fact_i04_transfer_order_line_report[item_no] ), 5),
+				("Search Name", NAMEOF ( dim_item[search_name] ), 6),
+				("Item Group", NAMEOF ( dim_item[item_group] ), 7),
+				("From Warehouse", NAMEOF ( fact_i04_transfer_order_line_report[from_warehouse] ), 8),
+				("To Warehouse", NAMEOF ( fact_i04_transfer_order_line_report[to_warehouse] ), 9),
+				("From Site", NAMEOF ( fact_i04_transfer_order_line_report[from_site] ), 10),
+				("To Site", NAMEOF ( fact_i04_transfer_order_line_report[to_site] ), 11),
+				("Division", NAMEOF ( fact_i04_transfer_order_line_report[division] ), 12),
+				("Shipped Date", NAMEOF ( fact_i04_transfer_order_line_report[shipped_date] ), 13),
+				("Received Date", NAMEOF ( fact_i04_transfer_order_line_report[received_date] ), 14),
+				("Transfer Qty", NAMEOF ( fact_i04_transfer_order_line_report[transfer_qty] ), 15),
+				("Shipped Qty", NAMEOF ( fact_i04_transfer_order_line_report[shipped_qty] ), 16),
+				("Posted Qty To Onhand", NAMEOF ( fact_i04_transfer_order_line_report[posted_qty_to_onhand] ), 17),
+				("Scrapped Qty", NAMEOF ( fact_i04_transfer_order_line_report[scrapped_qty] ), 18),
+				("Received Qty", NAMEOF ( fact_i04_transfer_order_line_report[received_qty] ), 19),
+				("DHC Qty", NAMEOF ( fact_i04_transfer_order_line_report[dhc_qty] ), 20),
+				("Different Qty With DHC Qty", NAMEOF ( fact_i04_transfer_order_line_report[different_qty_with_dhc_qty] ), 21),
+				("Shipping Carrier", NAMEOF ( fact_i04_transfer_order_line_report[shipping_carrier] ), 22),
+				("Truck Number", NAMEOF ( fact_i04_transfer_order_line_report[truck_number] ), 23),
+				("Driver Name", NAMEOF ( fact_i04_transfer_order_line_report[driver_name] ), 24),
+				("Internal Transfer Number", NAMEOF ( fact_i04_transfer_order_line_report[internal_transfer_number] ), 25)
+				}

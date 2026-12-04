@@ -1,0 +1,51 @@
+/// VC01 표시 컬럼 선택 (필드 매개 변수)
+table cols_vc01
+
+	column cols_vc01
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_vc01_order
+
+		relatedColumnDetails
+			groupByColumn: cols_vc01_fields
+
+	column cols_vc01_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_vc01_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_vc01_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_vc01 = calculated
+		mode: import
+		source =
+				{
+				("Document", NAMEOF ( fact_vc01_fg_production_volumn[document] ), 0),
+				("Intake Date", NAMEOF ( fact_vc01_fg_production_volumn[intake_date] ), 1),
+				("Item Code", NAMEOF ( fact_vc01_fg_production_volumn[item_code] ), 2),
+				("Item Name", NAMEOF ( dim_item[item_name] ), 3),
+				("isBagItem", NAMEOF ( fact_vc01_fg_production_volumn[isbagitem] ), 4),
+				("Quantity", NAMEOF ( fact_vc01_fg_production_volumn[quantity] ), 5),
+				("SiteID", NAMEOF ( fact_vc01_fg_production_volumn[siteid] ), 6),
+				("Warehouse", NAMEOF ( fact_vc01_fg_production_volumn[warehouse] ), 7),
+				("Reference", NAMEOF ( fact_vc01_fg_production_volumn[reference] ), 8),
+				("ReferenceID", NAMEOF ( fact_vc01_fg_production_volumn[referenceid] ), 9),
+				("Item Type", NAMEOF ( fact_vc01_fg_production_volumn[item_type] ), 10),
+				("Status Issue", NAMEOF ( fact_vc01_fg_production_volumn[status_issue] ), 11),
+				("Status Receipt", NAMEOF ( fact_vc01_fg_production_volumn[status_receipt] ), 12),
+				("Company ID", NAMEOF ( fact_vc01_fg_production_volumn[company_id] ), 13)
+				}

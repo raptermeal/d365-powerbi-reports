@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Close filters - GL02  Voucher Transactions",
+  "name": "bm_filters_close_r_gl02",
+  "options": {
+    "targetVisualNames": [
+      "grp_filters",
+      "grp_columns",
+      "tbl_result",
+      "search_hint_text"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_gl02",
+    "sections": {
+      "r_gl02": {
+        "visualContainers": {
+          "tbl_result": {
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "search_hint_text": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

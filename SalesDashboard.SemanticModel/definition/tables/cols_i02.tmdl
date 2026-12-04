@@ -1,0 +1,50 @@
+/// I02 표시 컬럼 선택 (필드 매개 변수)
+table cols_i02
+
+	column cols_i02
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_i02_order
+
+		relatedColumnDetails
+			groupByColumn: cols_i02_fields
+
+	column cols_i02_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_i02_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_i02_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_i02 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_i02_stock_on_hand[legal] ), 0),
+				("Item Group", NAMEOF ( dim_item[item_group] ), 1),
+				("Site", NAMEOF ( fact_i02_stock_on_hand[site] ), 2),
+				("Warehouse", NAMEOF ( fact_i02_stock_on_hand[warehouse] ), 3),
+				("Item Number", NAMEOF ( fact_i02_stock_on_hand[item_number] ), 4),
+				("Product Name", NAMEOF ( dim_item[product_name] ), 5),
+				("Search Name", NAMEOF ( dim_item[search_name] ), 6),
+				("Physical Inventory", NAMEOF ( fact_i02_stock_on_hand[physical_inventory] ), 7),
+				("Physical Reserved", NAMEOF ( fact_i02_stock_on_hand[physical_reserved] ), 8),
+				("Available Physical", NAMEOF ( fact_i02_stock_on_hand[available_physical] ), 9),
+				("Ordered In Total", NAMEOF ( fact_i02_stock_on_hand[ordered_in_total] ), 10),
+				("On Order", NAMEOF ( fact_i02_stock_on_hand[on_order] ), 11),
+				("Total Available", NAMEOF ( fact_i02_stock_on_hand[total_available] ), 12)
+				}

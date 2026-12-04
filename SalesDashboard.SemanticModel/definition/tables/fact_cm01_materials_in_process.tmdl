@@ -1,0 +1,76 @@
+/// CM01 Materials In Process (엑셀 시트 R_CM01)
+table fact_cm01_materials_in_process
+
+	/// Production
+	column 'production'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: production
+
+	/// Item Number
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// Physical Date
+	column 'physical_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: physical_date
+
+	/// Financial Date
+	column 'financial_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: financial_date
+
+	/// Quantity
+	column 'quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity
+
+	/// Physical Cost Amount
+	column 'physical_cost_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: physical_cost_amount
+
+	/// Posted Physical Value
+	column 'posted_physical_value'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: posted_physical_value
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+	partition fact_cm01_materials_in_process = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_cm01_materials_in_process"),
+					Typed = Table.TransformColumnTypes(Source, {{"production", type text}, {"item_number", type text}, {"physical_date", type date}, {"financial_date", type date}, {"quantity", Int64.Type}, {"physical_cost_amount", Int64.Type}, {"posted_physical_value", Int64.Type}, {"legal", type text}, {"site", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,44 @@
+/// AR03 표시 컬럼 선택 (필드 매개 변수)
+table cols_ar03
+
+	column cols_ar03
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_ar03_order
+
+		relatedColumnDetails
+			groupByColumn: cols_ar03_fields
+
+	column cols_ar03_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_ar03_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_ar03_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_ar03 = calculated
+		mode: import
+		source =
+				{
+				("Trans Date", NAMEOF ( fact_ar03_customer_payment_report[trans_date] ), 0),
+				("Customer Code", NAMEOF ( fact_ar03_customer_payment_report[customer_code] ), 1),
+				("CDN Code", NAMEOF ( fact_ar03_customer_payment_report[cdn_code] ), 2),
+				("Customer Name", NAMEOF ( dim_customer[customer_name] ), 3),
+				("Description", NAMEOF ( fact_ar03_customer_payment_report[description] ), 4),
+				("Amount", NAMEOF ( fact_ar03_customer_payment_report[amount] ), 5),
+				("Bank Account", NAMEOF ( fact_ar03_customer_payment_report[bank_account] ), 6)
+				}

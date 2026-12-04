@@ -1,0 +1,10 @@
+# Power BI Desktop 로컬 파일
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+__pycache__/
+
+# 스킬 Junction 링크 (원본은 .agents/skills, 복원: npx skills experimental_install)
+.claude/skills/
+
+# 내부 관리 문서 (레포에 올리지 않음)
+*.xlsx

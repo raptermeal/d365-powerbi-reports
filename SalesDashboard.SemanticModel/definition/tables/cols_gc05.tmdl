@@ -1,0 +1,40 @@
+/// GC05 표시 컬럼 선택 (필드 매개 변수)
+table cols_gc05
+
+	column cols_gc05
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_gc05_order
+
+		relatedColumnDetails
+			groupByColumn: cols_gc05_fields
+
+	column cols_gc05_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_gc05_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_gc05_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_gc05 = calculated
+		mode: import
+		source =
+				{
+				("Stt", NAMEOF ( fact_gc05_freight_weight_manifest[stt] ), 0),
+				("Transport Method", NAMEOF ( fact_gc05_freight_weight_manifest[transport_method] ), 1),
+				("Amount", NAMEOF ( fact_gc05_freight_weight_manifest[amount] ), 2)
+				}

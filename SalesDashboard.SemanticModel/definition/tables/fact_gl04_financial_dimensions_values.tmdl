@@ -1,0 +1,46 @@
+/// GL04 Financial Dimensions Values (엑셀 시트 R_GL04)
+table fact_gl04_financial_dimensions_values
+
+	/// Dimension Name
+	column 'dimension_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: dimension_name
+
+	/// Dimension Value
+	column 'dimension_value'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: dimension_value
+
+	/// Not Suspended
+	column 'not_suspended'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: not_suspended
+
+	/// Suspended
+	column 'suspended'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: suspended
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_gl04_financial_dimensions_values = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_gl04_financial_dimensions_values"),
+					Typed = Table.TransformColumnTypes(Source, {{"dimension_name", type text}, {"dimension_value", type text}, {"not_suspended", type text}, {"suspended", type text}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

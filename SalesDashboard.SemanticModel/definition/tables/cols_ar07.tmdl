@@ -1,0 +1,78 @@
+/// AR07 표시 컬럼 선택 (필드 매개 변수)
+table cols_ar07
+
+	column cols_ar07
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_ar07_order
+
+		relatedColumnDetails
+			groupByColumn: cols_ar07_fields
+
+	column cols_ar07_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_ar07_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_ar07_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_ar07 = calculated
+		mode: import
+		source =
+				{
+				("Type", NAMEOF ( fact_ar07_nav_report[type] ), 0),
+				("Invent Trans ID", NAMEOF ( fact_ar07_nav_report[invent_trans_id] ), 1),
+				("SO Number", NAMEOF ( fact_ar07_nav_report[so_number] ), 2),
+				("Sales Pool", NAMEOF ( fact_ar07_nav_report[sales_pool] ), 3),
+				("SI No", NAMEOF ( fact_ar07_nav_report[si_no] ), 4),
+				("Invoice Date", NAMEOF ( fact_ar07_nav_report[invoice_date] ), 5),
+				("Due Date", NAMEOF ( fact_ar07_nav_report[due_date] ), 6),
+				("Date Full Payment", NAMEOF ( fact_ar07_nav_report[date_full_payment] ), 7),
+				("Local Classification", NAMEOF ( fact_ar07_nav_report[local_classification] ), 8),
+				("Warehouse", NAMEOF ( fact_ar07_nav_report[warehouse] ), 9),
+				("Warehouse Name", NAMEOF ( fact_ar07_nav_report[warehouse_name] ), 10),
+				("Location", NAMEOF ( fact_ar07_nav_report[location] ), 11),
+				("SOR Number", NAMEOF ( fact_ar07_nav_report[sor_number] ), 12),
+				("SOR Issue Date", NAMEOF ( fact_ar07_nav_report[sor_issue_date] ), 13),
+				("Item Code", NAMEOF ( fact_ar07_nav_report[item_code] ), 14),
+				("Item Name", NAMEOF ( dim_item[item_name] ), 15),
+				("Feed Item", NAMEOF ( fact_ar07_nav_report[feed_item] ), 16),
+				("Group", NAMEOF ( fact_ar07_nav_report[group] ), 17),
+				("Kind", NAMEOF ( fact_ar07_nav_report[kind] ), 18),
+				("Sub Group", NAMEOF ( fact_ar07_nav_report[sub_group] ), 19),
+				("Type (2)", NAMEOF ( fact_ar07_nav_report[type_2] ), 20),
+				("Ultra Group", NAMEOF ( fact_ar07_nav_report[ultra_group] ), 21),
+				("Quantity", NAMEOF ( fact_ar07_nav_report[quantity] ), 22),
+				("Unit", NAMEOF ( dim_item[unit] ), 23),
+				("Invoiced Sales Price", NAMEOF ( fact_ar07_nav_report[invoiced_sales_price] ), 24),
+				("Invoiced Sales Value", NAMEOF ( fact_ar07_nav_report[invoiced_sales_value] ), 25),
+				("Actucal Discount", NAMEOF ( fact_ar07_nav_report[actucal_discount] ), 26),
+				("Line Discount", NAMEOF ( fact_ar07_nav_report[line_discount] ), 27),
+				("Invoice Sales Value After Discount", NAMEOF ( fact_ar07_nav_report[invoice_sales_value_after_discount] ), 28),
+				("COGS", NAMEOF ( fact_ar07_nav_report[cogs] ), 29),
+				("COGS Per Unit", NAMEOF ( fact_ar07_nav_report[cogs_per_unit] ), 30),
+				("Currency", NAMEOF ( fact_ar07_nav_report[currency] ), 31),
+				("Ex Rate", NAMEOF ( fact_ar07_nav_report[ex_rate] ), 32),
+				("Main Customer Code", NAMEOF ( fact_ar07_nav_report[main_customer_code] ), 33),
+				("Main Customer", NAMEOF ( fact_ar07_nav_report[main_customer] ), 34),
+				("Target Customer Code", NAMEOF ( fact_ar07_nav_report[target_customer_code] ), 35),
+				("Target Customer Name", NAMEOF ( fact_ar07_nav_report[target_customer_name] ), 36),
+				("Order Account", NAMEOF ( fact_ar07_nav_report[order_account] ), 37),
+				("Order Account Name", NAMEOF ( fact_ar07_nav_report[order_account_name] ), 38),
+				("Salesman Code", NAMEOF ( fact_ar07_nav_report[salesman_code] ), 39),
+				("Salesman Name", NAMEOF ( fact_ar07_nav_report[salesman_name] ), 40)
+				}

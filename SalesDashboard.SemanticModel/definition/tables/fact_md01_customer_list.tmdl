@@ -1,0 +1,551 @@
+/// MD01 Customer List (엑셀 시트 R_MD01)
+table fact_md01_customer_list
+
+	/// Company
+	column 'company'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: company
+
+	/// Party Type
+	column 'party_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: party_type
+
+	/// Country/Region
+	column 'country_region'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: country_region
+
+	/// Invoice Account
+	column 'invoice_account'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_account
+
+	/// Main Customer
+	column 'main_customer'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: main_customer
+
+	/// Customer Account
+	column 'customer_account'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_account
+
+	/// Organization Name
+	column 'organization_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: organization_name
+
+	/// Street
+	column 'street'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: street
+
+	/// Tax Exempt Number
+	column 'tax_exempt_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: tax_exempt_number
+
+	/// Primary Phone
+	column 'primary_phone'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: primary_phone
+
+	/// Primary Email
+	column 'primary_email'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: primary_email
+
+	/// Customer Classification Group
+	column 'customer_classification_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: customer_classification_group
+
+	/// Registration Type
+	column 'registration_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: registration_type
+
+	/// Registration Number
+	column 'registration_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: registration_number
+
+	/// Issuing agency
+	column 'issuing_agency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: issuing_agency
+
+	/// Issued Date
+	column 'issued_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: issued_date
+
+	/// Delivery Terms
+	column 'delivery_terms'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: delivery_terms
+
+	/// Mode of Delivery
+	column 'mode_of_delivery'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: mode_of_delivery
+
+	/// Price Group
+	column 'price_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: price_group
+
+	/// Segment
+	column 'segment'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: segment
+
+	/// Subsegment
+	column 'subsegment'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: subsegment
+
+	/// Currency
+	column 'currency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency
+
+	/// Second Currency
+	column 'second_currency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: second_currency
+
+	/// Sales Tax Group
+	column 'sales_tax_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sales_tax_group
+
+	/// Mandatory Credit Limit
+	column 'mandatory_credit_limit'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: mandatory_credit_limit
+
+	/// Credit Limit
+	column 'credit_limit'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: credit_limit
+
+	/// Dimension
+	column 'dimension'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: dimension
+
+	/// Insurance or Guarantee Value
+	column 'insurance_or_guarantee_value'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: insurance_or_guarantee_value
+
+	/// Terms of Payment
+	column 'terms_of_payment'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: terms_of_payment
+
+	/// Method of Payment
+	column 'method_of_payment'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: method_of_payment
+
+	/// Number Sequence Group
+	column 'number_sequence_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: number_sequence_group
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Invoicing and Delivery on Hold
+	column 'invoicing_and_delivery_on_hold'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoicing_and_delivery_on_hold
+
+	/// Create By
+	column 'create_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: create_by
+
+	/// Create Date
+	column 'create_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: create_date
+
+	/// Last Modify By
+	column 'last_modify_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: last_modify_by
+
+	/// Last Modify Date
+	column 'last_modify_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: last_modify_date
+
+	/// Product Receipt Number
+	column 'product_receipt_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: product_receipt_number
+
+	/// Product Receipt Date
+	column 'product_receipt_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: product_receipt_date
+
+	/// Site
+	column 'site_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: site_2
+
+	/// Location
+	column 'location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: location
+
+	/// Vendor Code
+	column 'vendor_code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor_code
+
+	/// Item Number
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// Truck Plate Number
+	column 'truck_plate_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: truck_plate_number
+
+	/// Quantity
+	column 'quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity
+
+	/// POR Created Date
+	column 'por_created_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: por_created_date
+
+	/// POR Created By User
+	column 'por_created_by_user'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: por_created_by_user
+
+	/// Invoice Number
+	column 'invoice_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_number
+
+	/// Invoice Voucher
+	column 'invoice_voucher'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_voucher
+
+	/// Ovs Request ID
+	column 'ovs_request_id'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: ovs_request_id
+
+	/// Date
+	column 'date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: date
+
+	/// Invoice Date
+	column 'invoice_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_date
+
+	/// Payment Voucher
+	column 'payment_voucher'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: payment_voucher
+
+	/// Paid Date
+	column 'paid_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: paid_date
+
+	/// Item Number
+	column 'item_number_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_number_2
+
+	/// Item Name
+	column 'item_name_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_name_2
+
+	/// Currency
+	column 'currency_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency_2
+
+	/// Exchange Rate
+	column 'exchange_rate'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: exchange_rate
+
+	/// Quantity
+	column 'quantity_2'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity_2
+
+	/// %VAT Rate
+	column 'vat_rate'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vat_rate
+
+	/// Invoice Unit Price
+	column 'invoice_unit_price'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_unit_price
+
+	/// Net Amount
+	column 'net_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: net_amount
+
+	/// Net Amount MST
+	column 'net_amount_mst'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: net_amount_mst
+
+	/// Invoice Amount
+	column 'invoice_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: invoice_amount
+
+	/// Invoice Amount MST
+	column 'invoice_amount_mst'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: invoice_amount_mst
+
+	/// VT Number
+	column 'vt_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vt_number
+
+	/// VT Date
+	column 'vt_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vt_date
+
+	/// Truck Plate Number
+	column 'truck_plate_number_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: truck_plate_number_2
+
+	/// Vendor Code
+	column 'vendor_code_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vendor_code_2
+
+	/// Item Code
+	column 'item_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_code
+
+	/// Packing Form
+	column 'packing_form'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: packing_form
+
+	/// Net Weight
+	column 'net_weight'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: net_weight
+
+	/// Due Date
+	column 'due_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: due_date
+
+	/// Terms Of Payment
+	column 'terms_of_payment_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: terms_of_payment_2
+	partition fact_md01_customer_list = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_md01_customer_list"),
+					Typed = Table.TransformColumnTypes(Source, {{"company", type text}, {"party_type", type text}, {"country_region", type text}, {"invoice_account", type text}, {"main_customer", type text}, {"customer_account", type text}, {"organization_name", type text}, {"street", type text}, {"tax_exempt_number", type text}, {"primary_phone", type text}, {"primary_email", type text}, {"customer_classification_group", type text}, {"registration_type", type text}, {"registration_number", type text}, {"issuing_agency", type text}, {"issued_date", type date}, {"delivery_terms", type text}, {"mode_of_delivery", type text}, {"price_group", type text}, {"segment", type text}, {"subsegment", type text}, {"currency", type text}, {"second_currency", type text}, {"sales_tax_group", type text}, {"mandatory_credit_limit", type text}, {"credit_limit", Int64.Type}, {"dimension", type text}, {"insurance_or_guarantee_value", Int64.Type}, {"terms_of_payment", type text}, {"method_of_payment", type text}, {"number_sequence_group", type text}, {"site", type text}, {"warehouse", type text}, {"invoicing_and_delivery_on_hold", type text}, {"create_by", type text}, {"create_date", type date}, {"last_modify_by", type text}, {"last_modify_date", type date}, {"product_receipt_number", type text}, {"product_receipt_date", type date}, {"site_2", type text}, {"location", type text}, {"vendor_code", type text}, {"item_number", type text}, {"truck_plate_number", type text}, {"quantity", Int64.Type}, {"por_created_date", type date}, {"por_created_by_user", type text}, {"invoice_number", type text}, {"invoice_voucher", type text}, {"ovs_request_id", type text}, {"date", type date}, {"invoice_date", type date}, {"payment_voucher", type text}, {"paid_date", type date}, {"item_number_2", type text}, {"item_name_2", type text}, {"currency_2", type text}, {"exchange_rate", type number}, {"quantity_2", Int64.Type}, {"vat_rate", type number}, {"invoice_unit_price", type text}, {"net_amount", Int64.Type}, {"net_amount_mst", Int64.Type}, {"invoice_amount", Int64.Type}, {"invoice_amount_mst", Int64.Type}, {"vt_number", type text}, {"vt_date", type date}, {"truck_plate_number_2", type text}, {"vendor_code_2", type text}, {"item_code", type text}, {"packing_form", type text}, {"net_weight", Int64.Type}, {"due_date", type date}, {"terms_of_payment_2", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

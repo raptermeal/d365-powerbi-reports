@@ -1,0 +1,40 @@
+/// GC03 표시 컬럼 선택 (필드 매개 변수)
+table cols_gc03
+
+	column cols_gc03
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_gc03_order
+
+		relatedColumnDetails
+			groupByColumn: cols_gc03_fields
+
+	column cols_gc03_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_gc03_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_gc03_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_gc03 = calculated
+		mode: import
+		source =
+				{
+				("Code", NAMEOF ( fact_gc03_shipping_carrier[code] ), 0),
+				("Name", NAMEOF ( fact_gc03_shipping_carrier[name] ), 1),
+				("Status", NAMEOF ( fact_gc03_shipping_carrier[status] ), 2)
+				}

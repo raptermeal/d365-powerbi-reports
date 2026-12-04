@@ -1,0 +1,88 @@
+/// I07 ASC Material Tracking Report (엑셀 시트 R_I07)
+table fact_i07_asc_material_tracking_report
+
+	/// Date
+	column 'date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date
+
+	/// Receipt Voucher No
+	column 'receipt_voucher_no'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: receipt_voucher_no
+
+	/// PO/TO No
+	column 'po_to_no'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: po_to_no
+
+	/// Issue Voucher No
+	column 'issue_voucher_no'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: issue_voucher_no
+
+	/// SO/TO No
+	column 'so_to_no'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: so_to_no
+
+	/// Group
+	column 'group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: group
+
+	/// Code
+	column 'code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: code
+
+	/// Quantity (Kg)
+	column 'quantity_kg'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity_kg
+
+	/// Note
+	column 'note'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: note
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+	partition fact_i07_asc_material_tracking_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_i07_asc_material_tracking_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"date", type date}, {"receipt_voucher_no", type text}, {"po_to_no", type text}, {"issue_voucher_no", type text}, {"so_to_no", type text}, {"group", type text}, {"code", type text}, {"quantity_kg", Int64.Type}, {"note", type text}, {"item_number", type text}, {"site", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

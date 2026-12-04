@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Close columns - MD01  Customer List",
+  "name": "bm_columns_close_r_md01",
+  "options": {
+    "targetVisualNames": [
+      "grp_columns"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_md01",
+    "sections": {
+      "r_md01": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_columns": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

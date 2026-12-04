@@ -1,0 +1,33 @@
+/// 공용 차원: dim_site
+table dim_site
+
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	column 'site_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site_name
+
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	column 'site_group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site_group
+
+	partition dim_site = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("dim_site"),
+					Typed = Table.TransformColumnTypes(Source, {{"site", type text}, {"site_name", type text}, {"legal", type text}, {"site_group", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

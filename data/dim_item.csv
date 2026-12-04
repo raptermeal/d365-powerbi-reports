@@ -1,0 +1,41 @@
+item_number,item_name,product_name,search_name,item_group,unit
+FG0001,Gilt Feed 45kg+,Gilt Feed 45kg+,GILT-001,FG,Kg
+FG0002,Gestation Sow Feed,Gestation Sow Feed,GESTATION-002,FG,Kg
+FG0003,Lactation Sow Feed,Lactation Sow Feed,LACTATION-003,FG,Kg
+FG0004,Piglet Starter,Piglet Starter,PIGLET-004,FG,Kg
+FG0005,Grower Pig Feed,Grower Pig Feed,GROWER-005,FG,Kg
+FG0006,Finisher Pig Feed,Finisher Pig Feed,FINISHER-006,FG,Kg
+FG0007,Layer Feed,Layer Feed,LAYER-007,FG,Kg
+FG0008,Broiler Starter,Broiler Starter,BROILER-008,FG,Kg
+FG0009,Broiler Finisher,Broiler Finisher,BROILER-009,FG,Kg
+FG0010,Duck Feed,Duck Feed,DUCK-010,FG,Kg
+FG0011,Shrimp Feed,Shrimp Feed,SHRIMP-011,FG,Kg
+FG0012,Fish Feed 3mm,Fish Feed 3mm,FISH-012,FG,Kg
+FG0013,Chicken Breast Fillet 2kg,Chicken Breast Fillet 2kg,CHICKEN-013,FG-CP,Kg
+FG0014,Chicken Quarter Leg 10kg,Chicken Quarter Leg 10kg,CHICKEN-014,FG-CP,Kg
+FG0015,Whole Chicken Fresh,Whole Chicken Fresh,WHOLE-015,FG-CP,Kg
+FG0016,Chicken Wings 5kg,Chicken Wings 5kg,CHICKEN-016,FG-CP,Kg
+FG0017,Chicken Drumstick 5kg,Chicken Drumstick 5kg,CHICKEN-017,FG-CP,Kg
+FG0018,Chicken Thigh Boneless 2kg,Chicken Thigh Boneless 2kg,CHICKEN-018,FG-CP,Kg
+RM0019,Corn Import Grade A,Corn Import Grade A,CORN-019,RM,Kg
+RM0020,Soybean Meal 46%,Soybean Meal 46%,SOYBEAN-020,RM,Kg
+RM0021,Barley,Barley,BARLEY-021,RM,Kg
+RM0022,Wheat Bran,Wheat Bran,WHEAT-022,RM,Kg
+RM0023,Rice Bran,Rice Bran,RICE-023,RM,Kg
+RM0024,Fish Meal 60%,Fish Meal 60%,FISH-024,RM,Kg
+RM0025,Limestone Powder,Limestone Powder,LIMESTONE-025,RM,Kg
+RM0026,DCP 18%,DCP 18%,DCP-026,RM,Kg
+RM0027,Salt,Salt,SALT-027,RM,Kg
+RM0028,Soybean Oil,Soybean Oil,SOYBEAN-028,RM,Kg
+RM0029,Lysine HCl,Lysine HCl,LYSINE-029,RM,Kg
+RM0030,DL-Methionine,DL-Methionine,DL-METHIONINE-030,RM,Kg
+PKG0031,PP Bag 25kg,PP Bag 25kg,PP-031,PKG,Pcs
+PKG0032,PP Bag 40kg,PP Bag 40kg,PP-032,PKG,Pcs
+PKG0033,Carton Box 10kg,Carton Box 10kg,CARTON-033,PKG,Pcs
+PKG0034,Vacuum Bag 2kg,Vacuum Bag 2kg,VACUUM-034,PKG,Pcs
+PKG0035,Label Roll,Label Roll,LABEL-035,PKG,Pcs
+MED0036,Duroc Boar Semen,Duroc Boar Semen,DUROC-036,MED,Dose
+MED0037,Landrace Boar Semen,Landrace Boar Semen,LANDRACE-037,MED,Dose
+MED0038,Vitamin Premix A,Vitamin Premix A,VITAMIN-038,MED,Dose
+MED0039,Vaccine PRRS,Vaccine PRRS,VACCINE-039,MED,Dose
+MED0040,Antibiotic Feed Additive,Antibiotic Feed Additive,ANTIBIOTIC-040,MED,Dose

@@ -1,0 +1,46 @@
+/// GL01 표시 컬럼 선택 (필드 매개 변수)
+table cols_gl01
+
+	column cols_gl01
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_gl01_order
+
+		relatedColumnDetails
+			groupByColumn: cols_gl01_fields
+
+	column cols_gl01_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_gl01_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_gl01_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_gl01 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_gl01_trial_balance[legal] ), 0),
+				("A02_Intercompany", NAMEOF ( fact_gl01_trial_balance[a02_intercompany] ), 1),
+				("A03_Department", NAMEOF ( fact_gl01_trial_balance[a03_department] ), 2),
+				("A05_Employee", NAMEOF ( fact_gl01_trial_balance[a05_employee] ), 3),
+				("Name", NAMEOF ( fact_gl01_trial_balance[name] ), 4),
+				("Opening Balance", NAMEOF ( fact_gl01_trial_balance[opening_balance] ), 5),
+				("Debit", NAMEOF ( fact_gl01_trial_balance[debit] ), 6),
+				("Credit", NAMEOF ( fact_gl01_trial_balance[credit] ), 7),
+				("Closing Balance", NAMEOF ( fact_gl01_trial_balance[closing_balance] ), 8)
+				}

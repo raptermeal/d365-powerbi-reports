@@ -1,0 +1,41 @@
+/// GL04 표시 컬럼 선택 (필드 매개 변수)
+table cols_gl04
+
+	column cols_gl04
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_gl04_order
+
+		relatedColumnDetails
+			groupByColumn: cols_gl04_fields
+
+	column cols_gl04_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_gl04_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_gl04_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_gl04 = calculated
+		mode: import
+		source =
+				{
+				("Dimension Name", NAMEOF ( fact_gl04_financial_dimensions_values[dimension_name] ), 0),
+				("Dimension Value", NAMEOF ( fact_gl04_financial_dimensions_values[dimension_value] ), 1),
+				("Not Suspended", NAMEOF ( fact_gl04_financial_dimensions_values[not_suspended] ), 2),
+				("Suspended", NAMEOF ( fact_gl04_financial_dimensions_values[suspended] ), 3)
+				}

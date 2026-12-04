@@ -1,0 +1,55 @@
+/// GC04 Driver / Vehicle ID (엑셀 시트 R_GC04)
+table fact_gc04_driver_vehicle_id
+
+	/// Vehicle Plate
+	column 'vehicle_plate'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vehicle_plate
+
+	/// Driver
+	column 'driver'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: driver
+
+	/// Carrier Code
+	column 'carrier_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: carrier_code
+
+	/// Carrier Name
+	column 'carrier_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: carrier_name
+
+	/// Capacity (Kg)
+	column 'capacity_kg'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: capacity_kg
+
+	/// Active
+	column 'active'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: active
+	partition fact_gc04_driver_vehicle_id = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_gc04_driver_vehicle_id"),
+					Typed = Table.TransformColumnTypes(Source, {{"vehicle_plate", type text}, {"driver", type text}, {"carrier_code", type text}, {"carrier_name", type text}, {"capacity_kg", Int64.Type}, {"active", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

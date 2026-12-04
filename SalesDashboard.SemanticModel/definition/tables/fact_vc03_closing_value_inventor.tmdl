@@ -1,0 +1,243 @@
+/// VC03 Closing Value Inventor (엑셀 시트 R_VC03)
+table fact_vc03_closing_value_inventor
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Item Number
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// Opening Balance
+	column 'opening_balance'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: opening_balance
+
+	/// Production
+	column 'production'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: production
+
+	/// Receiving
+	column 'receiving'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: receiving
+
+	/// Sales Return
+	column 'sales_return'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: sales_return
+
+	/// Stock Transfer In
+	column 'stock_transfer_in'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: stock_transfer_in
+
+	/// Stock Adjustment In
+	column 'stock_adjustment_in'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: stock_adjustment_in
+
+	/// Physical Stock Count Adjustment
+	column 'physical_stock_count_adjustment'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: physical_stock_count_adjustment
+
+	/// Inventory Movement In
+	column 'inventory_movement_in'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: inventory_movement_in
+
+	/// Reclassification In
+	column 'reclassification_in'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: reclassification_in
+
+	/// Co-product production In
+	column 'co_product_production_in'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: co_product_production_in
+
+	/// Transfer In
+	column 'transfer_in'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: transfer_in
+
+	/// Feed Sales
+	column 'feed_sales'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: feed_sales
+
+	/// Consumption
+	column 'consumption'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: consumption
+
+	/// Purchase Return
+	column 'purchase_return'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: purchase_return
+
+	/// Stock Transfer Out
+	column 'stock_transfer_out'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: stock_transfer_out
+
+	/// Stock Adjustment Out
+	column 'stock_adjustment_out'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: stock_adjustment_out
+
+	/// Physical Stock Count Adjustment Out
+	column 'physical_stock_count_adjustment_out'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: physical_stock_count_adjustment_out
+
+	/// Inventory Movement Out
+	column 'inventory_movement_out'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: inventory_movement_out
+
+	/// Reclassification Out
+	column 'reclassification_out'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: reclassification_out
+
+	/// Transfer Order Scrap
+	column 'transfer_order_scrap'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: transfer_order_scrap
+
+	/// Co-product production Out
+	column 'co_product_production_out'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: co_product_production_out
+
+	/// Transfer Out
+	column 'transfer_out'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: transfer_out
+
+	/// Closing Balance
+	column 'closing_balance'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: closing_balance
+
+	/// Average Price
+	column 'average_price'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: average_price
+
+	/// Amount
+	column 'amount'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'posting_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: posting_date
+	partition fact_vc03_closing_value_inventor = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_vc03_closing_value_inventor"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"site", type text}, {"warehouse", type text}, {"item_number", type text}, {"opening_balance", type number}, {"production", type number}, {"receiving", Int64.Type}, {"sales_return", type number}, {"stock_transfer_in", type number}, {"stock_adjustment_in", type number}, {"physical_stock_count_adjustment", type number}, {"inventory_movement_in", type number}, {"reclassification_in", type number}, {"co_product_production_in", type number}, {"transfer_in", type number}, {"feed_sales", Int64.Type}, {"consumption", type number}, {"purchase_return", Int64.Type}, {"stock_transfer_out", Int64.Type}, {"stock_adjustment_out", type number}, {"physical_stock_count_adjustment_out", type number}, {"inventory_movement_out", type number}, {"reclassification_out", type number}, {"transfer_order_scrap", type number}, {"co_product_production_out", type number}, {"transfer_out", type number}, {"closing_balance", type number}, {"average_price", type number}, {"amount", type number}, {"posting_date", type date}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

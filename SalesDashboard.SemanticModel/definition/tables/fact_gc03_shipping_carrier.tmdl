@@ -1,0 +1,33 @@
+/// GC03 Shipping carrier (엑셀 시트 R_GC03)
+table fact_gc03_shipping_carrier
+
+	/// Code
+	column 'code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: code
+
+	/// Name
+	column 'name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: name
+
+	/// Status
+	column 'status'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: status
+	partition fact_gc03_shipping_carrier = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_gc03_shipping_carrier"),
+					Typed = Table.TransformColumnTypes(Source, {{"code", type text}, {"name", type text}, {"status", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,87 @@
+/// MD04 표시 컬럼 선택 (필드 매개 변수)
+table cols_md04
+
+	column cols_md04
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_md04_order
+
+		relatedColumnDetails
+			groupByColumn: cols_md04_fields
+
+	column cols_md04_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_md04_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_md04_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_md04 = calculated
+		mode: import
+		source =
+				{
+				("Company", NAMEOF ( fact_md04_item_list[company] ), 0),
+				("Item Number", NAMEOF ( fact_md04_item_list[item_number] ), 1),
+				("DHH Item Code", NAMEOF ( fact_md04_item_list[dhh_item_code] ), 2),
+				("Item Name", NAMEOF ( dim_item[item_name] ), 3),
+				("Search Name", NAMEOF ( dim_item[search_name] ), 4),
+				("Description", NAMEOF ( fact_md04_item_list[description] ), 5),
+				("PPN information", NAMEOF ( fact_md04_item_list[ppn_information] ), 6),
+				("Packing group", NAMEOF ( fact_md04_item_list[packing_group] ), 7),
+				("Item group", NAMEOF ( dim_item[item_group] ), 8),
+				("Production type", NAMEOF ( fact_md04_item_list[production_type] ), 9),
+				("Bag item", NAMEOF ( fact_md04_item_list[bag_item] ), 10),
+				("Unit", NAMEOF ( dim_item[unit] ), 11),
+				("Unit conversions", NAMEOF ( fact_md04_item_list[unit_conversions] ), 12),
+				("Business sector", NAMEOF ( fact_md04_item_list[business_sector] ), 13),
+				("Local Item Classification", NAMEOF ( fact_md04_item_list[local_item_classification] ), 14),
+				("Item Model Group", NAMEOF ( fact_md04_item_list[item_model_group] ), 15),
+				("Storage Dimension Group", NAMEOF ( fact_md04_item_list[storage_dimension_group] ), 16),
+				("Tracking Dimension Group", NAMEOF ( fact_md04_item_list[tracking_dimension_group] ), 17),
+				("5Class Group", NAMEOF ( fact_md04_item_list[5class_group] ), 18),
+				("5Class Kind", NAMEOF ( fact_md04_item_list[5class_kind] ), 19),
+				("5Class Sub Group", NAMEOF ( fact_md04_item_list[5class_sub_group] ), 20),
+				("5Class Type", NAMEOF ( fact_md04_item_list[5class_type] ), 21),
+				("5Class Ultra Group", NAMEOF ( fact_md04_item_list[5class_ultra_group] ), 22),
+				("Product category name", NAMEOF ( fact_md04_item_list[product_category_name] ), 23),
+				("Product category hierarchy name", NAMEOF ( fact_md04_item_list[product_category_hierarchy_name] ), 24),
+				("Attribute type name", NAMEOF ( fact_md04_item_list[attribute_type_name] ), 25),
+				("Product form", NAMEOF ( fact_md04_item_list[product_form] ), 26),
+				("Shelf advice period in days", NAMEOF ( fact_md04_item_list[shelf_advice_period_in_days] ), 27),
+				("Shelf life period in days", NAMEOF ( fact_md04_item_list[shelf_life_period_in_days] ), 28),
+				("Item Sales Tax Group for Purchases", NAMEOF ( fact_md04_item_list[item_sales_tax_group_for_purchases] ), 29),
+				("Item Sales Tax Group for Sales", NAMEOF ( fact_md04_item_list[item_sales_tax_group_for_sales] ), 30),
+				("Item from DHC", NAMEOF ( fact_md04_item_list[item_from_dhc] ), 31),
+				("Purchase unit", NAMEOF ( fact_md04_item_list[purchase_unit] ), 32),
+				("Sales unit", NAMEOF ( fact_md04_item_list[sales_unit] ), 33),
+				("Default financial dimensions", NAMEOF ( fact_md04_item_list[default_financial_dimensions] ), 34),
+				("Approved vendor check method", NAMEOF ( fact_md04_item_list[approved_vendor_check_method] ), 35),
+				("Overdelivery Percentage for Sales", NAMEOF ( fact_md04_item_list[overdelivery_percentage_for_sales] ), 36),
+				("Overdelivery Percentage for Transfer orders", NAMEOF ( fact_md04_item_list[overdelivery_percentage_for_transfer_orders] ), 37),
+				("KREIsSync", NAMEOF ( fact_md04_item_list[kreissync] ), 38),
+				("Purchased item quality", NAMEOF ( fact_md04_item_list[purchased_item_quality] ), 39),
+				("Line discount group for purchases", NAMEOF ( fact_md04_item_list[line_discount_group_for_purchases] ), 40),
+				("Line discount group for sales", NAMEOF ( fact_md04_item_list[line_discount_group_for_sales] ), 41),
+				("Yield percent", NAMEOF ( fact_md04_item_list[yield_percent] ), 42),
+				("Cost group", NAMEOF ( fact_md04_item_list[cost_group] ), 43),
+				("Latest cost price", NAMEOF ( fact_md04_item_list[latest_cost_price] ), 44),
+				("Default order setting", NAMEOF ( fact_md04_item_list[default_order_setting] ), 45),
+				("Create By", NAMEOF ( fact_md04_item_list[create_by] ), 46),
+				("Create date", NAMEOF ( fact_md04_item_list[create_date] ), 47),
+				("Last modify by", NAMEOF ( fact_md04_item_list[last_modify_by] ), 48),
+				("Last modify date", NAMEOF ( fact_md04_item_list[last_modify_date] ), 49)
+				}

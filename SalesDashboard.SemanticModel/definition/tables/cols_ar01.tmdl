@@ -1,0 +1,60 @@
+/// AR01 표시 컬럼 선택 (필드 매개 변수)
+table cols_ar01
+
+	column cols_ar01
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_ar01_order
+
+		relatedColumnDetails
+			groupByColumn: cols_ar01_fields
+
+	column cols_ar01_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_ar01_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_ar01_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_ar01 = calculated
+		mode: import
+		source =
+				{
+				("SO Number", NAMEOF ( fact_ar01_so_summary[so_number] ), 0),
+				("Type", NAMEOF ( fact_ar01_so_summary[type] ), 1),
+				("Issues Date", NAMEOF ( fact_ar01_so_summary[issues_date] ), 2),
+				("Expected Date", NAMEOF ( fact_ar01_so_summary[expected_date] ), 3),
+				("Status", NAMEOF ( fact_ar01_so_summary[status] ), 4),
+				("Site ID", NAMEOF ( fact_ar01_so_summary[site_id] ), 5),
+				("Warehouse", NAMEOF ( fact_ar01_so_summary[warehouse] ), 6),
+				("Item Code", NAMEOF ( fact_ar01_so_summary[item_code] ), 7),
+				("Item Name", NAMEOF ( dim_item[item_name] ), 8),
+				("Product Name", NAMEOF ( dim_item[product_name] ), 9),
+				("Item Group", NAMEOF ( dim_item[item_group] ), 10),
+				("Order(Kg)", NAMEOF ( fact_ar01_so_summary[order_kg] ), 11),
+				("Order(in bag)", NAMEOF ( fact_ar01_so_summary[order_in_bag] ), 12),
+				("EOR Qty", NAMEOF ( fact_ar01_so_summary[eor_qty] ), 13),
+				("Remain", NAMEOF ( fact_ar01_so_summary[remain] ), 14),
+				("Inventory", NAMEOF ( fact_ar01_so_summary[inventory] ), 15),
+				("Remain Inventory", NAMEOF ( fact_ar01_so_summary[remain_inventory] ), 16),
+				("Customer Code", NAMEOF ( fact_ar01_so_summary[customer_code] ), 17),
+				("Customer Name", NAMEOF ( dim_customer[customer_name] ), 18),
+				("Truck", NAMEOF ( fact_ar01_so_summary[truck] ), 19),
+				("Driver Name", NAMEOF ( fact_ar01_so_summary[driver_name] ), 20),
+				("Delivery Address", NAMEOF ( fact_ar01_so_summary[delivery_address] ), 21),
+				("SO Note", NAMEOF ( fact_ar01_so_summary[so_note] ), 22)
+				}

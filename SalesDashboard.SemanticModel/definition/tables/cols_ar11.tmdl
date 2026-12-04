@@ -1,0 +1,67 @@
+/// AR11 표시 컬럼 선택 (필드 매개 변수)
+table cols_ar11
+
+	column cols_ar11
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_ar11_order
+
+		relatedColumnDetails
+			groupByColumn: cols_ar11_fields
+
+	column cols_ar11_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_ar11_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_ar11_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_ar11 = calculated
+		mode: import
+		source =
+				{
+				("Relation", NAMEOF ( fact_ar11_price_list_report[relation] ), 0),
+				("Currency", NAMEOF ( fact_ar11_price_list_report[currency] ), 1),
+				("Party code type", NAMEOF ( fact_ar11_price_list_report[party_code_type] ), 2),
+				("Account selection", NAMEOF ( fact_ar11_price_list_report[account_selection] ), 3),
+				("Account name", NAMEOF ( fact_ar11_price_list_report[account_name] ), 4),
+				("Product code type", NAMEOF ( fact_ar11_price_list_report[product_code_type] ), 5),
+				("Item", NAMEOF ( fact_ar11_price_list_report[item] ), 6),
+				("Item name", NAMEOF ( dim_item[item_name] ), 7),
+				("Site", NAMEOF ( fact_ar11_price_list_report[site] ), 8),
+				("Warehouse", NAMEOF ( fact_ar11_price_list_report[warehouse] ), 9),
+				("Unit", NAMEOF ( dim_item[unit] ), 10),
+				("From date", NAMEOF ( fact_ar11_price_list_report[from_date] ), 11),
+				("To date", NAMEOF ( fact_ar11_price_list_report[to_date] ), 12),
+				("From", NAMEOF ( fact_ar11_price_list_report[from] ), 13),
+				("To", NAMEOF ( fact_ar11_price_list_report[to] ), 14),
+				("Amount in transaction currency", NAMEOF ( fact_ar11_price_list_report[amount_in_transaction_currency] ), 15),
+				("Price 1", NAMEOF ( fact_ar11_price_list_report[price_1] ), 16),
+				("Price 2", NAMEOF ( fact_ar11_price_list_report[price_2] ), 17),
+				("Price unit", NAMEOF ( fact_ar11_price_list_report[price_unit] ), 18),
+				("Discount percentage 1", NAMEOF ( fact_ar11_price_list_report[discount_percentage_1] ), 19),
+				("Fixed amount", NAMEOF ( fact_ar11_price_list_report[fixed_amount] ), 20),
+				("Find next", NAMEOF ( fact_ar11_price_list_report[find_next] ), 21),
+				("Item group", NAMEOF ( dim_item[item_group] ), 22),
+				("5Class group", NAMEOF ( fact_ar11_price_list_report[5class_group] ), 23),
+				("5Class Kind", NAMEOF ( fact_ar11_price_list_report[5class_kind] ), 24),
+				("5Class Sub Group", NAMEOF ( fact_ar11_price_list_report[5class_sub_group] ), 25),
+				("5Class Type", NAMEOF ( fact_ar11_price_list_report[5class_type] ), 26),
+				("5Class Ultra Group", NAMEOF ( fact_ar11_price_list_report[5class_ultra_group] ), 27),
+				("Journal", NAMEOF ( fact_ar11_price_list_report[journal] ), 28),
+				("Line", NAMEOF ( fact_ar11_price_list_report[line] ), 29)
+				}

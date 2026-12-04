@@ -1,0 +1,61 @@
+/// FA03 표시 컬럼 선택 (필드 매개 변수)
+table cols_fa03
+
+	column cols_fa03
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_fa03_order
+
+		relatedColumnDetails
+			groupByColumn: cols_fa03_fields
+
+	column cols_fa03_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_fa03_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_fa03_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_fa03 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_fa03_allocation_rule[legal] ), 0),
+				("Account", NAMEOF ( fact_fa03_allocation_rule[account] ), 1),
+				("Account Type", NAMEOF ( fact_fa03_allocation_rule[account_type] ), 2),
+				("Percent", NAMEOF ( fact_fa03_allocation_rule[percent] ), 3),
+				("Allocation History Number", NAMEOF ( fact_fa03_allocation_rule[allocation_history_number] ), 4),
+				("Book", NAMEOF ( fact_fa03_allocation_rule[book] ), 5),
+				("Fixed Asset Number", NAMEOF ( fact_fa03_allocation_rule[fixed_asset_number] ), 6),
+				("Status", NAMEOF ( fact_fa03_allocation_rule[status] ), 7),
+				("Location", NAMEOF ( fact_fa03_allocation_rule[location] ), 8),
+				("Main Account", NAMEOF ( fact_fa03_allocation_rule[main_account] ), 9),
+				("A00_BusinessUnit", NAMEOF ( fact_fa03_allocation_rule[a00_businessunit] ), 10),
+				("A01_CostCategory", NAMEOF ( fact_fa03_allocation_rule[a01_costcategory] ), 11),
+				("A02_DepartmentGroup", NAMEOF ( fact_fa03_allocation_rule[a02_departmentgroup] ), 12),
+				("A03_Department", NAMEOF ( fact_fa03_allocation_rule[a03_department] ), 13),
+				("A04_Location", NAMEOF ( fact_fa03_allocation_rule[a04_location] ), 14),
+				("A05_Employee", NAMEOF ( fact_fa03_allocation_rule[a05_employee] ), 15),
+				("A06_CashFlow", NAMEOF ( fact_fa03_allocation_rule[a06_cashflow] ), 16),
+				("A07_Plant", NAMEOF ( fact_fa03_allocation_rule[a07_plant] ), 17),
+				("A08_Division", NAMEOF ( fact_fa03_allocation_rule[a08_division] ), 18),
+				("A09_Species", NAMEOF ( fact_fa03_allocation_rule[a09_species] ), 19),
+				("A10_BankAccount", NAMEOF ( fact_fa03_allocation_rule[a10_bankaccount] ), 20),
+				("A11_Project", NAMEOF ( fact_fa03_allocation_rule[a11_project] ), 21),
+				("A12_Customer", NAMEOF ( fact_fa03_allocation_rule[a12_customer] ), 22),
+				("A13_CostCenter", NAMEOF ( fact_fa03_allocation_rule[a13_costcenter] ), 23)
+				}

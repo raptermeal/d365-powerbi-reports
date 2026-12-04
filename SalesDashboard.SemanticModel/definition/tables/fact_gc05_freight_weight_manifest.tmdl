@@ -1,0 +1,42 @@
+/// GC05 Freight weight manifest (엑셀 시트 R_GC05)
+table fact_gc05_freight_weight_manifest
+
+	/// Stt
+	column 'stt'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: stt
+
+	/// Transport Method
+	column 'transport_method'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: transport_method
+
+	/// Amount
+	column 'amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'posting_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: posting_date
+	partition fact_gc05_freight_weight_manifest = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_gc05_freight_weight_manifest"),
+					Typed = Table.TransformColumnTypes(Source, {{"stt", Int64.Type}, {"transport_method", type text}, {"amount", Int64.Type}, {"posting_date", type date}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

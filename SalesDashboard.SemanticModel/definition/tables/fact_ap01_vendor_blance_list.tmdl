@@ -1,0 +1,84 @@
+/// AP01 Vendor blance list (엑셀 시트 R_AP01)
+table fact_ap01_vendor_blance_list
+
+	/// Choose
+	column 'choose'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: choose
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Vendor
+	column 'vendor'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor
+
+	/// Name
+	column 'name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: name
+
+	/// Currency
+	column 'currency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency
+
+	/// Opening Balance
+	column 'opening_balance'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: opening_balance
+
+	/// Debit
+	column 'debit'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: debit
+
+	/// Credit
+	column 'credit'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: credit
+
+	/// Closing Balance
+	column 'closing_balance'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: closing_balance
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'posting_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: posting_date
+	partition fact_ap01_vendor_blance_list = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ap01_vendor_blance_list"),
+					Typed = Table.TransformColumnTypes(Source, {{"choose", type text}, {"legal", type text}, {"vendor", type text}, {"name", type text}, {"currency", type text}, {"opening_balance", Int64.Type}, {"debit", type number}, {"credit", type number}, {"closing_balance", Int64.Type}, {"posting_date", type date}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

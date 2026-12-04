@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Close export - GL04  Financial Dimensions Values",
+  "name": "bm_export_close_r_gl04",
+  "options": {
+    "targetVisualNames": [
+      "grp_export"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_gl04",
+    "sections": {
+      "r_gl04": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

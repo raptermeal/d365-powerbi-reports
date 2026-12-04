@@ -1,0 +1,83 @@
+/// I05 표시 컬럼 선택 (필드 매개 변수)
+table cols_i05
+
+	column cols_i05
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_i05_order
+
+		relatedColumnDetails
+			groupByColumn: cols_i05_fields
+
+	column cols_i05_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_i05_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_i05_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_i05 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_i05_movement_journal_line_report[legal] ), 0),
+				("Number", NAMEOF ( fact_i05_movement_journal_line_report[number] ), 1),
+				("Name", NAMEOF ( fact_i05_movement_journal_line_report[name] ), 2),
+				("Description", NAMEOF ( fact_i05_movement_journal_line_report[description] ), 3),
+				("Created By", NAMEOF ( fact_i05_movement_journal_line_report[created_by] ), 4),
+				("Created Date Time", NAMEOF ( fact_i05_movement_journal_line_report[created_date_time] ), 5),
+				("Worker", NAMEOF ( fact_i05_movement_journal_line_report[worker] ), 6),
+				("Worker Name", NAMEOF ( fact_i05_movement_journal_line_report[worker_name] ), 7),
+				("Request", NAMEOF ( fact_i05_movement_journal_line_report[request] ), 8),
+				("Receiver / Deliver", NAMEOF ( fact_i05_movement_journal_line_report[receiver_deliver] ), 9),
+				("Truck Number", NAMEOF ( fact_i05_movement_journal_line_report[truck_number] ), 10),
+				("Item Group", NAMEOF ( dim_item[item_group] ), 11),
+				("Item Number", NAMEOF ( fact_i05_movement_journal_line_report[item_number] ), 12),
+				("Product Name", NAMEOF ( dim_item[product_name] ), 13),
+				("Search Name", NAMEOF ( dim_item[search_name] ), 14),
+				("Unit", NAMEOF ( dim_item[unit] ), 15),
+				("Physical Date", NAMEOF ( fact_i05_movement_journal_line_report[physical_date] ), 16),
+				("Financial Date", NAMEOF ( fact_i05_movement_journal_line_report[financial_date] ), 17),
+				("Reference", NAMEOF ( fact_i05_movement_journal_line_report[reference] ), 18),
+				("Status Receipt", NAMEOF ( fact_i05_movement_journal_line_report[status_receipt] ), 19),
+				("Status Issue", NAMEOF ( fact_i05_movement_journal_line_report[status_issue] ), 20),
+				("Quantiy", NAMEOF ( fact_i05_movement_journal_line_report[quantiy] ), 21),
+				("Cost Price", NAMEOF ( fact_i05_movement_journal_line_report[cost_price] ), 22),
+				("Cost Amount", NAMEOF ( fact_i05_movement_journal_line_report[cost_amount] ), 23),
+				("Physical Cost Amount", NAMEOF ( fact_i05_movement_journal_line_report[physical_cost_amount] ), 24),
+				("Financial Cost Amount", NAMEOF ( fact_i05_movement_journal_line_report[financial_cost_amount] ), 25),
+				("Adjustment", NAMEOF ( fact_i05_movement_journal_line_report[adjustment] ), 26),
+				("Voucher", NAMEOF ( fact_i05_movement_journal_line_report[voucher] ), 27),
+				("Offset", NAMEOF ( fact_i05_movement_journal_line_report[offset] ), 28),
+				("Site", NAMEOF ( fact_i05_movement_journal_line_report[site] ), 29),
+				("Warehouse", NAMEOF ( fact_i05_movement_journal_line_report[warehouse] ), 30),
+				("Default Demension", NAMEOF ( fact_i05_movement_journal_line_report[default_demension] ), 31),
+				("A00_BusinessUnit", NAMEOF ( fact_i05_movement_journal_line_report[a00_businessunit] ), 32),
+				("A01_CostCategory", NAMEOF ( fact_i05_movement_journal_line_report[a01_costcategory] ), 33),
+				("A02_DepartmentGroup", NAMEOF ( fact_i05_movement_journal_line_report[a02_departmentgroup] ), 34),
+				("A03_Department", NAMEOF ( fact_i05_movement_journal_line_report[a03_department] ), 35),
+				("A04_Location", NAMEOF ( fact_i05_movement_journal_line_report[a04_location] ), 36),
+				("A05_Employee", NAMEOF ( fact_i05_movement_journal_line_report[a05_employee] ), 37),
+				("A06_CashFlow", NAMEOF ( fact_i05_movement_journal_line_report[a06_cashflow] ), 38),
+				("A07_Plant", NAMEOF ( fact_i05_movement_journal_line_report[a07_plant] ), 39),
+				("A08_Division", NAMEOF ( fact_i05_movement_journal_line_report[a08_division] ), 40),
+				("A09_Species", NAMEOF ( fact_i05_movement_journal_line_report[a09_species] ), 41),
+				("A10_BankAccount", NAMEOF ( fact_i05_movement_journal_line_report[a10_bankaccount] ), 42),
+				("A11_Project", NAMEOF ( fact_i05_movement_journal_line_report[a11_project] ), 43),
+				("A12_Customer", NAMEOF ( fact_i05_movement_journal_line_report[a12_customer] ), 44),
+				("A13_CostCenter", NAMEOF ( fact_i05_movement_journal_line_report[a13_costcenter] ), 45)
+				}

@@ -1,0 +1,46 @@
+/// AP01 표시 컬럼 선택 (필드 매개 변수)
+table cols_ap01
+
+	column cols_ap01
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_ap01_order
+
+		relatedColumnDetails
+			groupByColumn: cols_ap01_fields
+
+	column cols_ap01_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_ap01_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_ap01_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_ap01 = calculated
+		mode: import
+		source =
+				{
+				("Choose", NAMEOF ( fact_ap01_vendor_blance_list[choose] ), 0),
+				("Legal", NAMEOF ( fact_ap01_vendor_blance_list[legal] ), 1),
+				("Vendor", NAMEOF ( fact_ap01_vendor_blance_list[vendor] ), 2),
+				("Name", NAMEOF ( fact_ap01_vendor_blance_list[name] ), 3),
+				("Currency", NAMEOF ( fact_ap01_vendor_blance_list[currency] ), 4),
+				("Opening Balance", NAMEOF ( fact_ap01_vendor_blance_list[opening_balance] ), 5),
+				("Debit", NAMEOF ( fact_ap01_vendor_blance_list[debit] ), 6),
+				("Credit", NAMEOF ( fact_ap01_vendor_blance_list[credit] ), 7),
+				("Closing Balance", NAMEOF ( fact_ap01_vendor_blance_list[closing_balance] ), 8)
+				}

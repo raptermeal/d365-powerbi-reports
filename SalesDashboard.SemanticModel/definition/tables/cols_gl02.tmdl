@@ -1,0 +1,76 @@
+/// GL02 표시 컬럼 선택 (필드 매개 변수)
+table cols_gl02
+
+	column cols_gl02
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_gl02_order
+
+		relatedColumnDetails
+			groupByColumn: cols_gl02_fields
+
+	column cols_gl02_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_gl02_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_gl02_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_gl02 = calculated
+		mode: import
+		source =
+				{
+				("Journal Number", NAMEOF ( fact_gl02_voucher_transactions[journal_number] ), 0),
+				("Voucher", NAMEOF ( fact_gl02_voucher_transactions[voucher] ), 1),
+				("Date", NAMEOF ( fact_gl02_voucher_transactions[date] ), 2),
+				("Ledger Account", NAMEOF ( fact_gl02_voucher_transactions[ledger_account] ), 3),
+				("Account Name", NAMEOF ( fact_gl02_voucher_transactions[account_name] ), 4),
+				("Description", NAMEOF ( fact_gl02_voucher_transactions[description] ), 5),
+				("Currency", NAMEOF ( fact_gl02_voucher_transactions[currency] ), 6),
+				("Amount In Transaction Currency", NAMEOF ( fact_gl02_voucher_transactions[amount_in_transaction_currency] ), 7),
+				("Amount", NAMEOF ( fact_gl02_voucher_transactions[amount] ), 8),
+				("Amount In Reporting Currency", NAMEOF ( fact_gl02_voucher_transactions[amount_in_reporting_currency] ), 9),
+				("Posting Type", NAMEOF ( fact_gl02_voucher_transactions[posting_type] ), 10),
+				("Posting Layer", NAMEOF ( fact_gl02_voucher_transactions[posting_layer] ), 11),
+				("Vendor Account", NAMEOF ( fact_gl02_voucher_transactions[vendor_account] ), 12),
+				("Vendor Name", NAMEOF ( dim_vendor[vendor_name] ), 13),
+				("Customer Account", NAMEOF ( fact_gl02_voucher_transactions[customer_account] ), 14),
+				("Customer Name", NAMEOF ( dim_customer[customer_name] ), 15),
+				("VAS Description", NAMEOF ( fact_gl02_voucher_transactions[vas_description] ), 16),
+				("PO/SO Number", NAMEOF ( fact_gl02_voucher_transactions[po_so_number] ), 17),
+				("PAG", NAMEOF ( fact_gl02_voucher_transactions[pag] ), 18),
+				("Request ID", NAMEOF ( fact_gl02_voucher_transactions[request_id] ), 19),
+				("Crediting", NAMEOF ( fact_gl02_voucher_transactions[crediting] ), 20),
+				("Created By", NAMEOF ( fact_gl02_voucher_transactions[created_by] ), 21),
+				("Created Date and Time", NAMEOF ( fact_gl02_voucher_transactions[created_date_and_time] ), 22),
+				("Main Account", NAMEOF ( fact_gl02_voucher_transactions[main_account] ), 23),
+				("A00_BusinessUnit", NAMEOF ( fact_gl02_voucher_transactions[a00_businessunit] ), 24),
+				("A01_CostCategory", NAMEOF ( fact_gl02_voucher_transactions[a01_costcategory] ), 25),
+				("A02_DepartmentGroup", NAMEOF ( fact_gl02_voucher_transactions[a02_departmentgroup] ), 26),
+				("A03_Department", NAMEOF ( fact_gl02_voucher_transactions[a03_department] ), 27),
+				("A04_Location", NAMEOF ( fact_gl02_voucher_transactions[a04_location] ), 28),
+				("A05_Employee", NAMEOF ( fact_gl02_voucher_transactions[a05_employee] ), 29),
+				("A06_CashFlow", NAMEOF ( fact_gl02_voucher_transactions[a06_cashflow] ), 30),
+				("A07_Plant", NAMEOF ( fact_gl02_voucher_transactions[a07_plant] ), 31),
+				("A08_Division", NAMEOF ( fact_gl02_voucher_transactions[a08_division] ), 32),
+				("A09_Species", NAMEOF ( fact_gl02_voucher_transactions[a09_species] ), 33),
+				("A10_BankAccount", NAMEOF ( fact_gl02_voucher_transactions[a10_bankaccount] ), 34),
+				("A11_Project", NAMEOF ( fact_gl02_voucher_transactions[a11_project] ), 35),
+				("A12_Customer", NAMEOF ( fact_gl02_voucher_transactions[a12_customer] ), 36),
+				("A13_CostCenter", NAMEOF ( fact_gl02_voucher_transactions[a13_costcenter] ), 37),
+				("DataareaID", NAMEOF ( fact_gl02_voucher_transactions[dataareaid] ), 38)
+				}

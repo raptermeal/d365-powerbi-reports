@@ -1,0 +1,360 @@
+/// AR02 Sales Revenue Per Item report (엑셀 시트 R_AR02)
+table fact_ar02_sales_revenue_per_item_report
+
+	/// Invoice Type
+	column 'invoice_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_type
+
+	/// Sales Order Number
+	column 'sales_order_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sales_order_number
+
+	/// VAT Serial Number
+	column 'vat_serial_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vat_serial_number
+
+	/// VAT Invoice Number
+	column 'vat_invoice_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vat_invoice_number
+
+	/// SI No
+	column 'si_no'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: si_no
+
+	/// Voucher No
+	column 'voucher_no'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: voucher_no
+
+	/// Date
+	column 'date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date
+
+	/// Invoice Date
+	column 'invoice_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_date
+
+	/// Due Date
+	column 'due_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: due_date
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Warehouse Name
+	column 'warehouse_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: warehouse_name
+
+	/// Location
+	column 'location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: location
+
+	/// Line Number
+	column 'line_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: line_number
+
+	/// Item Code
+	column 'item_code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_code
+
+	/// Description
+	column 'description'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: description
+
+	/// 5Class Group
+	column '5class_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_group
+
+	/// CW Quantity
+	column 'cw_quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: cw_quantity
+
+	/// Quantity
+	column 'quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity
+
+	/// Sales Price
+	column 'sales_price'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sales_price
+
+	/// Price Include Sales Tax
+	column 'price_include_sales_tax'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: price_include_sales_tax
+
+	/// Currency
+	column 'currency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency
+
+	/// Discount Amount
+	column 'discount_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: discount_amount
+
+	/// Discount Percent
+	column 'discount_percent'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: discount_percent
+
+	/// Multiline Discount
+	column 'multiline_discount'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: multiline_discount
+
+	/// Multiline Discount Percentage
+	column 'multiline_discount_percentage'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: multiline_discount_percentage
+
+	/// Gross Amount
+	column 'gross_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: gross_amount
+
+	/// Total Discount Amount
+	column 'total_discount_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: total_discount_amount
+
+	/// Amount
+	column 'amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount
+
+	/// Amount Before Tax
+	column 'amount_before_tax'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount_before_tax
+
+	/// Tax Amount
+	column 'tax_amount'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: tax_amount
+
+	/// Amount Included Sales Tax
+	column 'amount_included_sales_tax'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount_included_sales_tax
+
+	/// Exchange Rate
+	column 'exchange_rate'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: exchange_rate
+
+	/// Sales Tax Group
+	column 'sales_tax_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sales_tax_group
+
+	/// Item Sales Tax Group
+	column 'item_sales_tax_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_sales_tax_group
+
+	/// Main Customer
+	column 'main_customer'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: main_customer
+
+	/// Target Customer Code
+	column 'target_customer_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: target_customer_code
+
+	/// Targe Customer
+	column 'targe_customer'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: targe_customer
+
+	/// Salesman Code
+	column 'salesman_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: salesman_code
+
+	/// Salesman Name
+	column 'salesman_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: salesman_name
+
+	/// A00_BusinessUnit
+	column 'a00_businessunit'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a00_businessunit
+
+	/// A04_Location
+	column 'a04_location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a04_location
+
+	/// A08_Division
+	column 'a08_division'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a08_division
+
+	/// A09_Species
+	column 'a09_species'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a09_species
+
+	/// Sales Pool
+	column 'sales_pool'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: sales_pool
+
+	/// Created by
+	column 'created_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: created_by
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'customer_account'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_account
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_ar02_sales_revenue_per_item_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ar02_sales_revenue_per_item_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"invoice_type", type text}, {"sales_order_number", type text}, {"vat_serial_number", type text}, {"vat_invoice_number", type text}, {"si_no", type text}, {"voucher_no", type text}, {"date", type date}, {"invoice_date", type date}, {"due_date", type date}, {"site", type text}, {"warehouse", type text}, {"warehouse_name", type text}, {"location", type text}, {"line_number", type text}, {"item_code", type text}, {"description", type text}, {"5class_group", type text}, {"cw_quantity", Int64.Type}, {"quantity", Int64.Type}, {"sales_price", Int64.Type}, {"price_include_sales_tax", type text}, {"currency", type text}, {"discount_amount", Int64.Type}, {"discount_percent", type number}, {"multiline_discount", type number}, {"multiline_discount_percentage", type number}, {"gross_amount", Int64.Type}, {"total_discount_amount", Int64.Type}, {"amount", Int64.Type}, {"amount_before_tax", Int64.Type}, {"tax_amount", type number}, {"amount_included_sales_tax", type number}, {"exchange_rate", Int64.Type}, {"sales_tax_group", type text}, {"item_sales_tax_group", type text}, {"main_customer", type text}, {"target_customer_code", type text}, {"targe_customer", type text}, {"salesman_code", type text}, {"salesman_name", type text}, {"a00_businessunit", type text}, {"a04_location", type text}, {"a08_division", type text}, {"a09_species", type text}, {"sales_pool", type number}, {"created_by", type text}, {"customer_account", type text}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

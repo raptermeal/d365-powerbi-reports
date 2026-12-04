@@ -1,0 +1,79 @@
+/// PC03 Formulas (엑셀 시트 R_PC03)
+table fact_pc03_formulas
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Formula ID
+	column 'formula_id'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: formula_id
+
+	/// Item Number
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// Quantity
+	column 'quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity
+
+	/// Approved By
+	column 'approved_by'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: approved_by
+
+	/// Name
+	column 'name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: name
+
+	/// Modified date and time
+	column 'modified_date_and_time'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: modified_date_and_time
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'customer_account'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_account
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_pc03_formulas = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_pc03_formulas"),
+					Typed = Table.TransformColumnTypes(Source, {{"site", type text}, {"warehouse", type text}, {"formula_id", type text}, {"item_number", type text}, {"quantity", Int64.Type}, {"approved_by", Int64.Type}, {"name", type text}, {"modified_date_and_time", type date}, {"customer_account", type text}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

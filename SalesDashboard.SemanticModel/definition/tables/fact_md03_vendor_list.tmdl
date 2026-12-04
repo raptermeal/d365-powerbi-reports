@@ -1,0 +1,221 @@
+/// MD03 Vendor List (엑셀 시트 R_MD03)
+table fact_md03_vendor_list
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Country/region
+	column 'country_region'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: country_region
+
+	/// Vendor Party Type
+	column 'vendor_party_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vendor_party_type
+
+	/// Vendor Account
+	column 'vendor_account'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor_account
+
+	/// Name
+	column 'name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: name
+
+	/// Group
+	column 'group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: group
+
+	/// Street
+	column 'street'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: street
+
+	/// Tax Exempt Number
+	column 'tax_exempt_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: tax_exempt_number
+
+	/// Terms of Payment
+	column 'terms_of_payment'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: terms_of_payment
+
+	/// Bank Account
+	column 'bank_account'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: bank_account
+
+	/// Bank name
+	column 'bank_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: bank_name
+
+	/// Bank account number
+	column 'bank_account_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: bank_account_number
+
+	/// SWIFT code
+	column 'swift_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: swift_code
+
+	/// IBAN
+	column 'iban'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: iban
+
+	/// Recipient name
+	column 'recipient_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: recipient_name
+
+	/// Routing number
+	column 'routing_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: routing_number
+
+	/// Bank code 1
+	column 'bank_code_1'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: bank_code_1
+
+	/// Primary Phone
+	column 'primary_phone'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: primary_phone
+
+	/// Primary Email
+	column 'primary_email'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: primary_email
+
+	/// Chain
+	column 'chain'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: chain
+
+	/// Currency
+	column 'currency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency
+
+	/// Master Contract Effective Date
+	column 'master_contract_effective_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: master_contract_effective_date
+
+	/// Master Contract No.
+	column 'master_contract_no'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: master_contract_no
+
+	/// Vendor hold
+	column 'vendor_hold'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vendor_hold
+
+	/// KREIsSync
+	column 'kreissync'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: kreissync
+
+	/// Create By
+	column 'create_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: create_by
+
+	/// Create Date
+	column 'create_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: create_date
+
+	/// Last Modify By
+	column 'last_modify_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: last_modify_by
+
+	/// Last Modify Date
+	column 'last_modify_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: last_modify_date
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+	partition fact_md03_vendor_list = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_md03_vendor_list"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"country_region", type text}, {"vendor_party_type", type text}, {"vendor_account", type text}, {"name", type text}, {"group", type text}, {"street", type text}, {"tax_exempt_number", type text}, {"terms_of_payment", type text}, {"bank_account", type text}, {"bank_name", type text}, {"bank_account_number", type text}, {"swift_code", type text}, {"iban", type text}, {"recipient_name", type text}, {"routing_number", type text}, {"bank_code_1", type text}, {"primary_phone", type text}, {"primary_email", type text}, {"chain", type text}, {"currency", type text}, {"master_contract_effective_date", type date}, {"master_contract_no", type text}, {"vendor_hold", type text}, {"kreissync", type text}, {"create_by", type text}, {"create_date", type date}, {"last_modify_by", type text}, {"last_modify_date", type date}, {"item_number", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

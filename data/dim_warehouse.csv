@@ -1,0 +1,15 @@
+warehouse,warehouse_name,site
+DBD0,Binh Dinh Plant WH0,DBD
+DBD1,Binh Dinh Plant WH1,DBD
+DHN0,Ha Nam Plant WH0,DHN
+DHN1,Ha Nam Plant WH1,DHN
+DLA0,Long An Plant WH0,DLA
+DLA1,Long An Plant WH1,DLA
+DTN0,Tay Ninh Plant WH0,DTN
+DTN1,Tay Ninh Plant WH1,DTN
+GGC0,Genetics Center WH0,GGC
+GGC1,Genetics Center WH1,GGC
+GCN0,Green Chicken Processing WH0,GCN
+GCN1,Green Chicken Processing WH1,GCN
+GVA0,Green Chicken Distribution WH0,GVA
+GVA1,Green Chicken Distribution WH1,GVA

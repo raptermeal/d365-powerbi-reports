@@ -1,0 +1,67 @@
+/// I03 표시 컬럼 선택 (필드 매개 변수)
+table cols_i03
+
+	column cols_i03
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_i03_order
+
+		relatedColumnDetails
+			groupByColumn: cols_i03_fields
+
+	column cols_i03_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_i03_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_i03_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_i03 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_i03_inventory_movement_report[legal] ), 0),
+				("Site", NAMEOF ( fact_i03_inventory_movement_report[site] ), 1),
+				("Warehouse", NAMEOF ( fact_i03_inventory_movement_report[warehouse] ), 2),
+				("Item Group", NAMEOF ( dim_item[item_group] ), 3),
+				("Item Number", NAMEOF ( fact_i03_inventory_movement_report[item_number] ), 4),
+				("Item Name", NAMEOF ( dim_item[item_name] ), 5),
+				("UOM", NAMEOF ( dim_item[unit] ), 6),
+				("Opening Balance", NAMEOF ( fact_i03_inventory_movement_report[opening_balance] ), 7),
+				("Production", NAMEOF ( fact_i03_inventory_movement_report[production] ), 8),
+				("Receiving", NAMEOF ( fact_i03_inventory_movement_report[receiving] ), 9),
+				("Sales Return", NAMEOF ( fact_i03_inventory_movement_report[sales_return] ), 10),
+				("Stock Transfer In", NAMEOF ( fact_i03_inventory_movement_report[stock_transfer_in] ), 11),
+				("Stock Adjustment In", NAMEOF ( fact_i03_inventory_movement_report[stock_adjustment_in] ), 12),
+				("Physical Stock Count Adjustment", NAMEOF ( fact_i03_inventory_movement_report[physical_stock_count_adjustment] ), 13),
+				("Inventory Movement In", NAMEOF ( fact_i03_inventory_movement_report[inventory_movement_in] ), 14),
+				("Reclassification In", NAMEOF ( fact_i03_inventory_movement_report[reclassification_in] ), 15),
+				("Co-product production In", NAMEOF ( fact_i03_inventory_movement_report[co_product_production_in] ), 16),
+				("Transfer In", NAMEOF ( fact_i03_inventory_movement_report[transfer_in] ), 17),
+				("Feed Sales", NAMEOF ( fact_i03_inventory_movement_report[feed_sales] ), 18),
+				("Consumption", NAMEOF ( fact_i03_inventory_movement_report[consumption] ), 19),
+				("Purchase Return", NAMEOF ( fact_i03_inventory_movement_report[purchase_return] ), 20),
+				("Stock Transfer Out", NAMEOF ( fact_i03_inventory_movement_report[stock_transfer_out] ), 21),
+				("Stock Adjustment Out", NAMEOF ( fact_i03_inventory_movement_report[stock_adjustment_out] ), 22),
+				("Physical Stock Count Adjustment Out", NAMEOF ( fact_i03_inventory_movement_report[physical_stock_count_adjustment_out] ), 23),
+				("Inventory Movement Out", NAMEOF ( fact_i03_inventory_movement_report[inventory_movement_out] ), 24),
+				("Reclassification Out", NAMEOF ( fact_i03_inventory_movement_report[reclassification_out] ), 25),
+				("Transfer Order Scrap", NAMEOF ( fact_i03_inventory_movement_report[transfer_order_scrap] ), 26),
+				("Co-product production Out", NAMEOF ( fact_i03_inventory_movement_report[co_product_production_out] ), 27),
+				("Transfer Out", NAMEOF ( fact_i03_inventory_movement_report[transfer_out] ), 28),
+				("Closing Balance", NAMEOF ( fact_i03_inventory_movement_report[closing_balance] ), 29)
+				}

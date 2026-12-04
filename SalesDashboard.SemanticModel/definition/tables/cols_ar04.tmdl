@@ -1,0 +1,65 @@
+/// AR04 표시 컬럼 선택 (필드 매개 변수)
+table cols_ar04
+
+	column cols_ar04
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_ar04_order
+
+		relatedColumnDetails
+			groupByColumn: cols_ar04_fields
+
+	column cols_ar04_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_ar04_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_ar04_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_ar04 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_ar04_invoice_report[legal] ), 0),
+				("Group", NAMEOF ( fact_ar04_invoice_report[group] ), 1),
+				("Customer ID", NAMEOF ( fact_ar04_invoice_report[customer_id] ), 2),
+				("Company", NAMEOF ( dim_customer[customer_name] ), 3),
+				("Invoice ID", NAMEOF ( fact_ar04_invoice_report[invoice_id] ), 4),
+				("Invoice Reference", NAMEOF ( fact_ar04_invoice_report[invoice_reference] ), 5),
+				("Invoice Date", NAMEOF ( fact_ar04_invoice_report[invoice_date] ), 6),
+				("Currency", NAMEOF ( fact_ar04_invoice_report[currency] ), 7),
+				("SiteID", NAMEOF ( fact_ar04_invoice_report[siteid] ), 8),
+				("Warehouse", NAMEOF ( fact_ar04_invoice_report[warehouse] ), 9),
+				("Location ID", NAMEOF ( fact_ar04_invoice_report[location_id] ), 10),
+				("SOR Number", NAMEOF ( fact_ar04_invoice_report[sor_number] ), 11),
+				("Truck Number", NAMEOF ( fact_ar04_invoice_report[truck_number] ), 12),
+				("Item ID", NAMEOF ( fact_ar04_invoice_report[item_id] ), 13),
+				("5 Class Group", NAMEOF ( fact_ar04_invoice_report[5_class_group] ), 14),
+				("5 Class Sub Group", NAMEOF ( fact_ar04_invoice_report[5_class_sub_group] ), 15),
+				("5 Class Kind", NAMEOF ( fact_ar04_invoice_report[5_class_kind] ), 16),
+				("5 Class Type", NAMEOF ( fact_ar04_invoice_report[5_class_type] ), 17),
+				("5 Class Ultra Group", NAMEOF ( fact_ar04_invoice_report[5_class_ultra_group] ), 18),
+				("Description", NAMEOF ( fact_ar04_invoice_report[description] ), 19),
+				("Price Unit", NAMEOF ( fact_ar04_invoice_report[price_unit] ), 20),
+				("Price", NAMEOF ( fact_ar04_invoice_report[price] ), 21),
+				("CN", NAMEOF ( fact_ar04_invoice_report[cn] ), 22),
+				("Qty", NAMEOF ( fact_ar04_invoice_report[qty] ), 23),
+				("Amount Gross", NAMEOF ( fact_ar04_invoice_report[amount_gross] ), 24),
+				("Amount CN", NAMEOF ( fact_ar04_invoice_report[amount_cn] ), 25),
+				("Amount Net", NAMEOF ( fact_ar04_invoice_report[amount_net] ), 26),
+				("Created By", NAMEOF ( fact_ar04_invoice_report[created_by] ), 27)
+				}

@@ -1,0 +1,201 @@
+/// AR04 Invoice Report (엑셀 시트 R_AR04)
+table fact_ar04_invoice_report
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Group
+	column 'group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: group
+
+	/// Customer ID
+	column 'customer_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	/// Invoice ID
+	column 'invoice_id'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_id
+
+	/// Invoice Reference
+	column 'invoice_reference'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_reference
+
+	/// Invoice Date
+	column 'invoice_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+	/// Currency
+	column 'currency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency
+
+	/// SiteID
+	column 'siteid'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: siteid
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Location ID
+	column 'location_id'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: location_id
+
+	/// SOR Number
+	column 'sor_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sor_number
+
+	/// Truck Number
+	column 'truck_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: truck_number
+
+	/// Item ID
+	column 'item_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_id
+
+	/// 5 Class Group
+	column '5_class_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5_class_group
+
+	/// 5 Class Sub Group
+	column '5_class_sub_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5_class_sub_group
+
+	/// 5 Class Kind
+	column '5_class_kind'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5_class_kind
+
+	/// 5 Class Type
+	column '5_class_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5_class_type
+
+	/// 5 Class Ultra Group
+	column '5_class_ultra_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5_class_ultra_group
+
+	/// Description
+	column 'description'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: description
+
+	/// Price Unit
+	column 'price_unit'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: price_unit
+
+	/// Price
+	column 'price'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: price
+
+	/// CN
+	column 'cn'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: cn
+
+	/// Qty
+	column 'qty'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: qty
+
+	/// Amount Gross
+	column 'amount_gross'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount_gross
+
+	/// Amount CN
+	column 'amount_cn'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: amount_cn
+
+	/// Amount Net
+	column 'amount_net'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount_net
+
+	/// Created By
+	column 'created_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: created_by
+	partition fact_ar04_invoice_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ar04_invoice_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"group", type text}, {"customer_id", type text}, {"invoice_id", type text}, {"invoice_reference", type text}, {"invoice_date", type date}, {"currency", type text}, {"siteid", type text}, {"warehouse", type text}, {"location_id", type text}, {"sor_number", type text}, {"truck_number", type text}, {"item_id", type text}, {"5_class_group", type text}, {"5_class_sub_group", type text}, {"5_class_kind", type text}, {"5_class_type", type text}, {"5_class_ultra_group", type text}, {"description", type text}, {"price_unit", Int64.Type}, {"price", Int64.Type}, {"cn", type text}, {"qty", Int64.Type}, {"amount_gross", Int64.Type}, {"amount_cn", type text}, {"amount_net", Int64.Type}, {"created_by", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

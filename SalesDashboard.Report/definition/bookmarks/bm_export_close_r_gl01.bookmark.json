@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Close export - GL01  Trial Balance",
+  "name": "bm_export_close_r_gl01",
+  "options": {
+    "targetVisualNames": [
+      "grp_export"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_gl01",
+    "sections": {
+      "r_gl01": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

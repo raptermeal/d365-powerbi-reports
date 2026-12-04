@@ -1,0 +1,62 @@
+/// MD05 표시 컬럼 선택 (필드 매개 변수)
+table cols_md05
+
+	column cols_md05
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_md05_order
+
+		relatedColumnDetails
+			groupByColumn: cols_md05_fields
+
+	column cols_md05_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_md05_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_md05_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_md05 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_md05_customer_sales_structure[legal] ), 0),
+				("Customer Code", NAMEOF ( fact_md05_customer_sales_structure[customer_code] ), 1),
+				("Search Name", NAMEOF ( dim_item[search_name] ), 2),
+				("Customer Name", NAMEOF ( dim_customer[customer_name] ), 3),
+				("Customer Type", NAMEOF ( fact_md05_customer_sales_structure[customer_type] ), 4),
+				("Business Sector", NAMEOF ( fact_md05_customer_sales_structure[business_sector] ), 5),
+				("Local Item Classification", NAMEOF ( fact_md05_customer_sales_structure[local_item_classification] ), 6),
+				("Representative Code", NAMEOF ( fact_md05_customer_sales_structure[representative_code] ), 7),
+				("Representative Name", NAMEOF ( fact_md05_customer_sales_structure[representative_name] ), 8),
+				("Junior Supervisor Code", NAMEOF ( fact_md05_customer_sales_structure[junior_supervisor_code] ), 9),
+				("Junior Supervisor Name", NAMEOF ( fact_md05_customer_sales_structure[junior_supervisor_name] ), 10),
+				("Supervisor Code", NAMEOF ( fact_md05_customer_sales_structure[supervisor_code] ), 11),
+				("Supervisor Name", NAMEOF ( fact_md05_customer_sales_structure[supervisor_name] ), 12),
+				("Junior Area Manager Code", NAMEOF ( fact_md05_customer_sales_structure[junior_area_manager_code] ), 13),
+				("Junior Area Manager Name", NAMEOF ( fact_md05_customer_sales_structure[junior_area_manager_name] ), 14),
+				("Area Manager Code", NAMEOF ( fact_md05_customer_sales_structure[area_manager_code] ), 15),
+				("Area Manager Name", NAMEOF ( fact_md05_customer_sales_structure[area_manager_name] ), 16),
+				("Junior Sales Manager Code", NAMEOF ( fact_md05_customer_sales_structure[junior_sales_manager_code] ), 17),
+				("Junior Sales Manager Name", NAMEOF ( fact_md05_customer_sales_structure[junior_sales_manager_name] ), 18),
+				("Sales Manager Code", NAMEOF ( fact_md05_customer_sales_structure[sales_manager_code] ), 19),
+				("Sales Manager Name", NAMEOF ( fact_md05_customer_sales_structure[sales_manager_name] ), 20),
+				("Senior Sales Manager Code", NAMEOF ( fact_md05_customer_sales_structure[senior_sales_manager_code] ), 21),
+				("Senior Sales Manager Name", NAMEOF ( fact_md05_customer_sales_structure[senior_sales_manager_name] ), 22),
+				("Commercial Director Code", NAMEOF ( fact_md05_customer_sales_structure[commercial_director_code] ), 23),
+				("Commercial Director Name", NAMEOF ( fact_md05_customer_sales_structure[commercial_director_name] ), 24)
+				}

@@ -1,0 +1,23 @@
+/// 공용 차원: dim_legal_entity
+table dim_legal_entity
+
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	column 'legal_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal_name
+
+	partition dim_legal_entity = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("dim_legal_entity"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"legal_name", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

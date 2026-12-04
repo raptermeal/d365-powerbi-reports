@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Open columns - I06  Inventory Movement Value (During data testing) Report",
+  "name": "bm_columns_open_r_i06",
+  "options": {
+    "targetVisualNames": [
+      "grp_columns"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_i06",
+    "sections": {
+      "r_i06": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_columns": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

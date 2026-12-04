@@ -1,0 +1,210 @@
+/// I01 Inventory Transactions (엑셀 시트 R_I01)
+table fact_i01_inventory_transactions
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Item Number
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Location
+	column 'location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: location
+
+	/// Physical Date
+	column 'physical_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: physical_date
+
+	/// Financial Date
+	column 'financial_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: financial_date
+
+	/// Number
+	column 'number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: number
+
+	/// Number Marking
+	column 'number_marking'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: number_marking
+
+	/// Number Return
+	column 'number_return'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: number_return
+
+	/// Customer or Vendor Reference
+	column 'customer_or_vendor_reference'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: customer_or_vendor_reference
+
+	/// Reference
+	column 'reference'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: reference
+
+	/// Status Receipt
+	column 'status_receipt'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: status_receipt
+
+	/// Status Issue
+	column 'status_issue'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: status_issue
+
+	/// Quantiy
+	column 'quantiy'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantiy
+
+	/// Cost Amount
+	column 'cost_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: cost_amount
+
+	/// Physical Cost Amount
+	column 'physical_cost_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: physical_cost_amount
+
+	/// Financial Cost Amount
+	column 'financial_cost_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: financial_cost_amount
+
+	/// Adjustment
+	column 'adjustment'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: adjustment
+
+	/// Truck Number
+	column 'truck_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: truck_number
+
+	/// Financial Voucher
+	column 'financial_voucher'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: financial_voucher
+
+	/// Invoice Number
+	column 'invoice_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_number
+
+	/// Packing Slip
+	column 'packing_slip'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: packing_slip
+
+	/// Lot ID
+	column 'lot_id'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: lot_id
+
+	/// Batch Number
+	column 'batch_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: batch_number
+
+	/// Nomor Polisi / Car Police Number
+	column 'nomor_polisi_car_police_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: nomor_polisi_car_police_number
+
+	/// SO Notes
+	column 'so_notes'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: so_notes
+
+	/// Driver's Phone Number
+	column 'driver_s_phone_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: driver_s_phone_number
+	partition fact_i01_inventory_transactions = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_i01_inventory_transactions"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"item_number", type text}, {"site", type text}, {"warehouse", type text}, {"location", type text}, {"physical_date", type date}, {"financial_date", type date}, {"number", type text}, {"number_marking", type text}, {"number_return", type text}, {"customer_or_vendor_reference", type text}, {"reference", type text}, {"status_receipt", type text}, {"status_issue", type text}, {"quantiy", Int64.Type}, {"cost_amount", Int64.Type}, {"physical_cost_amount", Int64.Type}, {"financial_cost_amount", Int64.Type}, {"adjustment", type number}, {"truck_number", type text}, {"financial_voucher", type text}, {"invoice_number", type text}, {"packing_slip", type text}, {"lot_id", type text}, {"batch_number", type text}, {"nomor_polisi_car_police_number", type text}, {"so_notes", type text}, {"driver_s_phone_number", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

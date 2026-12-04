@@ -1,0 +1,563 @@
+/// AP04 PO to payment retail report (엑셀 시트 R_AP04)
+table fact_ap04_po_to_payment_retail_report
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Pag Number
+	column 'pag_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: pag_number
+
+	/// Pag Created Date
+	column 'pag_created_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: pag_created_date
+
+	/// Vendor Code
+	column 'vendor_code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor_code
+
+	/// Item Code
+	column 'item_code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_code
+
+	/// Pag Qty
+	column 'pag_qty'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: pag_qty
+
+	/// Unit Price
+	column 'unit_price'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: unit_price
+
+	/// Total Amount
+	column 'total_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: total_amount
+
+	/// Delivery Address Street
+	column 'delivery_address_street'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: delivery_address_street
+
+	/// Pag Status
+	column 'pag_status'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: pag_status
+
+	/// Pag Approved Date
+	column 'pag_approved_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: pag_approved_date
+
+	/// Pag Approved User
+	column 'pag_approved_user'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: pag_approved_user
+
+	/// Pag Created By
+	column 'pag_created_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: pag_created_by
+
+	/// PO Number
+	column 'po_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: po_number
+
+	/// PO Created Date
+	column 'po_created_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: po_created_date
+
+	/// PO Delivery Date
+	column 'po_delivery_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: po_delivery_date
+
+	/// Vendor Account
+	column 'vendor_account'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vendor_account
+
+	/// Item Number
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_number
+
+	/// Uom
+	column 'uom_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: uom_2
+
+	/// Currency
+	column 'currency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency
+
+	/// Exchange Rate
+	column 'exchange_rate'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: exchange_rate
+
+	/// Quantity
+	column 'quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity
+
+	/// PO Unit Price
+	column 'po_unit_price'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: po_unit_price
+
+	/// Total PO Amount
+	column 'total_po_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: total_po_amount
+
+	/// PO Status
+	column 'po_status'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: po_status
+
+	/// Approval Status
+	column 'approval_status'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: approval_status
+
+	/// Received Quantity
+	column 'received_quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: received_quantity
+
+	/// Total Received Amount
+	column 'total_received_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: total_received_amount
+
+	/// Remainning PO Quantity
+	column 'remainning_po_quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: remainning_po_quantity
+
+	/// Remainning PO Amount
+	column 'remainning_po_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: remainning_po_amount
+
+	/// PO Created By User
+	column 'po_created_by_user'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: po_created_by_user
+
+	/// PO Approved Date
+	column 'po_approved_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: po_approved_date
+
+	/// PO Approved User
+	column 'po_approved_user'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: po_approved_user
+
+	/// Incoterm
+	column 'incoterm'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: incoterm
+
+	/// Pool
+	column 'pool'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: pool
+
+	/// Reference Number
+	column 'reference_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: reference_number
+
+	/// Product Receipt Number
+	column 'product_receipt_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: product_receipt_number
+
+	/// Product Receipt Date
+	column 'product_receipt_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: product_receipt_date
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Location
+	column 'location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: location
+
+	/// Vendor Code
+	column 'vendor_code_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vendor_code_2
+
+	/// Item Number
+	column 'item_number_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_number_2
+
+	/// Truck Plate Number
+	column 'truck_plate_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: truck_plate_number
+
+	/// Item Name
+	column 'item_name_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_name_2
+
+	/// Quantity
+	column 'quantity_2'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity_2
+
+	/// POR Created Date
+	column 'por_created_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: por_created_date
+
+	/// POR Created By User
+	column 'por_created_by_user'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: por_created_by_user
+
+	/// Invoice Number
+	column 'invoice_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_number
+
+	/// Invoice Voucher
+	column 'invoice_voucher'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_voucher
+
+	/// Ovs Request ID
+	column 'ovs_request_id'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: ovs_request_id
+
+	/// Date
+	column 'date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: date
+
+	/// Invoice Date
+	column 'invoice_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_date
+
+	/// Payment Voucher
+	column 'payment_voucher'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: payment_voucher
+
+	/// Paid Date
+	column 'paid_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: paid_date
+
+	/// Item Number
+	column 'item_number_3'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_number_3
+
+	/// Item Name
+	column 'item_name_3'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_name_3
+
+	/// Currency
+	column 'currency_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency_2
+
+	/// Exchange Rate
+	column 'exchange_rate_2'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: exchange_rate_2
+
+	/// Quantity
+	column 'quantity_3'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity_3
+
+	/// %VAT Rate
+	column 'vat_rate'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vat_rate
+
+	/// Invoice Unit Price
+	column 'invoice_unit_price'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoice_unit_price
+
+	/// Net Amount
+	column 'net_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: net_amount
+
+	/// Net Amount MST
+	column 'net_amount_mst'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: net_amount_mst
+
+	/// Invoice Amount
+	column 'invoice_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: invoice_amount
+
+	/// Invoice Amount MST
+	column 'invoice_amount_mst'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: invoice_amount_mst
+
+	/// VT Number
+	column 'vt_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vt_number
+
+	/// VT Date
+	column 'vt_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vt_date
+
+	/// Truck Plate Number
+	column 'truck_plate_number_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: truck_plate_number_2
+
+	/// Vendor Code
+	column 'vendor_code_3'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vendor_code_3
+
+	/// Item Code
+	column 'item_code_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_code_2
+
+	/// Packing Form
+	column 'packing_form'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: packing_form
+
+	/// Net Weight
+	column 'net_weight'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: net_weight
+
+	/// Due Date
+	column 'due_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: due_date
+
+	/// Terms Of Payment
+	column 'terms_of_payment'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: terms_of_payment
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+	partition fact_ap04_po_to_payment_retail_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ap04_po_to_payment_retail_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"pag_number", type text}, {"pag_created_date", type date}, {"vendor_code", type text}, {"item_code", type text}, {"pag_qty", Int64.Type}, {"unit_price", Int64.Type}, {"total_amount", Int64.Type}, {"delivery_address_street", type text}, {"pag_status", type text}, {"pag_approved_date", type date}, {"pag_approved_user", type text}, {"pag_created_by", type text}, {"po_number", type text}, {"po_created_date", type date}, {"po_delivery_date", type date}, {"vendor_account", type text}, {"item_number", type text}, {"uom_2", type text}, {"currency", type text}, {"exchange_rate", type number}, {"quantity", Int64.Type}, {"po_unit_price", type number}, {"total_po_amount", Int64.Type}, {"po_status", type text}, {"approval_status", type text}, {"received_quantity", Int64.Type}, {"total_received_amount", Int64.Type}, {"remainning_po_quantity", Int64.Type}, {"remainning_po_amount", Int64.Type}, {"po_created_by_user", type text}, {"po_approved_date", type date}, {"po_approved_user", type text}, {"incoterm", type text}, {"pool", type text}, {"reference_number", type text}, {"product_receipt_number", type text}, {"product_receipt_date", type date}, {"site", type text}, {"location", type text}, {"vendor_code_2", type text}, {"item_number_2", type text}, {"truck_plate_number", type text}, {"item_name_2", type text}, {"quantity_2", Int64.Type}, {"por_created_date", type date}, {"por_created_by_user", type text}, {"invoice_number", type text}, {"invoice_voucher", type text}, {"ovs_request_id", type text}, {"date", type date}, {"invoice_date", type date}, {"payment_voucher", type text}, {"paid_date", type date}, {"item_number_3", type text}, {"item_name_3", type text}, {"currency_2", type text}, {"exchange_rate_2", type number}, {"quantity_3", Int64.Type}, {"vat_rate", type number}, {"invoice_unit_price", type text}, {"net_amount", Int64.Type}, {"net_amount_mst", Int64.Type}, {"invoice_amount", Int64.Type}, {"invoice_amount_mst", Int64.Type}, {"vt_number", type text}, {"vt_date", type date}, {"truck_plate_number_2", type text}, {"vendor_code_3", type text}, {"item_code_2", type text}, {"packing_form", type text}, {"net_weight", Int64.Type}, {"due_date", type date}, {"terms_of_payment", type text}, {"warehouse", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

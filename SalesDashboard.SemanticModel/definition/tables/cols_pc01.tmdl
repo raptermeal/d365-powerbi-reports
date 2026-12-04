@@ -1,0 +1,52 @@
+/// PC01 표시 컬럼 선택 (필드 매개 변수)
+table cols_pc01
+
+	column cols_pc01
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_pc01_order
+
+		relatedColumnDetails
+			groupByColumn: cols_pc01_fields
+
+	column cols_pc01_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_pc01_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_pc01_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_pc01 = calculated
+		mode: import
+		source =
+				{
+				("Journal", NAMEOF ( fact_pc01_bom_journal[journal] ), 0),
+				("Name", NAMEOF ( fact_pc01_bom_journal[name] ), 1),
+				("Description", NAMEOF ( fact_pc01_bom_journal[description] ), 2),
+				("Date", NAMEOF ( fact_pc01_bom_journal[date] ), 3),
+				("Created By", NAMEOF ( fact_pc01_bom_journal[created_by] ), 4),
+				("Posted", NAMEOF ( fact_pc01_bom_journal[posted] ), 5),
+				("Item Number", NAMEOF ( fact_pc01_bom_journal[item_number] ), 6),
+				("Product Name", NAMEOF ( dim_item[product_name] ), 7),
+				("Quantity", NAMEOF ( fact_pc01_bom_journal[quantity] ), 8),
+				("Cost Price", NAMEOF ( fact_pc01_bom_journal[cost_price] ), 9),
+				("Cost Amount", NAMEOF ( fact_pc01_bom_journal[cost_amount] ), 10),
+				("Site", NAMEOF ( fact_pc01_bom_journal[site] ), 11),
+				("Warehouse", NAMEOF ( fact_pc01_bom_journal[warehouse] ), 12),
+				("Location", NAMEOF ( fact_pc01_bom_journal[location] ), 13),
+				("Batch Number", NAMEOF ( fact_pc01_bom_journal[batch_number] ), 14)
+				}

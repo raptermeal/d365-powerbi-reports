@@ -1,0 +1,221 @@
+/// AR11 Price list report (엑셀 시트 R_AR11)
+table fact_ar11_price_list_report
+
+	/// Relation
+	column 'relation'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: relation
+
+	/// Currency
+	column 'currency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency
+
+	/// Party code type
+	column 'party_code_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: party_code_type
+
+	/// Account selection
+	column 'account_selection'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: account_selection
+
+	/// Account name
+	column 'account_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: account_name
+
+	/// Product code type
+	column 'product_code_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: product_code_type
+
+	/// Item
+	column 'item'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// From date
+	column 'from_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: from_date
+
+	/// To date
+	column 'to_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: to_date
+
+	/// From
+	column 'from'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: from
+
+	/// To
+	column 'to'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: to
+
+	/// Amount in transaction currency
+	column 'amount_in_transaction_currency'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount_in_transaction_currency
+
+	/// Price 1
+	column 'price_1'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: price_1
+
+	/// Price 2
+	column 'price_2'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: price_2
+
+	/// Price unit
+	column 'price_unit'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: price_unit
+
+	/// Discount percentage 1
+	column 'discount_percentage_1'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: discount_percentage_1
+
+	/// Fixed amount
+	column 'fixed_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: fixed_amount
+
+	/// Find next
+	column 'find_next'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: find_next
+
+	/// 5Class group
+	column '5class_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_group
+
+	/// 5Class Kind
+	column '5class_kind'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_kind
+
+	/// 5Class Sub Group
+	column '5class_sub_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_sub_group
+
+	/// 5Class Type
+	column '5class_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_type
+
+	/// 5Class Ultra Group
+	column '5class_ultra_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: 5class_ultra_group
+
+	/// Journal
+	column 'journal'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: journal
+
+	/// Line
+	column 'line'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: line
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_ar11_price_list_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ar11_price_list_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"relation", type text}, {"currency", type text}, {"party_code_type", type text}, {"account_selection", type text}, {"account_name", type text}, {"product_code_type", type text}, {"item", type text}, {"site", type text}, {"warehouse", type text}, {"from_date", type date}, {"to_date", type date}, {"from", type number}, {"to", type number}, {"amount_in_transaction_currency", Int64.Type}, {"price_1", Int64.Type}, {"price_2", Int64.Type}, {"price_unit", Int64.Type}, {"discount_percentage_1", type number}, {"fixed_amount", Int64.Type}, {"find_next", type text}, {"5class_group", type text}, {"5class_kind", type text}, {"5class_sub_group", type text}, {"5class_type", type text}, {"5class_ultra_group", type text}, {"journal", type text}, {"line", Int64.Type}, {"item_number", type text}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

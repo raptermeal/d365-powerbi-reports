@@ -1,0 +1,73 @@
+/// AP02 표시 컬럼 선택 (필드 매개 변수)
+table cols_ap02
+
+	column cols_ap02
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_ap02_order
+
+		relatedColumnDetails
+			groupByColumn: cols_ap02_fields
+
+	column cols_ap02_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_ap02_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_ap02_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_ap02 = calculated
+		mode: import
+		source =
+				{
+				("Site", NAMEOF ( fact_ap02_po_list[site] ), 0),
+				("Issue Date", NAMEOF ( fact_ap02_po_list[issue_date] ), 1),
+				("Validity Date", NAMEOF ( fact_ap02_po_list[validity_date] ), 2),
+				("PAG Number", NAMEOF ( fact_ap02_po_list[pag_number] ), 3),
+				("Order", NAMEOF ( fact_ap02_po_list[order] ), 4),
+				("Status", NAMEOF ( fact_ap02_po_list[status] ), 5),
+				("Supplier Code", NAMEOF ( fact_ap02_po_list[supplier_code] ), 6),
+				("Supplier Name", NAMEOF ( fact_ap02_po_list[supplier_name] ), 7),
+				("Code", NAMEOF ( fact_ap02_po_list[code] ), 8),
+				("Name", NAMEOF ( fact_ap02_po_list[name] ), 9),
+				("Line Status", NAMEOF ( fact_ap02_po_list[line_status] ), 10),
+				("Unit", NAMEOF ( dim_item[unit] ), 11),
+				("Ordered Qty", NAMEOF ( fact_ap02_po_list[ordered_qty] ), 12),
+				("Regular Price", NAMEOF ( fact_ap02_po_list[regular_price] ), 13),
+				("Agreed Price", NAMEOF ( fact_ap02_po_list[agreed_price] ), 14),
+				("Net Value", NAMEOF ( fact_ap02_po_list[net_value] ), 15),
+				("Value Include VAT", NAMEOF ( fact_ap02_po_list[value_include_vat] ), 16),
+				("Variation", NAMEOF ( fact_ap02_po_list[variation] ), 17),
+				("Ordered Qty(incl.Variation)", NAMEOF ( fact_ap02_po_list[ordered_qty_incl_variation] ), 18),
+				("Quantity Execute", NAMEOF ( fact_ap02_po_list[quantity_execute] ), 19),
+				("Difference", NAMEOF ( fact_ap02_po_list[difference] ), 20),
+				("Sales Tax Group", NAMEOF ( fact_ap02_po_list[sales_tax_group] ), 21),
+				("Item Sales Tax Group", NAMEOF ( fact_ap02_po_list[item_sales_tax_group] ), 22),
+				("Currency", NAMEOF ( fact_ap02_po_list[currency] ), 23),
+				("PO Type", NAMEOF ( fact_ap02_po_list[po_type] ), 24),
+				("Due Date", NAMEOF ( fact_ap02_po_list[due_date] ), 25),
+				("Terms of payment", NAMEOF ( fact_ap02_po_list[terms_of_payment] ), 26),
+				("Incoterm", NAMEOF ( fact_ap02_po_list[incoterm] ), 27),
+				("Warehouse", NAMEOF ( fact_ap02_po_list[warehouse] ), 28),
+				("A01 CostCategory", NAMEOF ( fact_ap02_po_list[a01_costcategory] ), 29),
+				("A03 Department", NAMEOF ( fact_ap02_po_list[a03_department] ), 30),
+				("A04 Location", NAMEOF ( fact_ap02_po_list[a04_location] ), 31),
+				("Note", NAMEOF ( fact_ap02_po_list[note] ), 32),
+				("PO Notes", NAMEOF ( fact_ap02_po_list[po_notes] ), 33),
+				("Created By", NAMEOF ( fact_ap02_po_list[created_by] ), 34),
+				("Created Datetime", NAMEOF ( fact_ap02_po_list[created_datetime] ), 35)
+				}

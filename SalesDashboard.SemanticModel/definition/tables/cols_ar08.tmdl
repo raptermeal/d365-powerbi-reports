@@ -1,0 +1,58 @@
+/// AR08 표시 컬럼 선택 (필드 매개 변수)
+table cols_ar08
+
+	column cols_ar08
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_ar08_order
+
+		relatedColumnDetails
+			groupByColumn: cols_ar08_fields
+
+	column cols_ar08_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_ar08_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_ar08_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_ar08 = calculated
+		mode: import
+		source =
+				{
+				("Factory Code", NAMEOF ( fact_ar08_sales_volume_silo_report[factory_code] ), 0),
+				("Sales Manager Code", NAMEOF ( fact_ar08_sales_volume_silo_report[sales_manager_code] ), 1),
+				("Class Group", NAMEOF ( fact_ar08_sales_volume_silo_report[class_group] ), 2),
+				("Class Subgroup", NAMEOF ( fact_ar08_sales_volume_silo_report[class_subgroup] ), 3),
+				("Customer Code", NAMEOF ( fact_ar08_sales_volume_silo_report[customer_code] ), 4),
+				("Customer Name", NAMEOF ( dim_customer[customer_name] ), 5),
+				("Customer Gidnumer", NAMEOF ( fact_ar08_sales_volume_silo_report[customer_gidnumer] ), 6),
+				("Customer Type", NAMEOF ( fact_ar08_sales_volume_silo_report[customer_type] ), 7),
+				("Product Code", NAMEOF ( fact_ar08_sales_volume_silo_report[product_code] ), 8),
+				("Quantity", NAMEOF ( fact_ar08_sales_volume_silo_report[quantity] ), 9),
+				("CI Number", NAMEOF ( fact_ar08_sales_volume_silo_report[ci_number] ), 10),
+				("SOR Number", NAMEOF ( fact_ar08_sales_volume_silo_report[sor_number] ), 11),
+				("Vehicle Ticket Document", NAMEOF ( fact_ar08_sales_volume_silo_report[vehicle_ticket_document] ), 12),
+				("Plate Number", NAMEOF ( fact_ar08_sales_volume_silo_report[plate_number] ), 13),
+				("Sale Date", NAMEOF ( fact_ar08_sales_volume_silo_report[sale_date] ), 14),
+				("Sales Date Month", NAMEOF ( fact_ar08_sales_volume_silo_report[sales_date_month] ), 15),
+				("Warehouse Code", NAMEOF ( fact_ar08_sales_volume_silo_report[warehouse_code] ), 16),
+				("Class Type", NAMEOF ( fact_ar08_sales_volume_silo_report[class_type] ), 17),
+				("Packaging Type", NAMEOF ( fact_ar08_sales_volume_silo_report[packaging_type] ), 18),
+				("Car In/Out", NAMEOF ( fact_ar08_sales_volume_silo_report[car_in_out] ), 19),
+				("SI", NAMEOF ( fact_ar08_sales_volume_silo_report[si] ), 20)
+				}

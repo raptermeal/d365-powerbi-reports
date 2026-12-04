@@ -1,0 +1,73 @@
+customer_account,address_description,district_name,location_role,address_street,item_number,legal
+FO000100,Aashriya Super Market,District Name 006,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,RM0028,dgd
+FO000111,Atul Mangotra,District Name 001,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,RM0021,dhv
+FO000118,Atul Mangotra,District Name 003,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,RM0027,dhv
+FO000108,Aashriya Super Market,District Name 007,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,FG0002,gcn
+FO000111,Agro Tech,District Name 010,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,FG0006,gcn
+FO000119,Aashriya Super Market,District Name 004,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,FG0009,dhv
+FO000106,A Z Enterprises,District Name 004,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,MED0039,dbd
+FO000103,A Z Enterprises,District Name 005,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,MED0040,gcn
+FO000105,Agro Tech,District Name 008,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,RM0030,dgd
+FO000109,Agro Tech,District Name 011,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,FG0004,gcn
+FO000112,Atul Mangotra,District Name 006,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,FG0017,gcn
+FO000114,Aashriya Super Market,District Name 012,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,RM0023,gcn
+FO000116,Atul Mangotra,District Name 009,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,RM0029,gcn
+FO000100,Agro Tech,District Name 012,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,PKG0035,gcn
+FO000105,Aashriya Super Market,District Name 006,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,FG0013,dgd
+FO000105,A Z Enterprises,District Name 010,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,FG0011,dhv
+FO000112,Aashriya Super Market,District Name 006,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,FG0002,gcn
+FO000109,Atul Mangotra,District Name 002,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,MED0040,dhv
+FO000108,Aashriya Super Market,District Name 001,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,RM0030,gcn
+FO000112,A Z Enterprises,District Name 011,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,FG0013,dgd
+FO000101,Agro Tech,District Name 006,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,RM0025,dhv
+FO000108,Aashriya Super Market,District Name 006,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,FG0009,dhv
+FO000108,Agro Tech,District Name 008,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,RM0030,gcn
+FO000104,Aashriya Super Market,District Name 009,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,FG0012,dhv
+FO000105,Atul Mangotra,District Name 003,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,FG0010,dgd
+FO000100,Aashriya Super Market,District Name 006,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,PKG0031,gcn
+FO000117,Agro Tech,District Name 005,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,RM0027,dhv
+FO000119,Aashriya Super Market,District Name 002,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,RM0026,dgd
+FO000106,Aashriya Super Market,District Name 009,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,RM0030,dhv
+FO000114,A Z Enterprises,District Name 009,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,RM0019,gcn
+FO000105,Atul Mangotra,District Name 005,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,FG0008,dgd
+FO000112,Agro Tech,District Name 008,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,FG0003,gcn
+FO000115,Aashriya Super Market,District Name 010,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,PKG0031,gcn
+FO000119,Aashriya Super Market,District Name 012,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,FG0005,dbd
+FO000114,A Z Enterprises,District Name 007,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,FG0006,dhv
+FO000109,Agro Tech,District Name 009,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,FG0009,dgd
+FO000101,Atul Mangotra,District Name 007,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,PKG0032,gcn
+FO000111,Atul Mangotra,District Name 003,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,FG0016,gcn
+FO000105,Agro Tech,District Name 006,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,FG0014,dhv
+FO000101,Agro Tech,District Name 005,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,FG0011,gcn
+FO000115,Aashriya Super Market,District Name 011,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,RM0030,gcn
+FO000101,Agro Tech,District Name 005,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,RM0025,dhv
+FO000109,Agro Tech,District Name 010,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,FG0016,dgd
+FO000104,Agro Tech,District Name 005,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,FG0001,gcn
+FO000107,Agro Tech,District Name 008,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,FG0012,gcn
+FO000107,Agro Tech,District Name 011,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,RM0028,dgd
+FO000100,Atul Mangotra,District Name 012,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,PKG0032,dhv
+FO000108,A Z Enterprises,District Name 010,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,RM0025,gcn
+FO000103,A Z Enterprises,District Name 009,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,FG0011,dhv
+FO000101,A Z Enterprises,District Name 008,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,MED0038,dhv
+FO000114,Atul Mangotra,District Name 006,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,FG0017,dhv
+FO000118,Aashriya Super Market,District Name 012,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,PKG0034,gcn
+FO000109,A Z Enterprises,District Name 011,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,FG0017,gcn
+FO000105,Aashriya Super Market,District Name 012,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,MED0040,dhv
+FO000104,A Z Enterprises,District Name 009,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,FG0014,gcn
+FO000109,A Z Enterprises,District Name 012,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,RM0023,dbd
+FO000102,Aashriya Super Market,District Name 003,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,FG0002,dhv
+FO000100,A Z Enterprises,District Name 003,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,RM0023,dhv
+FO000104,Atul Mangotra,District Name 002,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,RM0023,dgd
+FO000109,A Z Enterprises,District Name 005,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,MED0037,gcn
+FO000118,Atul Mangotra,District Name 008,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,RM0025,dhv
+FO000114,Aashriya Super Market,District Name 007,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,MED0037,gcn
+FO000106,Agro Tech,District Name 010,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,RM0021,dhv
+FO000119,A Z Enterprises,District Name 001,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,MED0037,gcn
+FO000102,Atul Mangotra,District Name 004,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,FG0007,gcn
+FO000107,A Z Enterprises,District Name 006,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,FG0015,dhv
+FO000102,Aashriya Super Market,District Name 004,Business,LinkroadNaidkhaiNearmasjidsharifManzporaSadatpora(Naidkhai)Bandipore Jammu&Kashmir-193501,PKG0031,gcn
+FO000101,Agro Tech,District Name 001,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,PKG0031,dhv
+FO000110,Atul Mangotra,District Name 012,Business,Akalpur Lower Muthi Jammu Jammu Jammu And Kashmir 181205,RM0025,dbd
+FO000117,Aashriya Super Market,District Name 009,Business,Ward No 68 Ward No 68 Opp. Om Hospital Lower Jallo Chak Jammu Jammu Jammu And Kashmir 181133,FG0012,dhv
+FO000119,A Z Enterprises,District Name 003,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,MED0038,dhv
+FO000118,Agro Tech,District Name 007,Business,04 Srinagar Brenwar Road Madbal Chadoora Qumer Pora Marbal Budgam Jammu And Kashmir 191113,FG0002,gcn

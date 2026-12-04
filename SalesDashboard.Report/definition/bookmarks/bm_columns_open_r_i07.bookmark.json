@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Open columns - I07  ASC Material Tracking Report",
+  "name": "bm_columns_open_r_i07",
+  "options": {
+    "targetVisualNames": [
+      "grp_columns"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_i07",
+    "sections": {
+      "r_i07": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_columns": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

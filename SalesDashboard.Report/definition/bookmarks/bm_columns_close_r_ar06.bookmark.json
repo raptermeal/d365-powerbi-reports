@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Close columns - AR06  Customer Aging Report",
+  "name": "bm_columns_close_r_ar06",
+  "options": {
+    "targetVisualNames": [
+      "grp_columns"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_ar06",
+    "sections": {
+      "r_ar06": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_columns": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

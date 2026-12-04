@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Open export - AP04  PO to payment retail report",
+  "name": "bm_export_open_r_ap04",
+  "options": {
+    "targetVisualNames": [
+      "grp_export"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_ap04",
+    "sections": {
+      "r_ap04": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_export": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

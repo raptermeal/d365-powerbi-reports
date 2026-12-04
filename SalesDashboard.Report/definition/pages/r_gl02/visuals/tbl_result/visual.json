@@ -1,0 +1,1516 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tbl_result",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 7000,
+    "width": 1240,
+    "height": 604,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "journal_number"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.journal_number",
+              "nativeQueryRef": "journal_number",
+              "displayName": "Journal Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "voucher"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.voucher",
+              "nativeQueryRef": "voucher",
+              "displayName": "Voucher"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.date",
+              "nativeQueryRef": "date",
+              "displayName": "Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "ledger_account"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.ledger_account",
+              "nativeQueryRef": "ledger_account",
+              "displayName": "Ledger Account"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "account_name"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.account_name",
+              "nativeQueryRef": "account_name",
+              "displayName": "Account Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "description"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.description",
+              "nativeQueryRef": "description",
+              "displayName": "Description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "currency"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.currency",
+              "nativeQueryRef": "currency",
+              "displayName": "Currency"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "amount_in_transaction_currency"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.amount_in_transaction_currency",
+              "nativeQueryRef": "amount_in_transaction_currency",
+              "displayName": "Amount In Transaction Currency"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "amount"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.amount",
+              "nativeQueryRef": "amount",
+              "displayName": "Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "amount_in_reporting_currency"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.amount_in_reporting_currency",
+              "nativeQueryRef": "amount_in_reporting_currency",
+              "displayName": "Amount In Reporting Currency"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "posting_type"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.posting_type",
+              "nativeQueryRef": "posting_type",
+              "displayName": "Posting Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "posting_layer"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.posting_layer",
+              "nativeQueryRef": "posting_layer",
+              "displayName": "Posting Layer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "vendor_account"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.vendor_account",
+              "nativeQueryRef": "vendor_account",
+              "displayName": "Vendor Account"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_vendor"
+                    }
+                  },
+                  "Property": "vendor_name"
+                }
+              },
+              "queryRef": "dim_vendor.vendor_name",
+              "nativeQueryRef": "vendor_name",
+              "displayName": "Vendor Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "customer_account"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.customer_account",
+              "nativeQueryRef": "customer_account",
+              "displayName": "Customer Account"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_customer"
+                    }
+                  },
+                  "Property": "customer_name"
+                }
+              },
+              "queryRef": "dim_customer.customer_name",
+              "nativeQueryRef": "customer_name",
+              "displayName": "Customer Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "vas_description"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.vas_description",
+              "nativeQueryRef": "vas_description",
+              "displayName": "VAS Description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "po_so_number"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.po_so_number",
+              "nativeQueryRef": "po_so_number",
+              "displayName": "PO/SO Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "pag"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.pag",
+              "nativeQueryRef": "pag",
+              "displayName": "PAG"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "request_id"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.request_id",
+              "nativeQueryRef": "request_id",
+              "displayName": "Request ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "crediting"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.crediting",
+              "nativeQueryRef": "crediting",
+              "displayName": "Crediting"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "created_by"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.created_by",
+              "nativeQueryRef": "created_by",
+              "displayName": "Created By"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "created_date_and_time"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.created_date_and_time",
+              "nativeQueryRef": "created_date_and_time",
+              "displayName": "Created Date and Time"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "main_account"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.main_account",
+              "nativeQueryRef": "main_account",
+              "displayName": "Main Account"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a00_businessunit"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a00_businessunit",
+              "nativeQueryRef": "a00_businessunit",
+              "displayName": "A00_BusinessUnit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a01_costcategory"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a01_costcategory",
+              "nativeQueryRef": "a01_costcategory",
+              "displayName": "A01_CostCategory"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a02_departmentgroup"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a02_departmentgroup",
+              "nativeQueryRef": "a02_departmentgroup",
+              "displayName": "A02_DepartmentGroup"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a03_department"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a03_department",
+              "nativeQueryRef": "a03_department",
+              "displayName": "A03_Department"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a04_location"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a04_location",
+              "nativeQueryRef": "a04_location",
+              "displayName": "A04_Location"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a05_employee"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a05_employee",
+              "nativeQueryRef": "a05_employee",
+              "displayName": "A05_Employee"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a06_cashflow"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a06_cashflow",
+              "nativeQueryRef": "a06_cashflow",
+              "displayName": "A06_CashFlow"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a07_plant"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a07_plant",
+              "nativeQueryRef": "a07_plant",
+              "displayName": "A07_Plant"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a08_division"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a08_division",
+              "nativeQueryRef": "a08_division",
+              "displayName": "A08_Division"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a09_species"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a09_species",
+              "nativeQueryRef": "a09_species",
+              "displayName": "A09_Species"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a10_bankaccount"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a10_bankaccount",
+              "nativeQueryRef": "a10_bankaccount",
+              "displayName": "A10_BankAccount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a11_project"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a11_project",
+              "nativeQueryRef": "a11_project",
+              "displayName": "A11_Project"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a12_customer"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a12_customer",
+              "nativeQueryRef": "a12_customer",
+              "displayName": "A12_Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "a13_costcenter"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.a13_costcenter",
+              "nativeQueryRef": "a13_costcenter",
+              "displayName": "A13_CostCenter"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_gl02_voucher_transactions"
+                    }
+                  },
+                  "Property": "dataareaid"
+                }
+              },
+              "queryRef": "fact_gl02_voucher_transactions.dataareaid",
+              "nativeQueryRef": "dataareaid",
+              "displayName": "DataareaID"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cols_gl02"
+                    }
+                  },
+                  "Property": "cols_gl02"
+                }
+              },
+              "index": 0,
+              "length": 39
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.date"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.journal_number"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.voucher"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.main_account"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a00_businessunit"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a01_costcategory"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFF4E0'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.journal_number"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "144D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.voucher"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "256D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.ledger_account"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.account_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.description"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.currency"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "166D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.amount_in_transaction_currency"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.amount"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "151D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.amount_in_reporting_currency"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.posting_type"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.posting_layer"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.vendor_account"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "207D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_vendor.vendor_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.customer_account"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "221D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_customer.customer_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "151D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.vas_description"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.po_so_number"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "67D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.pag"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.request_id"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.crediting"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.created_by"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.created_date_and_time"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.main_account"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "136D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a00_businessunit"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "151D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a01_costcategory"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "172D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a02_departmentgroup"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a03_department"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a04_location"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a05_employee"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a06_cashflow"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a07_plant"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a08_division"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a09_species"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "129D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a10_bankaccount"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a11_project"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a12_customer"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.a13_costcenter"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_gl02_voucher_transactions.dataareaid"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

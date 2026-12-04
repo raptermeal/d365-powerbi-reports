@@ -1,0 +1,58 @@
+/// CR01 Checking Technology recipe unposted D365 (엑셀 시트 R_CR01)
+table fact_cr01_checking_technology_recipe_unposted_d365
+
+	/// Dhcid
+	column 'dhcid'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: dhcid
+
+	/// Site Name
+	column 'site_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: site_name
+
+	/// Code
+	column 'code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: code
+
+	/// Ccreate Date
+	column 'ccreate_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: ccreate_date
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+	partition fact_cr01_checking_technology_recipe_unposted_d365 = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_cr01_checking_technology_recipe_unposted_d365"),
+					Typed = Table.TransformColumnTypes(Source, {{"dhcid", type text}, {"site_name", type text}, {"code", type text}, {"ccreate_date", type date}, {"item_number", type text}, {"legal", type text}, {"site", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

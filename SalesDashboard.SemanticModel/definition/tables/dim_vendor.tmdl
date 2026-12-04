@@ -1,0 +1,28 @@
+/// 공용 차원: dim_vendor
+table dim_vendor
+
+	column 'vendor_account'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor_account
+
+	column 'vendor_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+	column 'vendor_group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vendor_group
+
+	partition dim_vendor = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("dim_vendor"),
+					Typed = Table.TransformColumnTypes(Source, {{"vendor_account", type text}, {"vendor_name", type text}, {"vendor_group", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

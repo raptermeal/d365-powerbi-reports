@@ -1,0 +1,117 @@
+/// PC01 BOM Journal (엑셀 시트 R_PC01)
+table fact_pc01_bom_journal
+
+	/// Journal
+	column 'journal'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: journal
+
+	/// Name
+	column 'name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: name
+
+	/// Description
+	column 'description'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: description
+
+	/// Date
+	column 'date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date
+
+	/// Created By
+	column 'created_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: created_by
+
+	/// Posted
+	column 'posted'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: posted
+
+	/// Item Number
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// Quantity
+	column 'quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity
+
+	/// Cost Price
+	column 'cost_price'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: cost_price
+
+	/// Cost Amount
+	column 'cost_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: cost_amount
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Location
+	column 'location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: location
+
+	/// Batch Number
+	column 'batch_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: batch_number
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_pc01_bom_journal = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_pc01_bom_journal"),
+					Typed = Table.TransformColumnTypes(Source, {{"journal", type text}, {"name", type text}, {"description", type text}, {"date", type date}, {"created_by", type text}, {"posted", Int64.Type}, {"item_number", type text}, {"quantity", Int64.Type}, {"cost_price", Int64.Type}, {"cost_amount", Int64.Type}, {"site", type text}, {"warehouse", type text}, {"location", type text}, {"batch_number", type text}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

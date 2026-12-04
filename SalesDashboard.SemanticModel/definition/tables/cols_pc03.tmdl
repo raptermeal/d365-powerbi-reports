@@ -1,0 +1,46 @@
+/// PC03 표시 컬럼 선택 (필드 매개 변수)
+table cols_pc03
+
+	column cols_pc03
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_pc03_order
+
+		relatedColumnDetails
+			groupByColumn: cols_pc03_fields
+
+	column cols_pc03_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_pc03_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_pc03_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_pc03 = calculated
+		mode: import
+		source =
+				{
+				("Company", NAMEOF ( dim_customer[customer_name] ), 0),
+				("Site", NAMEOF ( fact_pc03_formulas[site] ), 1),
+				("Warehouse", NAMEOF ( fact_pc03_formulas[warehouse] ), 2),
+				("Formula ID", NAMEOF ( fact_pc03_formulas[formula_id] ), 3),
+				("Item Number", NAMEOF ( fact_pc03_formulas[item_number] ), 4),
+				("Quantity", NAMEOF ( fact_pc03_formulas[quantity] ), 5),
+				("Approved By", NAMEOF ( fact_pc03_formulas[approved_by] ), 6),
+				("Name", NAMEOF ( fact_pc03_formulas[name] ), 7),
+				("Modified date and time", NAMEOF ( fact_pc03_formulas[modified_date_and_time] ), 8)
+				}

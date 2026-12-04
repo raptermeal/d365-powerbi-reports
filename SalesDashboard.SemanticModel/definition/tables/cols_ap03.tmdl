@@ -1,0 +1,61 @@
+/// AP03 표시 컬럼 선택 (필드 매개 변수)
+table cols_ap03
+
+	column cols_ap03
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_ap03_order
+
+		relatedColumnDetails
+			groupByColumn: cols_ap03_fields
+
+	column cols_ap03_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_ap03_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_ap03_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_ap03 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_ap03_inquiry_product_receipt_line[legal] ), 0),
+				("Purchase Order", NAMEOF ( fact_ap03_inquiry_product_receipt_line[purchase_order] ), 1),
+				("Purchase Agreement", NAMEOF ( fact_ap03_inquiry_product_receipt_line[purchase_agreement] ), 2),
+				("Product receipt", NAMEOF ( fact_ap03_inquiry_product_receipt_line[product_receipt] ), 3),
+				("Order Account", NAMEOF ( fact_ap03_inquiry_product_receipt_line[order_account] ), 4),
+				("Vendor Name", NAMEOF ( dim_vendor[vendor_name] ), 5),
+				("Line Number", NAMEOF ( fact_ap03_inquiry_product_receipt_line[line_number] ), 6),
+				("Terms of payment", NAMEOF ( fact_ap03_inquiry_product_receipt_line[terms_of_payment] ), 7),
+				("Item", NAMEOF ( fact_ap03_inquiry_product_receipt_line[item] ), 8),
+				("Description", NAMEOF ( fact_ap03_inquiry_product_receipt_line[description] ), 9),
+				("Ordered", NAMEOF ( fact_ap03_inquiry_product_receipt_line[ordered] ), 10),
+				("Received", NAMEOF ( fact_ap03_inquiry_product_receipt_line[received] ), 11),
+				("Amount", NAMEOF ( fact_ap03_inquiry_product_receipt_line[amount] ), 12),
+				("Remaining Quantity", NAMEOF ( fact_ap03_inquiry_product_receipt_line[remaining_quantity] ), 13),
+				("Unposted Invoice", NAMEOF ( fact_ap03_inquiry_product_receipt_line[unposted_invoice] ), 14),
+				("Truck Number", NAMEOF ( fact_ap03_inquiry_product_receipt_line[truck_number] ), 15),
+				("Packing Form", NAMEOF ( fact_ap03_inquiry_product_receipt_line[packing_form] ), 16),
+				("VT ID", NAMEOF ( fact_ap03_inquiry_product_receipt_line[vt_id] ), 17),
+				("Driver Name", NAMEOF ( fact_ap03_inquiry_product_receipt_line[driver_name] ), 18),
+				("Document Number", NAMEOF ( fact_ap03_inquiry_product_receipt_line[document_number] ), 19),
+				("PO Delivery Date", NAMEOF ( fact_ap03_inquiry_product_receipt_line[po_delivery_date] ), 20),
+				("PO Confirmed Delivery Date", NAMEOF ( fact_ap03_inquiry_product_receipt_line[po_confirmed_delivery_date] ), 21),
+				("POR Date", NAMEOF ( fact_ap03_inquiry_product_receipt_line[por_date] ), 22),
+				("Incoterm", NAMEOF ( fact_ap03_inquiry_product_receipt_line[incoterm] ), 23)
+				}

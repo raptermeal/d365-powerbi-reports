@@ -1,0 +1,43 @@
+/// GC04 표시 컬럼 선택 (필드 매개 변수)
+table cols_gc04
+
+	column cols_gc04
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_gc04_order
+
+		relatedColumnDetails
+			groupByColumn: cols_gc04_fields
+
+	column cols_gc04_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_gc04_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_gc04_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_gc04 = calculated
+		mode: import
+		source =
+				{
+				("Vehicle Plate", NAMEOF ( fact_gc04_driver_vehicle_id[vehicle_plate] ), 0),
+				("Driver", NAMEOF ( fact_gc04_driver_vehicle_id[driver] ), 1),
+				("Carrier Code", NAMEOF ( fact_gc04_driver_vehicle_id[carrier_code] ), 2),
+				("Carrier Name", NAMEOF ( fact_gc04_driver_vehicle_id[carrier_name] ), 3),
+				("Capacity (Kg)", NAMEOF ( fact_gc04_driver_vehicle_id[capacity_kg] ), 4),
+				("Active", NAMEOF ( fact_gc04_driver_vehicle_id[active] ), 5)
+				}

@@ -1,0 +1,67 @@
+/// I01 표시 컬럼 선택 (필드 매개 변수)
+table cols_i01
+
+	column cols_i01
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_i01_order
+
+		relatedColumnDetails
+			groupByColumn: cols_i01_fields
+
+	column cols_i01_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_i01_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_i01_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_i01 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_i01_inventory_transactions[legal] ), 0),
+				("Item Number", NAMEOF ( fact_i01_inventory_transactions[item_number] ), 1),
+				("Product Name", NAMEOF ( dim_item[product_name] ), 2),
+				("Unit", NAMEOF ( dim_item[unit] ), 3),
+				("Site", NAMEOF ( fact_i01_inventory_transactions[site] ), 4),
+				("Warehouse", NAMEOF ( fact_i01_inventory_transactions[warehouse] ), 5),
+				("Location", NAMEOF ( fact_i01_inventory_transactions[location] ), 6),
+				("Physical Date", NAMEOF ( fact_i01_inventory_transactions[physical_date] ), 7),
+				("Financial Date", NAMEOF ( fact_i01_inventory_transactions[financial_date] ), 8),
+				("Number", NAMEOF ( fact_i01_inventory_transactions[number] ), 9),
+				("Number Marking", NAMEOF ( fact_i01_inventory_transactions[number_marking] ), 10),
+				("Number Return", NAMEOF ( fact_i01_inventory_transactions[number_return] ), 11),
+				("Customer or Vendor Reference", NAMEOF ( fact_i01_inventory_transactions[customer_or_vendor_reference] ), 12),
+				("Reference", NAMEOF ( fact_i01_inventory_transactions[reference] ), 13),
+				("Status Receipt", NAMEOF ( fact_i01_inventory_transactions[status_receipt] ), 14),
+				("Status Issue", NAMEOF ( fact_i01_inventory_transactions[status_issue] ), 15),
+				("Quantiy", NAMEOF ( fact_i01_inventory_transactions[quantiy] ), 16),
+				("Cost Amount", NAMEOF ( fact_i01_inventory_transactions[cost_amount] ), 17),
+				("Physical Cost Amount", NAMEOF ( fact_i01_inventory_transactions[physical_cost_amount] ), 18),
+				("Financial Cost Amount", NAMEOF ( fact_i01_inventory_transactions[financial_cost_amount] ), 19),
+				("Adjustment", NAMEOF ( fact_i01_inventory_transactions[adjustment] ), 20),
+				("Truck Number", NAMEOF ( fact_i01_inventory_transactions[truck_number] ), 21),
+				("Financial Voucher", NAMEOF ( fact_i01_inventory_transactions[financial_voucher] ), 22),
+				("Invoice Number", NAMEOF ( fact_i01_inventory_transactions[invoice_number] ), 23),
+				("Packing Slip", NAMEOF ( fact_i01_inventory_transactions[packing_slip] ), 24),
+				("Lot ID", NAMEOF ( fact_i01_inventory_transactions[lot_id] ), 25),
+				("Batch Number", NAMEOF ( fact_i01_inventory_transactions[batch_number] ), 26),
+				("Nomor Polisi / Car Police Number", NAMEOF ( fact_i01_inventory_transactions[nomor_polisi_car_police_number] ), 27),
+				("SO Notes", NAMEOF ( fact_i01_inventory_transactions[so_notes] ), 28),
+				("Driver's Phone Number", NAMEOF ( fact_i01_inventory_transactions[driver_s_phone_number] ), 29)
+				}

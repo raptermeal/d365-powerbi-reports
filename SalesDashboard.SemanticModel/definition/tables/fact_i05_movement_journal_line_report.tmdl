@@ -1,0 +1,310 @@
+/// I05 Movement Journal Line Report (엑셀 시트 R_I05)
+table fact_i05_movement_journal_line_report
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Number
+	column 'number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: number
+
+	/// Name
+	column 'name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: name
+
+	/// Description
+	column 'description'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: description
+
+	/// Created By
+	column 'created_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: created_by
+
+	/// Created Date Time
+	column 'created_date_time'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: created_date_time
+
+	/// Worker
+	column 'worker'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: worker
+
+	/// Worker Name
+	column 'worker_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: worker_name
+
+	/// Request
+	column 'request'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: request
+
+	/// Receiver / Deliver
+	column 'receiver_deliver'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: receiver_deliver
+
+	/// Truck Number
+	column 'truck_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: truck_number
+
+	/// Item Number
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// Physical Date
+	column 'physical_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: physical_date
+
+	/// Financial Date
+	column 'financial_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: financial_date
+
+	/// Reference
+	column 'reference'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: reference
+
+	/// Status Receipt
+	column 'status_receipt'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: status_receipt
+
+	/// Status Issue
+	column 'status_issue'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: status_issue
+
+	/// Quantiy
+	column 'quantiy'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantiy
+
+	/// Cost Price
+	column 'cost_price'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: cost_price
+
+	/// Cost Amount
+	column 'cost_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: cost_amount
+
+	/// Physical Cost Amount
+	column 'physical_cost_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: physical_cost_amount
+
+	/// Financial Cost Amount
+	column 'financial_cost_amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: financial_cost_amount
+
+	/// Adjustment
+	column 'adjustment'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: adjustment
+
+	/// Voucher
+	column 'voucher'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: voucher
+
+	/// Offset
+	column 'offset'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: offset
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Default Demension
+	column 'default_demension'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: default_demension
+
+	/// A00_BusinessUnit
+	column 'a00_businessunit'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a00_businessunit
+
+	/// A01_CostCategory
+	column 'a01_costcategory'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a01_costcategory
+
+	/// A02_DepartmentGroup
+	column 'a02_departmentgroup'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a02_departmentgroup
+
+	/// A03_Department
+	column 'a03_department'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a03_department
+
+	/// A04_Location
+	column 'a04_location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a04_location
+
+	/// A05_Employee
+	column 'a05_employee'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a05_employee
+
+	/// A06_CashFlow
+	column 'a06_cashflow'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a06_cashflow
+
+	/// A07_Plant
+	column 'a07_plant'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a07_plant
+
+	/// A08_Division
+	column 'a08_division'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a08_division
+
+	/// A09_Species
+	column 'a09_species'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a09_species
+
+	/// A10_BankAccount
+	column 'a10_bankaccount'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a10_bankaccount
+
+	/// A11_Project
+	column 'a11_project'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a11_project
+
+	/// A12_Customer
+	column 'a12_customer'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a12_customer
+
+	/// A13_CostCenter
+	column 'a13_costcenter'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a13_costcenter
+	partition fact_i05_movement_journal_line_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_i05_movement_journal_line_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"number", type text}, {"name", type text}, {"description", type text}, {"created_by", type text}, {"created_date_time", type date}, {"worker", type text}, {"worker_name", type text}, {"request", type text}, {"receiver_deliver", type text}, {"truck_number", type text}, {"item_number", type text}, {"physical_date", type date}, {"financial_date", type date}, {"reference", type text}, {"status_receipt", type text}, {"status_issue", type text}, {"quantiy", Int64.Type}, {"cost_price", type number}, {"cost_amount", Int64.Type}, {"physical_cost_amount", Int64.Type}, {"financial_cost_amount", Int64.Type}, {"adjustment", type number}, {"voucher", type text}, {"offset", type text}, {"site", type text}, {"warehouse", type text}, {"default_demension", type text}, {"a00_businessunit", type text}, {"a01_costcategory", type text}, {"a02_departmentgroup", type text}, {"a03_department", type text}, {"a04_location", type text}, {"a05_employee", type text}, {"a06_cashflow", type text}, {"a07_plant", type text}, {"a08_division", type text}, {"a09_species", type text}, {"a10_bankaccount", type text}, {"a11_project", type text}, {"a12_customer", type text}, {"a13_costcenter", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,306 @@
+/// AR07 NAV Report (엑셀 시트 R_AR07)
+table fact_ar07_nav_report
+
+	/// Type
+	column 'type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: type
+
+	/// Invent Trans ID
+	column 'invent_trans_id'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invent_trans_id
+
+	/// SO Number
+	column 'so_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: so_number
+
+	/// Sales Pool
+	column 'sales_pool'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: sales_pool
+
+	/// SI No
+	column 'si_no'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: si_no
+
+	/// Invoice Date
+	column 'invoice_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+	/// Due Date
+	column 'due_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: due_date
+
+	/// Date Full Payment
+	column 'date_full_payment'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: date_full_payment
+
+	/// Local Classification
+	column 'local_classification'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: local_classification
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Warehouse Name
+	column 'warehouse_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: warehouse_name
+
+	/// Location
+	column 'location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: location
+
+	/// SOR Number
+	column 'sor_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sor_number
+
+	/// SOR Issue Date
+	column 'sor_issue_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sor_issue_date
+
+	/// Item Code
+	column 'item_code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_code
+
+	/// Feed Item
+	column 'feed_item'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: feed_item
+
+	/// Group
+	column 'group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: group
+
+	/// Kind
+	column 'kind'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: kind
+
+	/// Sub Group
+	column 'sub_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sub_group
+
+	/// Type
+	column 'type_2'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: type_2
+
+	/// Ultra Group
+	column 'ultra_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: ultra_group
+
+	/// Quantity
+	column 'quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity
+
+	/// Invoiced Sales Price
+	column 'invoiced_sales_price'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: invoiced_sales_price
+
+	/// Invoiced Sales Value
+	column 'invoiced_sales_value'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: invoiced_sales_value
+
+	/// Actucal Discount
+	column 'actucal_discount'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: actucal_discount
+
+	/// Line Discount
+	column 'line_discount'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: line_discount
+
+	/// Invoice Sales Value After Discount
+	column 'invoice_sales_value_after_discount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: invoice_sales_value_after_discount
+
+	/// COGS
+	column 'cogs'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: cogs
+
+	/// COGS Per Unit
+	column 'cogs_per_unit'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: cogs_per_unit
+
+	/// Currency
+	column 'currency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency
+
+	/// Ex Rate
+	column 'ex_rate'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: ex_rate
+
+	/// Main Customer Code
+	column 'main_customer_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: main_customer_code
+
+	/// Main Customer
+	column 'main_customer'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: main_customer
+
+	/// Target Customer Code
+	column 'target_customer_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: target_customer_code
+
+	/// Target Customer Name
+	column 'target_customer_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: target_customer_name
+
+	/// Order Account
+	column 'order_account'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: order_account
+
+	/// Order Account Name
+	column 'order_account_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: order_account_name
+
+	/// Salesman Code
+	column 'salesman_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: salesman_code
+
+	/// Salesman Name
+	column 'salesman_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: salesman_name
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'customer_account'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_account
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_ar07_nav_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ar07_nav_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"type", type text}, {"invent_trans_id", type text}, {"so_number", type text}, {"sales_pool", type number}, {"si_no", type text}, {"invoice_date", type date}, {"due_date", type date}, {"date_full_payment", type date}, {"local_classification", type text}, {"warehouse", type text}, {"warehouse_name", type text}, {"location", type text}, {"sor_number", type text}, {"sor_issue_date", type date}, {"item_code", type text}, {"feed_item", type text}, {"group", type text}, {"kind", type text}, {"sub_group", type text}, {"type_2", type text}, {"ultra_group", type text}, {"quantity", Int64.Type}, {"invoiced_sales_price", Int64.Type}, {"invoiced_sales_value", Int64.Type}, {"actucal_discount", type number}, {"line_discount", type number}, {"invoice_sales_value_after_discount", Int64.Type}, {"cogs", type text}, {"cogs_per_unit", type text}, {"currency", type text}, {"ex_rate", Int64.Type}, {"main_customer_code", type text}, {"main_customer", type text}, {"target_customer_code", type text}, {"target_customer_name", type text}, {"order_account", type text}, {"order_account_name", type text}, {"salesman_code", type text}, {"salesman_name", type text}, {"customer_account", type text}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

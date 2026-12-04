@@ -1,0 +1,154 @@
+/// AR01 SO Summary (엑셀 시트 R_AR01)
+table fact_ar01_so_summary
+
+	/// SO Number
+	column 'so_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: so_number
+
+	/// Type
+	column 'type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: type
+
+	/// Issues Date
+	column 'issues_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: issues_date
+
+	/// Expected Date
+	column 'expected_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: expected_date
+
+	/// Status
+	column 'status'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: status
+
+	/// Site ID
+	column 'site_id'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site_id
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Item Code
+	column 'item_code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_code
+
+	/// Order(Kg)
+	column 'order_kg'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: order_kg
+
+	/// Order(in bag)
+	column 'order_in_bag'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: order_in_bag
+
+	/// EOR Qty
+	column 'eor_qty'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: eor_qty
+
+	/// Remain
+	column 'remain'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: remain
+
+	/// Inventory
+	column 'inventory'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: inventory
+
+	/// Remain Inventory
+	column 'remain_inventory'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: remain_inventory
+
+	/// Customer Code
+	column 'customer_code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_code
+
+	/// Truck
+	column 'truck'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: truck
+
+	/// Driver Name
+	column 'driver_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: driver_name
+
+	/// Delivery Address
+	column 'delivery_address'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: delivery_address
+
+	/// SO Note
+	column 'so_note'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: so_note
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_ar01_so_summary = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ar01_so_summary"),
+					Typed = Table.TransformColumnTypes(Source, {{"so_number", type text}, {"type", type text}, {"issues_date", type date}, {"expected_date", type date}, {"status", type text}, {"site_id", type text}, {"warehouse", type text}, {"item_code", type text}, {"order_kg", Int64.Type}, {"order_in_bag", Int64.Type}, {"eor_qty", Int64.Type}, {"remain", Int64.Type}, {"inventory", Int64.Type}, {"remain_inventory", Int64.Type}, {"customer_code", type text}, {"truck", type text}, {"driver_name", type text}, {"delivery_address", type text}, {"so_note", type text}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

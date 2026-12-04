@@ -1,0 +1,71 @@
+/// FA01 표시 컬럼 선택 (필드 매개 변수)
+table cols_fa01
+
+	column cols_fa01
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_fa01_order
+
+		relatedColumnDetails
+			groupByColumn: cols_fa01_fields
+
+	column cols_fa01_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_fa01_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_fa01_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_fa01 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_fa01_fixed_assets[legal] ), 0),
+				("Book", NAMEOF ( fact_fa01_fixed_assets[book] ), 1),
+				("Fixed Asset Number", NAMEOF ( fact_fa01_fixed_assets[fixed_asset_number] ), 2),
+				("Name", NAMEOF ( fact_fa01_fixed_assets[name] ), 3),
+				("Search Name", NAMEOF ( dim_item[search_name] ), 4),
+				("Fixed Asset Group", NAMEOF ( fact_fa01_fixed_assets[fixed_asset_group] ), 5),
+				("Type", NAMEOF ( fact_fa01_fixed_assets[type] ), 6),
+				("Location", NAMEOF ( fact_fa01_fixed_assets[location] ), 7),
+				("Linked item during fixed asset disposal", NAMEOF ( fact_fa01_fixed_assets[linked_item_during_fixed_asset_disposal] ), 8),
+				("Status", NAMEOF ( fact_fa01_fixed_assets[status] ), 9),
+				("Acquisition date", NAMEOF ( fact_fa01_fixed_assets[acquisition_date] ), 10),
+				("Acquisition price", NAMEOF ( fact_fa01_fixed_assets[acquisition_price] ), 11),
+				("Calculate depreciation", NAMEOF ( fact_fa01_fixed_assets[calculate_depreciation] ), 12),
+				("Placed in service", NAMEOF ( fact_fa01_fixed_assets[placed_in_service] ), 13),
+				("Depreciation run date", NAMEOF ( fact_fa01_fixed_assets[depreciation_run_date] ), 14),
+				("Date when depreciation was last run", NAMEOF ( fact_fa01_fixed_assets[date_when_depreciation_was_last_run] ), 15),
+				("Service life", NAMEOF ( fact_fa01_fixed_assets[service_life] ), 16),
+				("Depreciation periods", NAMEOF ( fact_fa01_fixed_assets[depreciation_periods] ), 17),
+				("Depreciation periods remaining", NAMEOF ( fact_fa01_fixed_assets[depreciation_periods_remaining] ), 18),
+				("Default dimension display value", NAMEOF ( fact_fa01_fixed_assets[default_dimension_display_value] ), 19),
+				("A00_BusinessUnit", NAMEOF ( fact_fa01_fixed_assets[a00_businessunit] ), 20),
+				("A01_CostCategory", NAMEOF ( fact_fa01_fixed_assets[a01_costcategory] ), 21),
+				("A02_DepartmentGroup", NAMEOF ( fact_fa01_fixed_assets[a02_departmentgroup] ), 22),
+				("A03_Department", NAMEOF ( fact_fa01_fixed_assets[a03_department] ), 23),
+				("A04_Location", NAMEOF ( fact_fa01_fixed_assets[a04_location] ), 24),
+				("A05_Employee", NAMEOF ( fact_fa01_fixed_assets[a05_employee] ), 25),
+				("A06_CashFlow", NAMEOF ( fact_fa01_fixed_assets[a06_cashflow] ), 26),
+				("A07_Plant", NAMEOF ( fact_fa01_fixed_assets[a07_plant] ), 27),
+				("A08_Division", NAMEOF ( fact_fa01_fixed_assets[a08_division] ), 28),
+				("A09_Species", NAMEOF ( fact_fa01_fixed_assets[a09_species] ), 29),
+				("A10_BankAccount", NAMEOF ( fact_fa01_fixed_assets[a10_bankaccount] ), 30),
+				("A11_Project", NAMEOF ( fact_fa01_fixed_assets[a11_project] ), 31),
+				("A12_Customer", NAMEOF ( fact_fa01_fixed_assets[a12_customer] ), 32),
+				("A13_CostCenter", NAMEOF ( fact_fa01_fixed_assets[a13_costcenter] ), 33)
+				}

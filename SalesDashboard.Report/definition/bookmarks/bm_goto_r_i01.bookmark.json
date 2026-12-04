@@ -1,0 +1,681 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Go to I01  Inventory Transactions",
+  "name": "bm_goto_r_i01",
+  "options": {
+    "targetVisualNames": [
+      "grp_columns",
+      "grp_export",
+      "grp_filters"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": false
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_i01",
+    "sections": {
+      "r_i01": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_i02": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_i03": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_i04": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_i05": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_i06": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_i07": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ar01": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ar02": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ar03": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ar04": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ar05": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ar06": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ar07": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ar08": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ar09": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ar10": {
+        "visualContainers": {},
+        "visualContainerGroups": {}
+      },
+      "r_ar11": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ar12": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ap01": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ap02": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ap03": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ap04": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_ap05": {
+        "visualContainers": {},
+        "visualContainerGroups": {}
+      },
+      "r_ap06": {
+        "visualContainers": {},
+        "visualContainerGroups": {}
+      },
+      "r_fa01": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_fa02": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_fa03": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_pc01": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_pc02": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_pc03": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_cm01": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_md01": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_md02": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_md03": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_md04": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_md05": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_gl01": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_gl02": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_gl03": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_gl04": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_cr01": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_vc01": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_vc02": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_vc03": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_vc04": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_gc03": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_gc04": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_gc05": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_filters": {
+            "isHidden": true
+          },
+          "grp_columns": {
+            "isHidden": true
+          },
+          "grp_export": {
+            "isHidden": true
+          }
+        }
+      },
+      "r_rc01": {
+        "visualContainers": {},
+        "visualContainerGroups": {}
+      }
+    }
+  }
+}

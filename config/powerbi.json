@@ -1,0 +1,15 @@
+{
+  "_comment": "Paginated Report(Export) 설정. README의 'Export(엑셀 다운로드) 설정' 순서대로 채운 뒤 python scripts/build_all.py",
+  "paginated": {
+    "dataset_connect_string": "",
+    "report_url_base": "https://app.powerbi.com/groups/me/rdlreports/",
+    "report_ids": {},
+    "formats": {
+      "XLSX": "Excel (.xlsx)",
+      "CSV": "CSV (.csv)",
+      "PDF": "PDF (.pdf)",
+      "DOCX": "Word (.docx)",
+      "PPTX": "PowerPoint (.pptx)"
+    }
+  }
+}

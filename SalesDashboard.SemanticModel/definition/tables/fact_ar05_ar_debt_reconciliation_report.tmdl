@@ -1,0 +1,96 @@
+/// AR05 AR Debt Reconciliation report (엑셀 시트 R_AR05)
+table fact_ar05_ar_debt_reconciliation_report
+
+	/// Choose
+	column 'choose'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: choose
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// CustomerID
+	column 'customerid'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customerid
+
+	/// Currency
+	column 'currency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency
+
+	/// Opening Balance
+	column 'opening_balance'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: opening_balance
+
+	/// Purchase Amount
+	column 'purchase_amount'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: purchase_amount
+
+	/// Other Arising
+	column 'other_arising'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: other_arising
+
+	/// Payment Amount
+	column 'payment_amount'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: payment_amount
+
+	/// Other
+	column 'other'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: other
+
+	/// Discount Amount
+	column 'discount_amount'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: discount_amount
+
+	/// Closing Balance
+	column 'closing_balance'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: closing_balance
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'posting_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: posting_date
+	partition fact_ar05_ar_debt_reconciliation_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ar05_ar_debt_reconciliation_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"choose", type text}, {"legal", type text}, {"customerid", type text}, {"currency", type text}, {"opening_balance", Int64.Type}, {"purchase_amount", type text}, {"other_arising", type text}, {"payment_amount", type text}, {"other", type text}, {"discount_amount", type text}, {"closing_balance", Int64.Type}, {"posting_date", type date}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

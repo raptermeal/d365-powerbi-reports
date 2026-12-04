@@ -1,0 +1,60 @@
+/// AR03 Customer Payment report (엑셀 시트 R_AR03)
+table fact_ar03_customer_payment_report
+
+	/// Trans Date
+	column 'trans_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: trans_date
+
+	/// Customer Code
+	column 'customer_code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_code
+
+	/// CDN Code
+	column 'cdn_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: cdn_code
+
+	/// Description
+	column 'description'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: description
+
+	/// Amount
+	column 'amount'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: amount
+
+	/// Bank Account
+	column 'bank_account'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: bank_account
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_ar03_customer_payment_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ar03_customer_payment_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"trans_date", type date}, {"customer_code", type text}, {"cdn_code", type text}, {"description", type text}, {"amount", Int64.Type}, {"bank_account", type text}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

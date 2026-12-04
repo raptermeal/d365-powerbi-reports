@@ -1,0 +1,52 @@
+/// VC02 표시 컬럼 선택 (필드 매개 변수)
+table cols_vc02
+
+	column cols_vc02
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_vc02_order
+
+		relatedColumnDetails
+			groupByColumn: cols_vc02_fields
+
+	column cols_vc02_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_vc02_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_vc02_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_vc02 = calculated
+		mode: import
+		source =
+				{
+				("SiteID", NAMEOF ( fact_vc02_fg_production_price[siteid] ), 0),
+				("isBagItem", NAMEOF ( fact_vc02_fg_production_price[isbagitem] ), 1),
+				("Item Code", NAMEOF ( fact_vc02_fg_production_price[item_code] ), 2),
+				("Item Name", NAMEOF ( dim_item[item_name] ), 3),
+				("Quantity", NAMEOF ( fact_vc02_fg_production_price[quantity] ), 4),
+				("Value", NAMEOF ( fact_vc02_fg_production_price[value] ), 5),
+				("Average Price", NAMEOF ( fact_vc02_fg_production_price[average_price] ), 6),
+				("Production cost (vnd kg)", NAMEOF ( fact_vc02_fg_production_price[production_cost_vnd_kg] ), 7),
+				("Material cost (vnd/kg)", NAMEOF ( fact_vc02_fg_production_price[material_cost_vnd_kg] ), 8),
+				("Raw Material cost (vnd/kg)", NAMEOF ( fact_vc02_fg_production_price[raw_material_cost_vnd_kg] ), 9),
+				("Packaging cost (vnd/kg)", NAMEOF ( fact_vc02_fg_production_price[packaging_cost_vnd_kg] ), 10),
+				("Production value (vnd)", NAMEOF ( fact_vc02_fg_production_price[production_value_vnd] ), 11),
+				("Material value (vnd)", NAMEOF ( fact_vc02_fg_production_price[material_value_vnd] ), 12),
+				("Raw Material value (vnd)", NAMEOF ( fact_vc02_fg_production_price[raw_material_value_vnd] ), 13),
+				("Packaging value (vnd)", NAMEOF ( fact_vc02_fg_production_price[packaging_value_vnd] ), 14)
+				}

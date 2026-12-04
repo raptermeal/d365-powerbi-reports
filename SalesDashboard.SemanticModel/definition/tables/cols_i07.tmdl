@@ -1,0 +1,48 @@
+/// I07 표시 컬럼 선택 (필드 매개 변수)
+table cols_i07
+
+	column cols_i07
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_i07_order
+
+		relatedColumnDetails
+			groupByColumn: cols_i07_fields
+
+	column cols_i07_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_i07_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_i07_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_i07 = calculated
+		mode: import
+		source =
+				{
+				("Plant", NAMEOF ( dim_site[site_name] ), 0),
+				("Date", NAMEOF ( fact_i07_asc_material_tracking_report[date] ), 1),
+				("Receipt Voucher No", NAMEOF ( fact_i07_asc_material_tracking_report[receipt_voucher_no] ), 2),
+				("PO/TO No", NAMEOF ( fact_i07_asc_material_tracking_report[po_to_no] ), 3),
+				("Issue Voucher No", NAMEOF ( fact_i07_asc_material_tracking_report[issue_voucher_no] ), 4),
+				("SO/TO No", NAMEOF ( fact_i07_asc_material_tracking_report[so_to_no] ), 5),
+				("Group", NAMEOF ( fact_i07_asc_material_tracking_report[group] ), 6),
+				("Code", NAMEOF ( fact_i07_asc_material_tracking_report[code] ), 7),
+				("Item Name", NAMEOF ( dim_item[item_name] ), 8),
+				("Quantity (Kg)", NAMEOF ( fact_i07_asc_material_tracking_report[quantity_kg] ), 9),
+				("Note", NAMEOF ( fact_i07_asc_material_tracking_report[note] ), 10)
+				}

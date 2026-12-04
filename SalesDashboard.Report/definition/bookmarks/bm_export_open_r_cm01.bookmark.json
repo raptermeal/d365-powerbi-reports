@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Open export - CM01  Materials In Process",
+  "name": "bm_export_open_r_cm01",
+  "options": {
+    "targetVisualNames": [
+      "grp_export"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "r_cm01",
+    "sections": {
+      "r_cm01": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "grp_export": {
+            "isHidden": false
+          }
+        }
+      }
+    }
+  }
+}

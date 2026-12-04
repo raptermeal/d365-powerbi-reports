@@ -1,0 +1,108 @@
+/// VC01 FG Production Volumn (엑셀 시트 R_VC01)
+table fact_vc01_fg_production_volumn
+
+	/// Document
+	column 'document'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: document
+
+	/// Intake Date
+	column 'intake_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: intake_date
+
+	/// Item Code
+	column 'item_code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_code
+
+	/// isBagItem
+	column 'isbagitem'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: isbagitem
+
+	/// Quantity
+	column 'quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity
+
+	/// SiteID
+	column 'siteid'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: siteid
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Reference
+	column 'reference'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: reference
+
+	/// ReferenceID
+	column 'referenceid'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: referenceid
+
+	/// Item Type
+	column 'item_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_type
+
+	/// Status Issue
+	column 'status_issue'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: status_issue
+
+	/// Status Receipt
+	column 'status_receipt'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: status_receipt
+
+	/// Company ID
+	column 'company_id'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: company_id
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_vc01_fg_production_volumn = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_vc01_fg_production_volumn"),
+					Typed = Table.TransformColumnTypes(Source, {{"document", type text}, {"intake_date", type date}, {"item_code", type text}, {"isbagitem", type text}, {"quantity", Int64.Type}, {"siteid", type text}, {"warehouse", type text}, {"reference", type text}, {"referenceid", Int64.Type}, {"item_type", type text}, {"status_issue", type text}, {"status_receipt", type text}, {"company_id", type text}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

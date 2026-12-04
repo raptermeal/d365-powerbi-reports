@@ -1,0 +1,87 @@
+/// AR02 표시 컬럼 선택 (필드 매개 변수)
+table cols_ar02
+
+	column cols_ar02
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_ar02_order
+
+		relatedColumnDetails
+			groupByColumn: cols_ar02_fields
+
+	column cols_ar02_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_ar02_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_ar02_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_ar02 = calculated
+		mode: import
+		source =
+				{
+				("Invoice Type", NAMEOF ( fact_ar02_sales_revenue_per_item_report[invoice_type] ), 0),
+				("Sales Order Number", NAMEOF ( fact_ar02_sales_revenue_per_item_report[sales_order_number] ), 1),
+				("VAT Serial Number", NAMEOF ( fact_ar02_sales_revenue_per_item_report[vat_serial_number] ), 2),
+				("VAT Invoice Number", NAMEOF ( fact_ar02_sales_revenue_per_item_report[vat_invoice_number] ), 3),
+				("SI No", NAMEOF ( fact_ar02_sales_revenue_per_item_report[si_no] ), 4),
+				("Voucher No", NAMEOF ( fact_ar02_sales_revenue_per_item_report[voucher_no] ), 5),
+				("Date", NAMEOF ( fact_ar02_sales_revenue_per_item_report[date] ), 6),
+				("Invoice Date", NAMEOF ( fact_ar02_sales_revenue_per_item_report[invoice_date] ), 7),
+				("Due Date", NAMEOF ( fact_ar02_sales_revenue_per_item_report[due_date] ), 8),
+				("Site", NAMEOF ( fact_ar02_sales_revenue_per_item_report[site] ), 9),
+				("Warehouse", NAMEOF ( fact_ar02_sales_revenue_per_item_report[warehouse] ), 10),
+				("Warehouse Name", NAMEOF ( fact_ar02_sales_revenue_per_item_report[warehouse_name] ), 11),
+				("Location", NAMEOF ( fact_ar02_sales_revenue_per_item_report[location] ), 12),
+				("Line Number", NAMEOF ( fact_ar02_sales_revenue_per_item_report[line_number] ), 13),
+				("Item Code", NAMEOF ( fact_ar02_sales_revenue_per_item_report[item_code] ), 14),
+				("Description", NAMEOF ( fact_ar02_sales_revenue_per_item_report[description] ), 15),
+				("Search Name", NAMEOF ( dim_item[search_name] ), 16),
+				("Item Group", NAMEOF ( dim_item[item_group] ), 17),
+				("5Class Group", NAMEOF ( fact_ar02_sales_revenue_per_item_report[5class_group] ), 18),
+				("CW Quantity", NAMEOF ( fact_ar02_sales_revenue_per_item_report[cw_quantity] ), 19),
+				("Quantity", NAMEOF ( fact_ar02_sales_revenue_per_item_report[quantity] ), 20),
+				("Unit", NAMEOF ( dim_item[unit] ), 21),
+				("Sales Price", NAMEOF ( fact_ar02_sales_revenue_per_item_report[sales_price] ), 22),
+				("Price Include Sales Tax", NAMEOF ( fact_ar02_sales_revenue_per_item_report[price_include_sales_tax] ), 23),
+				("Currency", NAMEOF ( fact_ar02_sales_revenue_per_item_report[currency] ), 24),
+				("Discount Amount", NAMEOF ( fact_ar02_sales_revenue_per_item_report[discount_amount] ), 25),
+				("Discount Percent", NAMEOF ( fact_ar02_sales_revenue_per_item_report[discount_percent] ), 26),
+				("Multiline Discount", NAMEOF ( fact_ar02_sales_revenue_per_item_report[multiline_discount] ), 27),
+				("Multiline Discount Percentage", NAMEOF ( fact_ar02_sales_revenue_per_item_report[multiline_discount_percentage] ), 28),
+				("Gross Amount", NAMEOF ( fact_ar02_sales_revenue_per_item_report[gross_amount] ), 29),
+				("Total Discount Amount", NAMEOF ( fact_ar02_sales_revenue_per_item_report[total_discount_amount] ), 30),
+				("Amount", NAMEOF ( fact_ar02_sales_revenue_per_item_report[amount] ), 31),
+				("Amount Before Tax", NAMEOF ( fact_ar02_sales_revenue_per_item_report[amount_before_tax] ), 32),
+				("Tax Amount", NAMEOF ( fact_ar02_sales_revenue_per_item_report[tax_amount] ), 33),
+				("Amount Included Sales Tax", NAMEOF ( fact_ar02_sales_revenue_per_item_report[amount_included_sales_tax] ), 34),
+				("Exchange Rate", NAMEOF ( fact_ar02_sales_revenue_per_item_report[exchange_rate] ), 35),
+				("Sales Tax Group", NAMEOF ( fact_ar02_sales_revenue_per_item_report[sales_tax_group] ), 36),
+				("Item Sales Tax Group", NAMEOF ( fact_ar02_sales_revenue_per_item_report[item_sales_tax_group] ), 37),
+				("Main Customer", NAMEOF ( fact_ar02_sales_revenue_per_item_report[main_customer] ), 38),
+				("Target Customer Code", NAMEOF ( fact_ar02_sales_revenue_per_item_report[target_customer_code] ), 39),
+				("Targe Customer", NAMEOF ( fact_ar02_sales_revenue_per_item_report[targe_customer] ), 40),
+				("Customer Group", NAMEOF ( dim_customer[customer_group] ), 41),
+				("Salesman Code", NAMEOF ( fact_ar02_sales_revenue_per_item_report[salesman_code] ), 42),
+				("Salesman Name", NAMEOF ( fact_ar02_sales_revenue_per_item_report[salesman_name] ), 43),
+				("A00_BusinessUnit", NAMEOF ( fact_ar02_sales_revenue_per_item_report[a00_businessunit] ), 44),
+				("A04_Location", NAMEOF ( fact_ar02_sales_revenue_per_item_report[a04_location] ), 45),
+				("A08_Division", NAMEOF ( fact_ar02_sales_revenue_per_item_report[a08_division] ), 46),
+				("A09_Species", NAMEOF ( fact_ar02_sales_revenue_per_item_report[a09_species] ), 47),
+				("Sales Pool", NAMEOF ( fact_ar02_sales_revenue_per_item_report[sales_pool] ), 48),
+				("Created by", NAMEOF ( fact_ar02_sales_revenue_per_item_report[created_by] ), 49)
+				}

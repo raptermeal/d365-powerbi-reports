@@ -1,0 +1,43 @@
+/// 공용 차원: dim_item
+table dim_item
+
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	column 'item_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_name
+
+	column 'product_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column 'search_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: search_name
+
+	column 'item_group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_group
+
+	column 'unit'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: unit
+
+	partition dim_item = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("dim_item"),
+					Typed = Table.TransformColumnTypes(Source, {{"item_number", type text}, {"item_name", type text}, {"product_name", type text}, {"search_name", type text}, {"item_group", type text}, {"unit", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

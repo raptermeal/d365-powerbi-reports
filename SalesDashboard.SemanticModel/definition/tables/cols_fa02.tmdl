@@ -1,0 +1,55 @@
+/// FA02 표시 컬럼 선택 (필드 매개 변수)
+table cols_fa02
+
+	column cols_fa02
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_fa02_order
+
+		relatedColumnDetails
+			groupByColumn: cols_fa02_fields
+
+	column cols_fa02_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_fa02_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_fa02_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_fa02 = calculated
+		mode: import
+		source =
+				{
+				("Legal", NAMEOF ( fact_fa02_fixed_assets_summary_report[legal] ), 0),
+				("No.", NAMEOF ( fact_fa02_fixed_assets_summary_report[no] ), 1),
+				("Name", NAMEOF ( fact_fa02_fixed_assets_summary_report[name] ), 2),
+				("FA Number", NAMEOF ( fact_fa02_fixed_assets_summary_report[fa_number] ), 3),
+				("Asset Group", NAMEOF ( fact_fa02_fixed_assets_summary_report[asset_group] ), 4),
+				("BU", NAMEOF ( fact_fa02_fixed_assets_summary_report[bu] ), 5),
+				("Site", NAMEOF ( fact_fa02_fixed_assets_summary_report[site] ), 6),
+				("Depreciation Account", NAMEOF ( fact_fa02_fixed_assets_summary_report[depreciation_account] ), 7),
+				("FA Account", NAMEOF ( fact_fa02_fixed_assets_summary_report[fa_account] ), 8),
+				("Fee Account", NAMEOF ( fact_fa02_fixed_assets_summary_report[fee_account] ), 9),
+				("A01_Cost", NAMEOF ( fact_fa02_fixed_assets_summary_report[a01_cost] ), 10),
+				("A03_Dep", NAMEOF ( fact_fa02_fixed_assets_summary_report[a03_dep] ), 11),
+				("Quantity", NAMEOF ( fact_fa02_fixed_assets_summary_report[quantity] ), 12),
+				("Date Used", NAMEOF ( fact_fa02_fixed_assets_summary_report[date_used] ), 13),
+				("FA Opening", NAMEOF ( fact_fa02_fixed_assets_summary_report[fa_opening] ), 14),
+				("FA Arising During The Period", NAMEOF ( fact_fa02_fixed_assets_summary_report[fa_arising_during_the_period] ), 15),
+				("Life Time", NAMEOF ( fact_fa02_fixed_assets_summary_report[life_time] ), 16),
+				("FA Closing", NAMEOF ( fact_fa02_fixed_assets_summary_report[fa_closing] ), 17)
+				}

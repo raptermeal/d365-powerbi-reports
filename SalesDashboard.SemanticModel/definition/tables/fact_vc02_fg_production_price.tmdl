@@ -1,0 +1,132 @@
+/// VC02 FG Production Price (엑셀 시트 R_VC02)
+table fact_vc02_fg_production_price
+
+	/// SiteID
+	column 'siteid'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: siteid
+
+	/// isBagItem
+	column 'isbagitem'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: isbagitem
+
+	/// Item Code
+	column 'item_code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_code
+
+	/// Quantity
+	column 'quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity
+
+	/// Value
+	column 'value'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: value
+
+	/// Average Price
+	column 'average_price'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: average_price
+
+	/// Production cost (vnd kg)
+	column 'production_cost_vnd_kg'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: production_cost_vnd_kg
+
+	/// Material cost (vnd/kg)
+	column 'material_cost_vnd_kg'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: material_cost_vnd_kg
+
+	/// Raw Material cost (vnd/kg)
+	column 'raw_material_cost_vnd_kg'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: raw_material_cost_vnd_kg
+
+	/// Packaging cost (vnd/kg)
+	column 'packaging_cost_vnd_kg'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: packaging_cost_vnd_kg
+
+	/// Production value (vnd)
+	column 'production_value_vnd'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: production_value_vnd
+
+	/// Material value (vnd)
+	column 'material_value_vnd'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: material_value_vnd
+
+	/// Raw Material value (vnd)
+	column 'raw_material_value_vnd'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: raw_material_value_vnd
+
+	/// Packaging value (vnd)
+	column 'packaging_value_vnd'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: packaging_value_vnd
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'posting_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: posting_date
+	partition fact_vc02_fg_production_price = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_vc02_fg_production_price"),
+					Typed = Table.TransformColumnTypes(Source, {{"siteid", type text}, {"isbagitem", type text}, {"item_code", type text}, {"quantity", Int64.Type}, {"value", type number}, {"average_price", type number}, {"production_cost_vnd_kg", type number}, {"material_cost_vnd_kg", type number}, {"raw_material_cost_vnd_kg", type number}, {"packaging_cost_vnd_kg", type number}, {"production_value_vnd", type number}, {"material_value_vnd", type number}, {"raw_material_value_vnd", type number}, {"packaging_value_vnd", type number}, {"legal", type text}, {"posting_date", type date}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

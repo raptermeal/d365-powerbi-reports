@@ -1,0 +1,152 @@
+/// AR09 Sales Volume report (엑셀 시트 R_AR09)
+table fact_ar09_sales_volume_report
+
+	/// Factory Code
+	column 'factory_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: factory_code
+
+	/// Sales Manager Code
+	column 'sales_manager_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sales_manager_code
+
+	/// Class Group
+	column 'class_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: class_group
+
+	/// Class Subgroup
+	column 'class_subgroup'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: class_subgroup
+
+	/// Customer Code
+	column 'customer_code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_code
+
+	/// Customer Gidnumer
+	column 'customer_gidnumer'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: customer_gidnumer
+
+	/// Customer Type
+	column 'customer_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: customer_type
+
+	/// Product Code
+	column 'product_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: product_code
+
+	/// Quantity
+	column 'quantity'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity
+
+	/// CI Number
+	column 'ci_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: ci_number
+
+	/// SOR Number
+	column 'sor_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sor_number
+
+	/// Vehicle Ticket Document
+	column 'vehicle_ticket_document'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: vehicle_ticket_document
+
+	/// Plate Number
+	column 'plate_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: plate_number
+
+	/// Sale Date
+	column 'sale_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: sale_date
+
+	/// Sales Date Month
+	column 'sales_date_month'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sales_date_month
+
+	/// Warehouse Code
+	column 'warehouse_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: warehouse_code
+
+	/// Class Type
+	column 'class_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: class_type
+
+	/// Packaging Type
+	column 'packaging_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: packaging_type
+
+	/// Car In/Out
+	column 'car_in_out'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: car_in_out
+
+	/// SI
+	column 'si'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: si
+	partition fact_ar09_sales_volume_report = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ar09_sales_volume_report"),
+					Typed = Table.TransformColumnTypes(Source, {{"factory_code", type text}, {"sales_manager_code", type text}, {"class_group", type text}, {"class_subgroup", type text}, {"customer_code", type text}, {"customer_gidnumer", type text}, {"customer_type", type text}, {"product_code", type text}, {"quantity", Int64.Type}, {"ci_number", type text}, {"sor_number", type text}, {"vehicle_ticket_document", type text}, {"plate_number", type text}, {"sale_date", type date}, {"sales_date_month", type text}, {"warehouse_code", type text}, {"class_type", type text}, {"packaging_type", type text}, {"car_in_out", type text}, {"si", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

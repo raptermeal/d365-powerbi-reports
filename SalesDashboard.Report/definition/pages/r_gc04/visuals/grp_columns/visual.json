@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "grp_columns",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 15500,
+    "width": 1280,
+    "height": 720,
+    "tabOrder": 15500
+  },
+  "visualGroup": {
+    "displayName": "Columns popup",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

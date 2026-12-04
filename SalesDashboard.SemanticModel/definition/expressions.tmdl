@@ -1,0 +1,18 @@
+/// 샘플 데이터 폴더 (data/<entity>.csv). 폴더를 옮기면 여기만 수정
+expression DataFolder = "C:\repo\pbi-test\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text
+
+/// 엔티티(테이블)명으로 원본 테이블을 가져오는 공통 함수. 모든 테이블 쿼리가 이 함수를 사용함
+/// Databricks로 전환할 때는 이 함수 본문만 아래처럼 교체 (Catalog/Schema/Host/HttpPath 파라미터 추가):
+///   Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+///   Result = Source{[Name = Catalog, Kind = "Database"]}[Data]{[Name = Schema, Kind = "Schema"]}[Data]{[Name = entity, Kind = "Table"]}[Data]
+expression fnGetTable =
+		(entity as text) as table =>
+		let
+			Source = Csv.Document(File.Contents(DataFolder & entity & ".csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Result = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+			Result
+
+	annotation PBI_ResultType = Function

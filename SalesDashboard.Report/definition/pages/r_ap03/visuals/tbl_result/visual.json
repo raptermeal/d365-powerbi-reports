@@ -1,0 +1,1009 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tbl_result",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 7000,
+    "width": 1240,
+    "height": 604,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "legal"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.legal",
+              "nativeQueryRef": "legal",
+              "displayName": "Legal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "purchase_order"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.purchase_order",
+              "nativeQueryRef": "purchase_order",
+              "displayName": "Purchase Order"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "purchase_agreement"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.purchase_agreement",
+              "nativeQueryRef": "purchase_agreement",
+              "displayName": "Purchase Agreement"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "product_receipt"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.product_receipt",
+              "nativeQueryRef": "product_receipt",
+              "displayName": "Product receipt"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "order_account"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.order_account",
+              "nativeQueryRef": "order_account",
+              "displayName": "Order Account"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_vendor"
+                    }
+                  },
+                  "Property": "vendor_name"
+                }
+              },
+              "queryRef": "dim_vendor.vendor_name",
+              "nativeQueryRef": "vendor_name",
+              "displayName": "Vendor Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "line_number"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.line_number",
+              "nativeQueryRef": "line_number",
+              "displayName": "Line Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "terms_of_payment"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.terms_of_payment",
+              "nativeQueryRef": "terms_of_payment",
+              "displayName": "Terms of payment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "item"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.item",
+              "nativeQueryRef": "item",
+              "displayName": "Item"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "description"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.description",
+              "nativeQueryRef": "description",
+              "displayName": "Description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "ordered"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.ordered",
+              "nativeQueryRef": "ordered",
+              "displayName": "Ordered"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "received"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.received",
+              "nativeQueryRef": "received",
+              "displayName": "Received"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "amount"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.amount",
+              "nativeQueryRef": "amount",
+              "displayName": "Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "remaining_quantity"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.remaining_quantity",
+              "nativeQueryRef": "remaining_quantity",
+              "displayName": "Remaining Quantity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "unposted_invoice"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.unposted_invoice",
+              "nativeQueryRef": "unposted_invoice",
+              "displayName": "Unposted Invoice"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "truck_number"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.truck_number",
+              "nativeQueryRef": "truck_number",
+              "displayName": "Truck Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "packing_form"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.packing_form",
+              "nativeQueryRef": "packing_form",
+              "displayName": "Packing Form"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "vt_id"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.vt_id",
+              "nativeQueryRef": "vt_id",
+              "displayName": "VT ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "driver_name"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.driver_name",
+              "nativeQueryRef": "driver_name",
+              "displayName": "Driver Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "document_number"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.document_number",
+              "nativeQueryRef": "document_number",
+              "displayName": "Document Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "po_delivery_date"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.po_delivery_date",
+              "nativeQueryRef": "po_delivery_date",
+              "displayName": "PO Delivery Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "po_confirmed_delivery_date"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.po_confirmed_delivery_date",
+              "nativeQueryRef": "po_confirmed_delivery_date",
+              "displayName": "PO Confirmed Delivery Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "por_date"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.por_date",
+              "nativeQueryRef": "por_date",
+              "displayName": "POR Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ap03_inquiry_product_receipt_line"
+                    }
+                  },
+                  "Property": "incoterm"
+                }
+              },
+              "queryRef": "fact_ap03_inquiry_product_receipt_line.incoterm",
+              "nativeQueryRef": "incoterm",
+              "displayName": "Incoterm"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cols_ap03"
+                    }
+                  },
+                  "Property": "cols_ap03"
+                }
+              },
+              "index": 0,
+              "length": 24
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.legal"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.po_delivery_date"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFF4E0'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.legal"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.purchase_order"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "172D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.purchase_agreement"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.product_receipt"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.order_account"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "207D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_vendor.vendor_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.line_number"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.terms_of_payment"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "67D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.item"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "235D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.description"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.ordered"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.received"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.amount"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.remaining_quantity"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.unposted_invoice"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.truck_number"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.packing_form"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.vt_id"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.driver_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.document_number"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.po_delivery_date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "114D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.po_confirmed_delivery_date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.por_date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ap03_inquiry_product_receipt_line.incoterm"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

@@ -1,0 +1,1317 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tbl_result",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 7000,
+    "width": 1240,
+    "height": 604,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "legal_entity"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.legal_entity",
+              "nativeQueryRef": "legal_entity",
+              "displayName": "Legal Entity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "code"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.code",
+              "nativeQueryRef": "code",
+              "displayName": "Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_item"
+                    }
+                  },
+                  "Property": "search_name"
+                }
+              },
+              "queryRef": "dim_item.search_name",
+              "nativeQueryRef": "search_name",
+              "displayName": "Search Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.name",
+              "nativeQueryRef": "name",
+              "displayName": "Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_customer"
+                    }
+                  },
+                  "Property": "customer_group"
+                }
+              },
+              "queryRef": "dim_customer.customer_group",
+              "nativeQueryRef": "customer_group",
+              "displayName": "Customer Group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "terms_of_payment"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.terms_of_payment",
+              "nativeQueryRef": "terms_of_payment",
+              "displayName": "Terms Of Payment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "currency_code"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.currency_code",
+              "nativeQueryRef": "currency_code",
+              "displayName": "Currency Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "total_credit_limit"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.total_credit_limit",
+              "nativeQueryRef": "total_credit_limit",
+              "displayName": "Total Credit Limit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "secured"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.secured",
+              "nativeQueryRef": "secured",
+              "displayName": "Secured"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "insecured"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.insecured",
+              "nativeQueryRef": "insecured",
+              "displayName": "Insecured"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "balance_as_of_04_05_2026"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.balance_as_of_04_05_2026",
+              "nativeQueryRef": "balance_as_of_04_05_2026",
+              "displayName": "Balance as of 04/05/2026"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "periodic_discount"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.periodic_discount",
+              "nativeQueryRef": "periodic_discount",
+              "displayName": "Periodic Discount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "outstanding_net"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.outstanding_net",
+              "nativeQueryRef": "outstanding_net",
+              "displayName": "Outstanding Net"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "current"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.current",
+              "nativeQueryRef": "current",
+              "displayName": "Current"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "1_90_days"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.1_90_days",
+              "nativeQueryRef": "1_90_days",
+              "displayName": "1-90 Days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "91_120_days"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.91_120_days",
+              "nativeQueryRef": "91_120_days",
+              "displayName": "91-120 Days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "121_180_days"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.121_180_days",
+              "nativeQueryRef": "121_180_days",
+              "displayName": "121-180 Days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "181_360_days"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.181_360_days",
+              "nativeQueryRef": "181_360_days",
+              "displayName": "181-360 Days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "over_360_days"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.over_360_days",
+              "nativeQueryRef": "over_360_days",
+              "displayName": "Over 360 Days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "purchase"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.purchase",
+              "nativeQueryRef": "purchase",
+              "displayName": "Purchase"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "payment"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.payment",
+              "nativeQueryRef": "payment",
+              "displayName": "Payment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "sales_responsible"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.sales_responsible",
+              "nativeQueryRef": "sales_responsible",
+              "displayName": "Sales responsible"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "sales_responsible_name"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.sales_responsible_name",
+              "nativeQueryRef": "sales_responsible_name",
+              "displayName": "Sales responsible name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "junior_supervisor"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.junior_supervisor",
+              "nativeQueryRef": "junior_supervisor",
+              "displayName": "Junior Supervisor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "junior_supervisor_name"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.junior_supervisor_name",
+              "nativeQueryRef": "junior_supervisor_name",
+              "displayName": "Junior Supervisor Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "supervisor"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.supervisor",
+              "nativeQueryRef": "supervisor",
+              "displayName": "Supervisor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "supervisor_name"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.supervisor_name",
+              "nativeQueryRef": "supervisor_name",
+              "displayName": "Supervisor Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "junior_area_sales_manager"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.junior_area_sales_manager",
+              "nativeQueryRef": "junior_area_sales_manager",
+              "displayName": "Junior Area Sales Manager"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "junior_area_sales_manager_name"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.junior_area_sales_manager_name",
+              "nativeQueryRef": "junior_area_sales_manager_name",
+              "displayName": "Junior Area Sales Manager Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "area_sales_manager"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.area_sales_manager",
+              "nativeQueryRef": "area_sales_manager",
+              "displayName": "Area Sales Manager"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "area_sales_manager_name"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.area_sales_manager_name",
+              "nativeQueryRef": "area_sales_manager_name",
+              "displayName": "Area Sales Manager Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "sales_manager"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.sales_manager",
+              "nativeQueryRef": "sales_manager",
+              "displayName": "Sales Manager"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "sales_manager_name"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.sales_manager_name",
+              "nativeQueryRef": "sales_manager_name",
+              "displayName": "Sales Manager Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar06_customer_aging_report"
+                    }
+                  },
+                  "Property": "a00_business_unit"
+                }
+              },
+              "queryRef": "fact_ar06_customer_aging_report.a00_business_unit",
+              "nativeQueryRef": "a00_business_unit",
+              "displayName": "A00 Business Unit"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cols_ar06"
+                    }
+                  },
+                  "Property": "cols_ar06"
+                }
+              },
+              "index": 0,
+              "length": 34
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.legal_entity"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_customer.customer_group"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.a00_business_unit"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFF4E0'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.legal_entity"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_item.search_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_customer.customer_group"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "81D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.terms_of_payment"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.currency_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.total_credit_limit"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.secured"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.insecured"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "114D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.balance_as_of_04_05_2026"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.periodic_discount"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.outstanding_net"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.current"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.1_90_days"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.91_120_days"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.121_180_days"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.181_360_days"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.over_360_days"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.purchase"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.payment"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.sales_responsible"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "136D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.sales_responsible_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.junior_supervisor"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "151D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.junior_supervisor_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.supervisor"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "151D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.supervisor_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "114D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.junior_area_sales_manager"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "143D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.junior_area_sales_manager_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.area_sales_manager"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.area_sales_manager_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.sales_manager"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.sales_manager_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "165D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar06_customer_aging_report.a00_business_unit"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

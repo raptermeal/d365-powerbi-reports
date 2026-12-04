@@ -1,0 +1,53 @@
+/// GL03 Sales Revenue For Top SKUs By Legal (엑셀 시트 R_GL03)
+table fact_gl03_sales_revenue_for_top_skus_by_legal
+
+	/// STT
+	column 'stt'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: stt
+
+	/// Item Number
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// Produced Qty Received
+	column 'produced_qty_received'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: produced_qty_received
+
+	/// Sold Qty
+	column 'sold_qty'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sold_qty
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'posting_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: posting_date
+	partition fact_gl03_sales_revenue_for_top_skus_by_legal = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_gl03_sales_revenue_for_top_skus_by_legal"),
+					Typed = Table.TransformColumnTypes(Source, {{"stt", Int64.Type}, {"item_number", type text}, {"produced_qty_received", type text}, {"sold_qty", type text}, {"legal", type text}, {"posting_date", type date}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

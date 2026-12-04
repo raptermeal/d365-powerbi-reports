@@ -1,0 +1,116 @@
+/// PC02 Production Order (엑셀 시트 R_PC02)
+table fact_pc02_production_order
+
+	/// Production
+	column 'production'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: production
+
+	/// Date of LSX
+	column 'date_of_lsx'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date_of_lsx
+
+	/// Picking List
+	column 'picking_list'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: picking_list
+
+	/// Report As Finished
+	column 'report_as_finished'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: report_as_finished
+
+	/// Date of RAF/Picking List
+	column 'date_of_raf_picking_list'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: date_of_raf_picking_list
+
+	/// Item Number
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// Consumption
+	column 'consumption'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: consumption
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// Location
+	column 'location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: location
+
+	/// Batch Number
+	column 'batch_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: batch_number
+
+	/// Lot ID
+	column 'lot_id'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: lot_id
+
+	/// Posted
+	column 'posted'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: posted
+
+	/// Posted On
+	column 'posted_on'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: posted_on
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_pc02_production_order = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_pc02_production_order"),
+					Typed = Table.TransformColumnTypes(Source, {{"production", type text}, {"date_of_lsx", type date}, {"picking_list", type text}, {"report_as_finished", type text}, {"date_of_raf_picking_list", type date}, {"item_number", type text}, {"consumption", Int64.Type}, {"site", type text}, {"warehouse", type text}, {"location", type text}, {"batch_number", type text}, {"lot_id", type text}, {"posted", type text}, {"posted_on", type date}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

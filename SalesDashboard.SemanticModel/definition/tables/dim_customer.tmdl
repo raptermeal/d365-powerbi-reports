@@ -1,0 +1,28 @@
+/// 공용 차원: dim_customer
+table dim_customer
+
+	column 'customer_account'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_account
+
+	column 'customer_name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column 'customer_group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_group
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("dim_customer"),
+					Typed = Table.TransformColumnTypes(Source, {{"customer_account", type text}, {"customer_name", type text}, {"customer_group", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

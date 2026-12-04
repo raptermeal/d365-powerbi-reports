@@ -1,0 +1,279 @@
+/// AP02 PO list (엑셀 시트 R_AP02)
+table fact_ap02_po_list
+
+	/// Site
+	column 'site'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: site
+
+	/// Issue Date
+	column 'issue_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: issue_date
+
+	/// Validity Date
+	column 'validity_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: validity_date
+
+	/// PAG Number
+	column 'pag_number'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: pag_number
+
+	/// Order
+	column 'order'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: order
+
+	/// Status
+	column 'status'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: status
+
+	/// Supplier Code
+	column 'supplier_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: supplier_code
+
+	/// Supplier Name
+	column 'supplier_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: supplier_name
+
+	/// Code
+	column 'code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: code
+
+	/// Name
+	column 'name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: name
+
+	/// Line Status
+	column 'line_status'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: line_status
+
+	/// Ordered Qty
+	column 'ordered_qty'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: ordered_qty
+
+	/// Regular Price
+	column 'regular_price'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: regular_price
+
+	/// Agreed Price
+	column 'agreed_price'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: agreed_price
+
+	/// Net Value
+	column 'net_value'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: net_value
+
+	/// Value Include VAT
+	column 'value_include_vat'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: value_include_vat
+
+	/// Variation
+	column 'variation'
+		dataType: double
+		formatString: #,##0.00
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: variation
+
+	/// Ordered Qty(incl.Variation)
+	column 'ordered_qty_incl_variation'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: ordered_qty_incl_variation
+
+	/// Quantity Execute
+	column 'quantity_execute'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: quantity_execute
+
+	/// Difference
+	column 'difference'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: difference
+
+	/// Sales Tax Group
+	column 'sales_tax_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sales_tax_group
+
+	/// Item Sales Tax Group
+	column 'item_sales_tax_group'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: item_sales_tax_group
+
+	/// Currency
+	column 'currency'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: currency
+
+	/// PO Type
+	column 'po_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: po_type
+
+	/// Due Date
+	column 'due_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: due_date
+
+	/// Terms of payment
+	column 'terms_of_payment'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: terms_of_payment
+
+	/// Incoterm
+	column 'incoterm'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: incoterm
+
+	/// Warehouse
+	column 'warehouse'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse
+
+	/// A01 CostCategory
+	column 'a01_costcategory'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a01_costcategory
+
+	/// A03 Department
+	column 'a03_department'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a03_department
+
+	/// A04 Location
+	column 'a04_location'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a04_location
+
+	/// Note
+	column 'note'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: note
+
+	/// PO Notes
+	column 'po_notes'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: po_notes
+
+	/// Created By
+	column 'created_by'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: created_by
+
+	/// Created Datetime
+	column 'created_datetime'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: created_datetime
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+	partition fact_ap02_po_list = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_ap02_po_list"),
+					Typed = Table.TransformColumnTypes(Source, {{"site", type text}, {"issue_date", type date}, {"validity_date", type date}, {"pag_number", type text}, {"order", type text}, {"status", type text}, {"supplier_code", type text}, {"supplier_name", type text}, {"code", type text}, {"name", type text}, {"line_status", type text}, {"ordered_qty", Int64.Type}, {"regular_price", Int64.Type}, {"agreed_price", Int64.Type}, {"net_value", Int64.Type}, {"value_include_vat", Int64.Type}, {"variation", type number}, {"ordered_qty_incl_variation", Int64.Type}, {"quantity_execute", Int64.Type}, {"difference", Int64.Type}, {"sales_tax_group", type text}, {"item_sales_tax_group", type text}, {"currency", type text}, {"po_type", type text}, {"due_date", type date}, {"terms_of_payment", type text}, {"incoterm", type text}, {"warehouse", type text}, {"a01_costcategory", type text}, {"a03_department", type text}, {"a04_location", type text}, {"note", type text}, {"po_notes", type text}, {"created_by", type text}, {"created_datetime", type date}, {"item_number", type text}, {"legal", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

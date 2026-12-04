@@ -1,0 +1,1817 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tbl_result",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 7000,
+    "width": 1240,
+    "height": 604,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "invoice_type"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.invoice_type",
+              "nativeQueryRef": "invoice_type",
+              "displayName": "Invoice Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "sales_order_number"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.sales_order_number",
+              "nativeQueryRef": "sales_order_number",
+              "displayName": "Sales Order Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "vat_serial_number"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.vat_serial_number",
+              "nativeQueryRef": "vat_serial_number",
+              "displayName": "VAT Serial Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "vat_invoice_number"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.vat_invoice_number",
+              "nativeQueryRef": "vat_invoice_number",
+              "displayName": "VAT Invoice Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "si_no"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.si_no",
+              "nativeQueryRef": "si_no",
+              "displayName": "SI No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "voucher_no"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.voucher_no",
+              "nativeQueryRef": "voucher_no",
+              "displayName": "Voucher No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.date",
+              "nativeQueryRef": "date",
+              "displayName": "Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "invoice_date"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.invoice_date",
+              "nativeQueryRef": "invoice_date",
+              "displayName": "Invoice Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "due_date"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.due_date",
+              "nativeQueryRef": "due_date",
+              "displayName": "Due Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "site"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.site",
+              "nativeQueryRef": "site",
+              "displayName": "Site"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "warehouse"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.warehouse",
+              "nativeQueryRef": "warehouse",
+              "displayName": "Warehouse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "warehouse_name"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.warehouse_name",
+              "nativeQueryRef": "warehouse_name",
+              "displayName": "Warehouse Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "location"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.location",
+              "nativeQueryRef": "location",
+              "displayName": "Location"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "line_number"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.line_number",
+              "nativeQueryRef": "line_number",
+              "displayName": "Line Number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "item_code"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.item_code",
+              "nativeQueryRef": "item_code",
+              "displayName": "Item Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "description"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.description",
+              "nativeQueryRef": "description",
+              "displayName": "Description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_item"
+                    }
+                  },
+                  "Property": "search_name"
+                }
+              },
+              "queryRef": "dim_item.search_name",
+              "nativeQueryRef": "search_name",
+              "displayName": "Search Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_item"
+                    }
+                  },
+                  "Property": "item_group"
+                }
+              },
+              "queryRef": "dim_item.item_group",
+              "nativeQueryRef": "item_group",
+              "displayName": "Item Group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "5class_group"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.5class_group",
+              "nativeQueryRef": "5class_group",
+              "displayName": "5Class Group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "cw_quantity"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.cw_quantity",
+              "nativeQueryRef": "cw_quantity",
+              "displayName": "CW Quantity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "quantity"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.quantity",
+              "nativeQueryRef": "quantity",
+              "displayName": "Quantity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_item"
+                    }
+                  },
+                  "Property": "unit"
+                }
+              },
+              "queryRef": "dim_item.unit",
+              "nativeQueryRef": "unit",
+              "displayName": "Unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "sales_price"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.sales_price",
+              "nativeQueryRef": "sales_price",
+              "displayName": "Sales Price"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "price_include_sales_tax"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.price_include_sales_tax",
+              "nativeQueryRef": "price_include_sales_tax",
+              "displayName": "Price Include Sales Tax"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "currency"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.currency",
+              "nativeQueryRef": "currency",
+              "displayName": "Currency"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "discount_amount"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.discount_amount",
+              "nativeQueryRef": "discount_amount",
+              "displayName": "Discount Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "discount_percent"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.discount_percent",
+              "nativeQueryRef": "discount_percent",
+              "displayName": "Discount Percent"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "multiline_discount"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.multiline_discount",
+              "nativeQueryRef": "multiline_discount",
+              "displayName": "Multiline Discount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "multiline_discount_percentage"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.multiline_discount_percentage",
+              "nativeQueryRef": "multiline_discount_percentage",
+              "displayName": "Multiline Discount Percentage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "gross_amount"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.gross_amount",
+              "nativeQueryRef": "gross_amount",
+              "displayName": "Gross Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "total_discount_amount"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.total_discount_amount",
+              "nativeQueryRef": "total_discount_amount",
+              "displayName": "Total Discount Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "amount"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.amount",
+              "nativeQueryRef": "amount",
+              "displayName": "Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "amount_before_tax"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.amount_before_tax",
+              "nativeQueryRef": "amount_before_tax",
+              "displayName": "Amount Before Tax"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "tax_amount"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.tax_amount",
+              "nativeQueryRef": "tax_amount",
+              "displayName": "Tax Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "amount_included_sales_tax"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.amount_included_sales_tax",
+              "nativeQueryRef": "amount_included_sales_tax",
+              "displayName": "Amount Included Sales Tax"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "exchange_rate"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.exchange_rate",
+              "nativeQueryRef": "exchange_rate",
+              "displayName": "Exchange Rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "sales_tax_group"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.sales_tax_group",
+              "nativeQueryRef": "sales_tax_group",
+              "displayName": "Sales Tax Group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "item_sales_tax_group"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.item_sales_tax_group",
+              "nativeQueryRef": "item_sales_tax_group",
+              "displayName": "Item Sales Tax Group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "main_customer"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.main_customer",
+              "nativeQueryRef": "main_customer",
+              "displayName": "Main Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "target_customer_code"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.target_customer_code",
+              "nativeQueryRef": "target_customer_code",
+              "displayName": "Target Customer Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "targe_customer"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.targe_customer",
+              "nativeQueryRef": "targe_customer",
+              "displayName": "Targe Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_customer"
+                    }
+                  },
+                  "Property": "customer_group"
+                }
+              },
+              "queryRef": "dim_customer.customer_group",
+              "nativeQueryRef": "customer_group",
+              "displayName": "Customer Group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "salesman_code"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.salesman_code",
+              "nativeQueryRef": "salesman_code",
+              "displayName": "Salesman Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "salesman_name"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.salesman_name",
+              "nativeQueryRef": "salesman_name",
+              "displayName": "Salesman Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "a00_businessunit"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.a00_businessunit",
+              "nativeQueryRef": "a00_businessunit",
+              "displayName": "A00_BusinessUnit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "a04_location"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.a04_location",
+              "nativeQueryRef": "a04_location",
+              "displayName": "A04_Location"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "a08_division"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.a08_division",
+              "nativeQueryRef": "a08_division",
+              "displayName": "A08_Division"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "a09_species"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.a09_species",
+              "nativeQueryRef": "a09_species",
+              "displayName": "A09_Species"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "sales_pool"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.sales_pool",
+              "nativeQueryRef": "sales_pool",
+              "displayName": "Sales Pool"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ar02_sales_revenue_per_item_report"
+                    }
+                  },
+                  "Property": "created_by"
+                }
+              },
+              "queryRef": "fact_ar02_sales_revenue_per_item_report.created_by",
+              "nativeQueryRef": "created_by",
+              "displayName": "Created by"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cols_ar02"
+                    }
+                  },
+                  "Property": "cols_ar02"
+                }
+              },
+              "index": 0,
+              "length": 50
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.date"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_customer.customer_group"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.site"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.warehouse"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E87200'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.a00_businessunit"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFF4E0'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A1A1A'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDEDED'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.invoice_type"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "99D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.sales_order_number"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.vat_serial_number"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.vat_invoice_number"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.si_no"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.voucher_no"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.invoice_date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.due_date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.site"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.warehouse"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "144D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.warehouse_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.location"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.line_number"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "67D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.item_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.description"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_item.search_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_item.item_group"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.5class_group"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.cw_quantity"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.quantity"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_item.unit"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.sales_price"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "114D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.price_include_sales_tax"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.currency"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.discount_amount"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.discount_percent"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.multiline_discount"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "151D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.multiline_discount_percentage"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.gross_amount"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "121D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.total_discount_amount"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.amount"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.amount_before_tax"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "109D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.tax_amount"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "129D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.amount_included_sales_tax"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.exchange_rate"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.sales_tax_group"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.item_sales_tax_group"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "109D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.main_customer"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "114D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.target_customer_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "144D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.targe_customer"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "102D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_customer.customer_group"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.salesman_code"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "137D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.salesman_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "136D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.a00_businessunit"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.a04_location"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "123D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.a08_division"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "116D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.a09_species"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.sales_pool"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ar02_sales_revenue_per_item_report.created_by"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

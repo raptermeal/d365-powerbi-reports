@@ -1,0 +1,85 @@
+/// GL01 Trial Balance (엑셀 시트 R_GL01)
+table fact_gl01_trial_balance
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// A02_Intercompany
+	column 'a02_intercompany'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a02_intercompany
+
+	/// A03_Department
+	column 'a03_department'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a03_department
+
+	/// A05_Employee
+	column 'a05_employee'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: a05_employee
+
+	/// Name
+	column 'name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: name
+
+	/// Opening Balance
+	column 'opening_balance'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: opening_balance
+
+	/// Debit
+	column 'debit'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: debit
+
+	/// Credit
+	column 'credit'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: credit
+
+	/// Closing Balance
+	column 'closing_balance'
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		isAvailableInMdx: false
+		sourceColumn: closing_balance
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'posting_date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: posting_date
+	partition fact_gl01_trial_balance = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_gl01_trial_balance"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"a02_intercompany", type text}, {"a03_department", type text}, {"a05_employee", type text}, {"name", type text}, {"opening_balance", Int64.Type}, {"debit", Int64.Type}, {"credit", Int64.Type}, {"closing_balance", Int64.Type}, {"posting_date", type date}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

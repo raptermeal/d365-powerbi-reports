@@ -1,0 +1,71 @@
+/// AR06 표시 컬럼 선택 (필드 매개 변수)
+table cols_ar06
+
+	column cols_ar06
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_ar06_order
+
+		relatedColumnDetails
+			groupByColumn: cols_ar06_fields
+
+	column cols_ar06_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_ar06_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_ar06_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_ar06 = calculated
+		mode: import
+		source =
+				{
+				("Legal Entity", NAMEOF ( fact_ar06_customer_aging_report[legal_entity] ), 0),
+				("Code", NAMEOF ( fact_ar06_customer_aging_report[code] ), 1),
+				("Search Name", NAMEOF ( dim_item[search_name] ), 2),
+				("Name", NAMEOF ( fact_ar06_customer_aging_report[name] ), 3),
+				("Customer Group", NAMEOF ( dim_customer[customer_group] ), 4),
+				("Terms Of Payment", NAMEOF ( fact_ar06_customer_aging_report[terms_of_payment] ), 5),
+				("Currency Code", NAMEOF ( fact_ar06_customer_aging_report[currency_code] ), 6),
+				("Total Credit Limit", NAMEOF ( fact_ar06_customer_aging_report[total_credit_limit] ), 7),
+				("Secured", NAMEOF ( fact_ar06_customer_aging_report[secured] ), 8),
+				("Insecured", NAMEOF ( fact_ar06_customer_aging_report[insecured] ), 9),
+				("Balance as of 04/05/2026", NAMEOF ( fact_ar06_customer_aging_report[balance_as_of_04_05_2026] ), 10),
+				("Periodic Discount", NAMEOF ( fact_ar06_customer_aging_report[periodic_discount] ), 11),
+				("Outstanding Net", NAMEOF ( fact_ar06_customer_aging_report[outstanding_net] ), 12),
+				("Current", NAMEOF ( fact_ar06_customer_aging_report[current] ), 13),
+				("1-90 Days", NAMEOF ( fact_ar06_customer_aging_report[1_90_days] ), 14),
+				("91-120 Days", NAMEOF ( fact_ar06_customer_aging_report[91_120_days] ), 15),
+				("121-180 Days", NAMEOF ( fact_ar06_customer_aging_report[121_180_days] ), 16),
+				("181-360 Days", NAMEOF ( fact_ar06_customer_aging_report[181_360_days] ), 17),
+				("Over 360 Days", NAMEOF ( fact_ar06_customer_aging_report[over_360_days] ), 18),
+				("Purchase", NAMEOF ( fact_ar06_customer_aging_report[purchase] ), 19),
+				("Payment", NAMEOF ( fact_ar06_customer_aging_report[payment] ), 20),
+				("Sales responsible", NAMEOF ( fact_ar06_customer_aging_report[sales_responsible] ), 21),
+				("Sales responsible name", NAMEOF ( fact_ar06_customer_aging_report[sales_responsible_name] ), 22),
+				("Junior Supervisor", NAMEOF ( fact_ar06_customer_aging_report[junior_supervisor] ), 23),
+				("Junior Supervisor Name", NAMEOF ( fact_ar06_customer_aging_report[junior_supervisor_name] ), 24),
+				("Supervisor", NAMEOF ( fact_ar06_customer_aging_report[supervisor] ), 25),
+				("Supervisor Name", NAMEOF ( fact_ar06_customer_aging_report[supervisor_name] ), 26),
+				("Junior Area Sales Manager", NAMEOF ( fact_ar06_customer_aging_report[junior_area_sales_manager] ), 27),
+				("Junior Area Sales Manager Name", NAMEOF ( fact_ar06_customer_aging_report[junior_area_sales_manager_name] ), 28),
+				("Area Sales Manager", NAMEOF ( fact_ar06_customer_aging_report[area_sales_manager] ), 29),
+				("Area Sales Manager Name", NAMEOF ( fact_ar06_customer_aging_report[area_sales_manager_name] ), 30),
+				("Sales Manager", NAMEOF ( fact_ar06_customer_aging_report[sales_manager] ), 31),
+				("Sales Manager Name", NAMEOF ( fact_ar06_customer_aging_report[sales_manager_name] ), 32),
+				("A00 Business Unit", NAMEOF ( fact_ar06_customer_aging_report[a00_business_unit] ), 33)
+				}

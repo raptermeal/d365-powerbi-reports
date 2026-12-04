@@ -1,0 +1,177 @@
+/// MD05 Customer Sales Structure (엑셀 시트 R_MD05)
+table fact_md05_customer_sales_structure
+
+	/// Legal
+	column 'legal'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: legal
+
+	/// Customer Code
+	column 'customer_code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_code
+
+	/// Customer Type
+	column 'customer_type'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: customer_type
+
+	/// Business Sector
+	column 'business_sector'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: business_sector
+
+	/// Local Item Classification
+	column 'local_item_classification'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: local_item_classification
+
+	/// Representative Code
+	column 'representative_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: representative_code
+
+	/// Representative Name
+	column 'representative_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: representative_name
+
+	/// Junior Supervisor Code
+	column 'junior_supervisor_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: junior_supervisor_code
+
+	/// Junior Supervisor Name
+	column 'junior_supervisor_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: junior_supervisor_name
+
+	/// Supervisor Code
+	column 'supervisor_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: supervisor_code
+
+	/// Supervisor Name
+	column 'supervisor_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: supervisor_name
+
+	/// Junior Area Manager Code
+	column 'junior_area_manager_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: junior_area_manager_code
+
+	/// Junior Area Manager Name
+	column 'junior_area_manager_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: junior_area_manager_name
+
+	/// Area Manager Code
+	column 'area_manager_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: area_manager_code
+
+	/// Area Manager Name
+	column 'area_manager_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: area_manager_name
+
+	/// Junior Sales Manager Code
+	column 'junior_sales_manager_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: junior_sales_manager_code
+
+	/// Junior Sales Manager Name
+	column 'junior_sales_manager_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: junior_sales_manager_name
+
+	/// Sales Manager Code
+	column 'sales_manager_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sales_manager_code
+
+	/// Sales Manager Name
+	column 'sales_manager_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: sales_manager_name
+
+	/// Senior Sales Manager Code
+	column 'senior_sales_manager_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: senior_sales_manager_code
+
+	/// Senior Sales Manager Name
+	column 'senior_sales_manager_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: senior_sales_manager_name
+
+	/// Commercial Director Code
+	column 'commercial_director_code'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: commercial_director_code
+
+	/// Commercial Director Name
+	column 'commercial_director_name'
+		dataType: string
+		summarizeBy: none
+		isAvailableInMdx: false
+		sourceColumn: commercial_director_name
+
+	/// 기술 컬럼 (필터/관계용, 표에는 표시 안 함)
+	column 'item_number'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_number
+	partition fact_md05_customer_sales_structure = m
+		mode: import
+		source =
+				let
+					Source = fnGetTable("fact_md05_customer_sales_structure"),
+					Typed = Table.TransformColumnTypes(Source, {{"legal", type text}, {"customer_code", type text}, {"customer_type", type text}, {"business_sector", type text}, {"local_item_classification", type text}, {"representative_code", type text}, {"representative_name", type text}, {"junior_supervisor_code", type text}, {"junior_supervisor_name", type text}, {"supervisor_code", type text}, {"supervisor_name", type text}, {"junior_area_manager_code", type text}, {"junior_area_manager_name", type text}, {"area_manager_code", type text}, {"area_manager_name", type text}, {"junior_sales_manager_code", type text}, {"junior_sales_manager_name", type text}, {"sales_manager_code", type text}, {"sales_manager_name", type text}, {"senior_sales_manager_code", type text}, {"senior_sales_manager_name", type text}, {"commercial_director_code", type text}, {"commercial_director_name", type text}, {"item_number", type text}}, "en-US")
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "grp_export",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 27500,
+    "width": 1280,
+    "height": 720,
+    "tabOrder": 27500
+  },
+  "visualGroup": {
+    "displayName": "Export popup",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

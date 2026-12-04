@@ -1,0 +1,46 @@
+/// CM01 표시 컬럼 선택 (필드 매개 변수)
+table cols_cm01
+
+	column cols_cm01
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_cm01_order
+
+		relatedColumnDetails
+			groupByColumn: cols_cm01_fields
+
+	column cols_cm01_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_cm01_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_cm01_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_cm01 = calculated
+		mode: import
+		source =
+				{
+				("Production", NAMEOF ( fact_cm01_materials_in_process[production] ), 0),
+				("Item Number", NAMEOF ( fact_cm01_materials_in_process[item_number] ), 1),
+				("Product Name", NAMEOF ( dim_item[product_name] ), 2),
+				("Physical Date", NAMEOF ( fact_cm01_materials_in_process[physical_date] ), 3),
+				("Financial Date", NAMEOF ( fact_cm01_materials_in_process[financial_date] ), 4),
+				("Quantity", NAMEOF ( fact_cm01_materials_in_process[quantity] ), 5),
+				("Inventory Unit", NAMEOF ( dim_item[unit] ), 6),
+				("Physical Cost Amount", NAMEOF ( fact_cm01_materials_in_process[physical_cost_amount] ), 7),
+				("Posted Physical Value", NAMEOF ( fact_cm01_materials_in_process[posted_physical_value] ), 8)
+				}

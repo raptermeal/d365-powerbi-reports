@@ -1,0 +1,41 @@
+/// CR01 표시 컬럼 선택 (필드 매개 변수)
+table cols_cr01
+
+	column cols_cr01
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: cols_cr01_order
+
+		relatedColumnDetails
+			groupByColumn: cols_cr01_fields
+
+	column cols_cr01_fields
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: cols_cr01_order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column cols_cr01_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+	partition cols_cr01 = calculated
+		mode: import
+		source =
+				{
+				("Dhcid", NAMEOF ( fact_cr01_checking_technology_recipe_unposted_d365[dhcid] ), 0),
+				("Site Name", NAMEOF ( fact_cr01_checking_technology_recipe_unposted_d365[site_name] ), 1),
+				("Code", NAMEOF ( fact_cr01_checking_technology_recipe_unposted_d365[code] ), 2),
+				("Ccreate Date", NAMEOF ( fact_cr01_checking_technology_recipe_unposted_d365[ccreate_date] ), 3)
+				}
