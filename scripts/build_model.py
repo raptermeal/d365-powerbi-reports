@@ -7,15 +7,13 @@
 모델 구조 (스타 스키마, 사실 테이블 여러 개가 공용 차원을 공유):
   fact_<리포트> --(다:1)--> dim_legal_entity / dim_site / dim_warehouse / dim_item / dim_customer / dim_vendor
   fact_<리포트>.<기준 날짜> --(다:1)--> dim_date
-  period_preset : 조회기간 프리셋 (This month (to yesterday) 등). 새로 고침 때 TODAY()로 날짜 재계산,
-                  dim_date와 양방향 관계 -> 프리셋 선택이 날짜 -> 사실 테이블로 바로 필터 (전체 조회 후 거르기 없음)
+  조회기간 = dim_date[date] Date range 슬라이서 -> 관계로 각 사실 테이블 기준 날짜를 바로 필터
 """
 import json
 import re
 from pathlib import Path
 
-from spec_rules import (DIM_KEY, DIM_TABLE, PERIOD_PRESETS, balance_measures, column_ref, dim_links, export_params,
-                        plan_filters)
+from spec_rules import DIM_KEY, DIM_TABLE, balance_measures, column_ref, dim_links, export_params, plan_filters
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGINATED = json.loads((ROOT / "config" / "powerbi.json").read_text(encoding="utf-8"))["paginated"]
@@ -72,6 +70,7 @@ def dim_table(name, columns):
     cols = []
     if name == "dim_date":
         out.append(f"{T}dataCategory: Time")
+        out.append(PERIOD_MEASURES)
     for c in columns:
         if name == "dim_date" and c == "date":
             kind, is_int = "date", False
@@ -129,7 +128,7 @@ def fact_table(report, fact, primary, export_measure="", balances=None):
 
 
 PERIOD_MEASURES = f"""
-{T}/// 적용 시작일 = 프리셋 + Date range 선택으로 걸러진 날짜의 처음 (Export 매개변수 등)
+{T}/// 적용 시작일 = Date range 선택으로 걸러진 날짜의 처음 (Export 매개변수 등)
 {T}measure 'Period Start' = MIN ( dim_date[date] )
 {T}{T}formatString: yyyy-mm-dd
 
@@ -211,30 +210,6 @@ def export_url_measure(code, fact, params, base, formats):
     return out
 
 
-def period_preset_table():
-    """조회기간 프리셋: (preset, preset_order, date). 계산 테이블이라 새로 고침 때마다 TODAY() 기준으로 다시 계산
-    -> 필터 기본값 'This month (to yesterday)'(글자)는 고정이지만 가리키는 날짜는 매일 자동으로 바뀜"""
-    parts = []
-    for order, (label, cond) in enumerate(PERIOD_PRESETS, 1):
-        parts.append(f'{T}{T}{T}{T}SELECTCOLUMNS ( FILTER ( dim_date, {cond} ), '
-                     f'"preset", "{label}", "preset_order", {order}, "date", dim_date[date] )')
-    union = ",\n".join(parts)
-    return (f"/// 조회기간 프리셋 (dim_date와 양방향 관계). 필터 팝업의 Period 드롭다운\ntable period_preset\n"
-            f"{PERIOD_MEASURES}\n"
-            f"{T}column preset\n{T}{T}dataType: string\n{T}{T}summarizeBy: none\n{T}{T}isNameInferred\n"
-            f"{T}{T}sourceColumn: [preset]\n{T}{T}sortByColumn: preset_order\n\n"
-            f"{T}column preset_order\n{T}{T}dataType: int64\n{T}{T}isHidden\n{T}{T}formatString: 0\n"
-            f"{T}{T}summarizeBy: none\n{T}{T}isNameInferred\n{T}{T}sourceColumn: [preset_order]\n\n"
-            f"{T}column date\n{T}{T}dataType: dateTime\n{T}{T}isHidden\n{T}{T}formatString: yyyy-mm-dd\n"
-            f"{T}{T}summarizeBy: none\n{T}{T}isNameInferred\n{T}{T}sourceColumn: [date]\n\n"
-            f"{T}partition period_preset = calculated\n{T}{T}mode: import\n{T}{T}source =\n"
-            f"{T}{T}{T}{T}VAR _y = TODAY () - 1\n"
-            f"{T}{T}{T}{T}VAR _m1 = DATE ( YEAR ( _y ), MONTH ( _y ), 1 )\n"
-            f"{T}{T}{T}{T}VAR _lm_end = _m1 - 1\n"
-            f"{T}{T}{T}{T}VAR _lm1 = DATE ( YEAR ( _lm_end ), MONTH ( _lm_end ), 1 )\n"
-            f"{T}{T}{T}{T}RETURN UNION (\n{union}\n{T}{T}{T}{T})\n")
-
-
 def main():
     spec = json.loads((ROOT / "spec" / "reports.json").read_text(encoding="utf-8"))
     catalog = json.loads((ROOT / "spec" / "catalog.json").read_text(encoding="utf-8"))
@@ -272,12 +247,6 @@ def main():
             if primary:
                 rels.append(f"relationship {ent}__date\n{T}fromColumn: {ent}.{q(primary)}\n"
                             f"{T}toColumn: dim_date.{q('date')}\n")
-
-    (tables_dir / "period_preset.tmdl").write_text(period_preset_table(), encoding="utf-8")
-    tables.append("period_preset")
-    # 프리셋 -> 날짜: 양방향 (프리셋 선택이 dim_date를 거르고, dim_date가 각 사실 테이블 기준 날짜를 거름)
-    rels.append(f"relationship period_preset__date\n{T}crossFilteringBehavior: bothDirections\n"
-                f"{T}fromColumn: period_preset.{q('date')}\n{T}toColumn: dim_date.{q('date')}\n")
 
     (DEF / "relationships.tmdl").write_text("\n".join(rels), encoding="utf-8")
     # DataFolder = 이 레포의 data 폴더 (M은 상대 경로가 없어 클론 위치마다 다시 채움)

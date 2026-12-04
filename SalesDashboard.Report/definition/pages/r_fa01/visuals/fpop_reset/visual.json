@@ -354,7 +354,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Clear all filters (back to default period: 1st of month ~ yesterday)'"
+                  "Value": "'Clear all filters (including Date range = all dates)'"
                 }
               }
             }

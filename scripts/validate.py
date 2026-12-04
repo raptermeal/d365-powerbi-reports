@@ -75,8 +75,7 @@ for page in pages_meta["pageOrder"]:
         p = v["position"]
         check(p["x"] >= 0 and p["y"] >= 0 and p["x"] + p["width"] <= pj["width"] and p["y"] + p["height"] <= pj["height"],
               f"out of page: {page}/{v['name']}")
-    n_filters = len([f for f in (DEF_R / f"pages/{page}/visuals").glob("sl_*/visual.json")   # 슬라이서만 (라벨·버튼 제외)
-                     if json.loads(f.read_text(encoding="utf-8"))["visual"]["visualType"] == "slicer"])
+    n_filters = len([f for f in (DEF_R / f"pages/{page}/visuals").glob("sl_*") if not f.name.endswith("_label")])
     check(n_filters <= 8, f"too many filters: {page} ({n_filters})")
 
 print(f"model tables={len(model)} relationships={len(rels)} | report pages={len(pages)} json={n_json} "

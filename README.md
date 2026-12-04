@@ -32,19 +32,16 @@ python scripts/validate.py    # 생성물 검증
   - **조회는 Search를 눌러야 실행**: 처음엔 결과 표가 숨겨져 있어 쿼리가 돌지 않음. 팝업이 열려 있는 동안에도 표를 숨겨서
     필터를 바꾸는 중엔 조회 안 함. ✕로 닫으면 안내 화면으로
   - 결과 표: 상단 바 아래 전체 폭, 엑셀 Result 컬럼 순서/이름 그대로.
-  - 기간 필터(From/To)는 필터 팝업 첫 줄 **Period**(프리셋 드롭다운) + **Date range**(시작일 ~ 종료일).
-    기본 프리셋 `This month (to yesterday)` = **당월 1일 ~ 전일**. 프리셋 날짜는 새로 고침 때 `TODAY()`로 다시 계산되어 매일 자동으로 맞춰짐.
-    다른 기간: Yesterday / Last 7 days / Last month / This year (to yesterday) / All dates (to yesterday).
-    **Date range는 Period 옆 [Custom] 버튼을 눌러야 나타나고 적용됨** (그 전엔 꺼져 있음 — 프리셋과 겹쳐 의미 없는 조합 방지).
-    [Presets]로 돌아가면 Date range는 해제되고 프리셋은 기본값으로 복귀
-    다음 달에 다시 생성하지 않으면 칸에는 예전 기간이 보이지만, 저장된 값 그대로면 실제 조회는 오늘 기준 당월 1일 ~ 전일로 계산
+  - 기간 필터(From/To)는 필터 팝업 첫 칸 **Date range**(시작일 ~ 종료일) 하나.
+    기본값 = **생성 시점의 당월 1일 ~ 전일** (고정값: Power BI는 날짜 범위 슬라이서에 "오늘 기준" 기본값 불가 → 오래되면 `build_report.py` 재실행).
+    Reset은 Date range도 해제 (= 전체 기간)
 - 결과 컬럼이 엑셀에 아직 없는 리포트(AR10, AP05, AP06, RC01)는 "Specification pending" 안내
 - 화면 노출 글자는 영문. 엑셀의 베트남어 컬럼명은 `extract_spec.py`의 `HEADER_EN`에서 영문 매핑
 
 ### 필터 변환 규칙 (`spec_rules.py`)
 | 엑셀 Filter | 화면 |
 |---|---|
-| From/To … Date | Period 프리셋 + Date range (첫 번째), 두 번째는 해당 날짜 컬럼 Between |
+| From/To … Date | Date range (첫 번째, dim_date), 두 번째는 해당 날짜 컬럼 Between |
 | Balance Date, As on | 기준일 Before |
 | Month, Year | dim_date 드롭다운 |
 | Legal/Company, Site, Warehouse, Item Group, Item, Customer(Group), Vendor(Group) | 공용 차원 드롭다운 |
@@ -60,8 +57,8 @@ python scripts/validate.py    # 생성물 검증
   표/엑셀 다운로드/필터에서 관계로 차원 테이블 컬럼을 사용 (`catalog.json`의 `from_dim`, `spec_rules.column_ref`)
 - 필터나 차원 속성에 필요한데 엑셀 결과 컬럼에 없는 키(legal, item_number, posting_date 등)는 **기술 컬럼**으로 추가 (표에는 안 보임)
 - 샘플 데이터: 2017-01-01 ~ 2026-11-28, 거래 리포트 약 3,800~6,500행 (월 30~55행), 마스터 리포트 60~120행, seed 고정. 값은 영문 합성 (엑셀 샘플의 번호 패턴/상태값은 재사용)
-- 조회기간: `period_preset`(계산 테이블: 프리셋별 날짜, `dim_date`와 양방향 관계) → `dim_date` → 각 사실 테이블 기준 날짜 관계로 바로 필터.
-  행 단위 측정값 필터 없음 (필요한 기간 행만 읽음). 프리셋 목록은 `spec_rules.PERIOD_PRESETS`
+- 조회기간: Date range 슬라이서(`dim_date[date]`) → 각 사실 테이블 기준 날짜 관계로 바로 필터.
+  행 단위 측정값 필터 없음 (필요한 기간 행만 읽음). `Period Start/End/Label` 측정값은 `dim_date`에
 - 성능 설정: 자동 날짜/시간 끔(`__PBI_TimeIntelligenceEnabled = 0`), 사실 테이블 표시용 컬럼은 `isAvailableInMdx: false`
 - 모든 테이블은 `fnGetTable("<entity>")`로 로드 (`expressions.tmdl`). **Databricks 전환 시 이 함수만 교체**
 

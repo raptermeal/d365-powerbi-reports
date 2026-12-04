@@ -2,6 +2,18 @@
 table dim_date
 	dataCategory: Time
 
+	/// 적용 시작일 = Date range 선택으로 걸러진 날짜의 처음 (Export 매개변수 등)
+	measure 'Period Start' = MIN ( dim_date[date] )
+		formatString: yyyy-mm-dd
+
+	/// 적용 종료일
+	measure 'Period End' = MAX ( dim_date[date] )
+		formatString: yyyy-mm-dd
+
+	/// 표 제목에 표시하는 적용 기간
+	measure 'Period Label' = "Period: " & FORMAT ( [Period Start], "yyyy-mm-dd" ) & " ~ " & FORMAT ( [Period End], "yyyy-mm-dd" )
+
+
 	column 'date'
 		dataType: dateTime
 		isKey
