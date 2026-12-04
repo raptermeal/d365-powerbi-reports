@@ -185,7 +185,7 @@ table fact_ar02_sales_revenue_per_item_report
 	column 'multiline_discount_percentage'
 		dataType: double
 		formatString: #,##0.00
-		summarizeBy: sum
+		summarizeBy: none
 		isAvailableInMdx: false
 		sourceColumn: multiline_discount_percentage
 

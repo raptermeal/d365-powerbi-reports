@@ -143,7 +143,7 @@ NUM_HINTS = [("rate", (0.5, 1.5)), ("percent", (0, 100)), ("%", (0, 100)), ("day
              ("qty", (10, 5000)), ("quantity", (10, 5000)), ("kg", (10, 5000)), ("weight", (100, 30000)),
              ("bag", (1, 400)), ("price", (5000, 80000)), ("amount", (1e5, 5e8)), ("value", (1e5, 5e8)),
              ("balance", (1e5, 9e8)), ("cost", (1e5, 3e8)), ("fee", (1e4, 5e6))]
-NO_SUM_HINTS = {"rate", "price", "percent", "day", "days", "year", "month", "no", "level", "line", "capacity"}
+NO_SUM_HINTS = {"rate", "price", "percent", "percentage", "referenceid", "day", "days", "year", "month", "no", "level", "line", "capacity"}
 
 
 def number_spec(col, samples):
